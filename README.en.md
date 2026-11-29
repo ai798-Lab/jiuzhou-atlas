@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://ai798-lab.github.io/jiuzhou-atlas/"><img src="docs/images/hero.jpg" alt="Jiuzhou Atlas: China's public statistics laid out as a strategy-game map, with real screenshots of the terrain lens, GDP coins over the Yangtze River Delta, and Shenzhen's specialty districts" width="100%"></a>
+<a href="https://ai798lab.com/jiuzhou/"><img src="docs/images/hero.jpg" alt="Jiuzhou Atlas: China's public statistics laid out as a strategy-game map, with real screenshots of the terrain lens, GDP coins over the Yangtze River Delta, and Shenzhen's specialty districts" width="100%"></a>
 
 <h1>Jiuzhou Atlas</h1>
 <h3>China's public statistics, laid out as a strategy-game map</h3>
@@ -11,7 +11,7 @@
 
 <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p><a href="https://ai798-lab.github.io/jiuzhou-atlas/"><strong>Play online</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">Web trailer</a> · <a href="#gallery">Gallery</a> · <a href="docs/数据校对报告.md">Data review (Chinese)</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">Feedback</a></p>
+<p><a href="https://ai798lab.com/jiuzhou/"><strong>Play online (ai798 Lab site)</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/">Mirror (GitHub Pages)</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">Web trailer</a> · <a href="#gallery">Gallery</a> · <a href="docs/数据校对报告.md">Data review (Chinese)</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">Feedback</a></p>
 
 [![Deploy to GitHub Pages](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml)
 [![Code license MIT](https://img.shields.io/badge/code%20license-MIT-c9a45c)](LICENSE)
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/a5dbbdcb-c8e6-4269-a9a7-744e920bf311
 
-<sub>The trailer has music, so turn the sound on. The web version (seekable, `?t=seconds` jumps to a moment) is <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">here</a>.</sub>
+<sub>The trailer has music, so turn the sound on. The web version (seekable, `?t=seconds` jumps to a moment): <a href="https://ai798lab.com/jiuzhou/trailer/">ai798 Lab site</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">mirror</a>.</sub>
 
 <details>
 <summary>Contents</summary>

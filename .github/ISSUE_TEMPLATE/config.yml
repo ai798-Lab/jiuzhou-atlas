@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: 在线体验 / Play online
-    url: https://ai798-lab.github.io/jiuzhou-atlas/
+    url: https://ai798lab.com/jiuzhou/
     about: 先在在线版里确认一下问题还在 / Check the live version first
   - name: 数据校对报告 / Data review
     url: https://github.com/ai798-Lab/jiuzhou-atlas/blob/main/docs/%E6%95%B0%E6%8D%AE%E6%A0%A1%E5%AF%B9%E6%8A%A5%E5%91%8A.md

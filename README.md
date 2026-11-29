@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://ai798-lab.github.io/jiuzhou-atlas/"><img src="docs/images/hero.jpg" alt="九州图鉴：把国内公开统计数据铺进一张策略游戏地图，下方是地形视角、长三角 GDP 金币和深圳特色城区三张真实截图" width="100%"></a>
+<a href="https://ai798lab.com/jiuzhou/"><img src="docs/images/hero.jpg" alt="九州图鉴：把国内公开统计数据铺进一张策略游戏地图，下方是地形视角、长三角 GDP 金币和深圳特色城区三张真实截图" width="100%"></a>
 
 <h1>九州图鉴</h1>
 <h3>把国内公开统计数据铺进一张策略游戏地图</h3>
@@ -11,7 +11,7 @@
 
 <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p><a href="https://ai798-lab.github.io/jiuzhou-atlas/"><strong>在线体验</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">网页版预告片</a> · <a href="#效果与图册">图册</a> · <a href="docs/数据校对报告.md">数据校对报告</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">反馈问题</a></p>
+<p><a href="https://ai798lab.com/jiuzhou/"><strong>在线体验（ai798 Lab 官网）</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/">备用地址（GitHub Pages）</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">网页版预告片</a> · <a href="#效果与图册">图册</a> · <a href="docs/数据校对报告.md">数据校对报告</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">反馈问题</a></p>
 
 [![发布到 GitHub Pages](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml)
 [![代码许可 MIT](https://img.shields.io/badge/%E4%BB%A3%E7%A0%81%E8%AE%B8%E5%8F%AF-MIT-c9a45c)](LICENSE)
@@ -24,7 +24,7 @@
 
 https://github.com/user-attachments/assets/a5dbbdcb-c8e6-4269-a9a7-744e920bf311
 
-<sub>预告片有配乐，点开后记得开声音。网页版预告片（可拖进度、`?t=秒数` 跳到指定时刻）在 <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">这里</a>。</sub>
+<sub>预告片有配乐，点开后记得开声音。网页版预告片（可拖进度、`?t=秒数` 跳到指定时刻）：<a href="https://ai798lab.com/jiuzhou/trailer/">官网</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">备用地址</a>。</sub>
 
 <details>
 <summary>目录</summary>

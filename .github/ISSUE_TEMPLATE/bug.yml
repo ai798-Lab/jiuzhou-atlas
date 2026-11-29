@@ -32,7 +32,8 @@ body:
     attributes:
       label: 在哪个版本 / Where
       options:
-        - 在线版 ai798-lab.github.io/jiuzhou-atlas
+        - 官网 ai798lab.com/jiuzhou
+        - 备用地址 ai798-lab.github.io/jiuzhou-atlas
         - 本地运行 / Local
         - 我的二创版本 / My fork
     validations:
