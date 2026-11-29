@@ -1,0 +1,271 @@
+name,iata,icao,city,province,city_adcode,passengers_wan,cargo_tons,movements,pax_rank,lon,lat,approx,oa_ident,oa_name,remark,data_year
+上海/浦东,PVG,ZSPD,上海,上海市,310000,8499.45,4091940.9,557043.0,1.0,121.805,31.1434,False,ZSPD,Shanghai Pudong International Airport,,2025
+广州/白云,CAN,ZGGG,广州,广东省,440100,8358.3,2439247.5,550512.0,2.0,113.299004,23.392401,False,ZGGG,Guangzhou Baiyun International Airport,,2025
+北京/首都,PEK,ZBAA,北京,北京市,110000,7074.27,1550926.2,442046.0,3.0,116.596702,40.077349,False,ZBAA,Beijing Capital International Airport,,2025
+深圳/宝安,SZX,ZGSZ,深圳,广东省,440300,6648.52,2050835.9,448019.0,4.0,113.803262,22.639474,False,ZGSZ,Shenzhen Bao'an International Airport,,2025
+成都/天府,TFU,ZUTF,成都,四川省,510100,5668.67,434634.7,383547.0,5.0,104.441284,30.31252,False,ZUTF,Chengdu Tianfu International Airport,,2025
+北京/大兴,PKX,ZBAD,北京,北京市,110000,5361.89,369159.7,345791.0,6.0,116.413967,39.501289,False,ZBAD,Beijing Daxing International Airport,,2025
+杭州/萧山,HGH,ZSHC,杭州,浙江省,330100,5045.9,792710.1,329355.0,7.0,120.428865,30.23609,False,ZSHC,Hangzhou Xiaoshan International Airport,,2025
+上海/虹桥,SHA,ZSSS,上海,上海市,310000,5015.1,445265.5,282692.0,8.0,121.33426,31.198104,False,ZSSS,Shanghai Hongqiao International Airport,,2025
+重庆/江北,CKG,ZUCK,重庆,重庆市,500000,5009.48,548485.3,335919.0,9.0,106.651895,29.712254,False,ZUCK,Chongqing Jiangbei International Airport,,2025
+昆明/长水,KMG,ZPPP,昆明,云南省,530100,4970.57,413244.8,340867.0,10.0,102.936743,25.110313,False,ZPPP,Kunming Changshui International Airport,,2025
+西安/咸阳,XIY,ZLXY,西安,陕西省,610100,4853.56,334819.0,336740.0,11.0,108.762385,34.442207,False,ZLXY,Xi'an Xianyang International Airport,,2025
+成都/双流,CTU,ZUUU,成都,四川省,510100,3351.89,735575.7,222551.0,12.0,103.945966,30.558257,False,ZUUU,Chengdu Shuangliu International Airport,,2025
+南京/禄口,NKG,ZSNJ,南京,江苏省,320100,3137.82,476682.5,235200.0,13.0,118.865949,31.735032,False,ZSNJ,Nanjing Lukou International Airport,,2025
+武汉/天河,WUH,ZHHH,武汉,湖北省,420100,3133.93,179668.7,219454.0,14.0,114.213723,30.774798,False,ZHHH,Wuhan Tianhe International Airport,,2025
+长沙/黄花,CSX,ZGHA,长沙,湖南省,430100,3025.37,166808.6,205723.0,15.0,113.220001,28.189199,False,ZGHA,Changsha Huanghua International Airport,,2025
+厦门/高崎,XMN,ZSAM,厦门,福建省,350200,2919.37,377213.6,198582.0,16.0,118.127454,24.543889,False,ZSAM,Xiamen Gaoqi International Airport,,2025
+郑州/新郑,CGO,ZHCC,郑州,河南省,410100,2919.2,1033397.3,222362.0,17.0,113.849165,34.526497,False,ZHCC,Zhengzhou Xinzheng International Airport,,2025
+乌鲁木齐/天山,URC,ZWWW,乌鲁木齐,新疆维吾尔自治区,650100,2917.97,331789.7,194910.0,18.0,87.479372,43.913584,False,ZWWW,Ürümqi Tianshan International Airport,,2025
+青岛/胶东,TAO,ZSQD,青岛,山东省,370200,2689.65,227086.0,192823.0,19.0,120.088171,36.361953,False,ZSQD,Qingdao Jiaodong International Airport,,2025
+海口/美兰,HAK,ZJHK,海口,海南省,460100,2685.11,215752.3,185220.0,20.0,110.459,19.9349,False,ZJHK,Haikou Meilan International Airport,,2025
+沈阳/桃仙,SHE,ZYTX,沈阳,辽宁省,210100,2493.81,210954.4,164261.0,21.0,123.483668,41.6398,False,ZYTX,Shenyang Taoxian International Airport,,2025
+哈尔滨/太平,HRB,ZYHB,哈尔滨,黑龙江省,230100,2465.07,149257.8,162548.0,22.0,126.25,45.623402,False,ZYHB,Harbin Taiping International Airport,,2025
+贵阳/龙洞堡,KWE,ZUGY,贵阳,贵州省,520100,2273.17,119268.0,158872.0,23.0,106.80402,26.541805,False,ZUGY,Guiyang Longdongbao International Airport,,2025
+三亚/凤凰,SYX,ZJSY,三亚,海南省,460200,2268.57,117135.6,139873.0,24.0,109.412003,18.3029,False,ZJSY,Sanya Phoenix International Airport,,2025
+济南/遥墙,TNA,ZSJN,济南,山东省,370100,2033.0,173706.3,145034.0,25.0,117.216003,36.857201,False,ZSJN,Jinan Yaoqiang International Airport,,2025
+天津/滨海,TSN,ZBTJ,天津,天津市,120000,1986.22,133023.3,146768.0,26.0,117.346000671,39.124401092499994,False,ZBTJ,Tianjin Binhai International Airport,,2025
+大连/周水子,DLC,ZYTL,大连,辽宁省,210200,1978.77,171653.3,143447.0,27.0,121.538477,38.965719,False,ZYTL,Dalian Zhoushuizi International Airport,,2025
+长春/龙嘉,CGQ,ZYCC,长春,吉林省,220100,1775.93,106502.2,118125.0,28.0,125.684998,43.996201,False,ZYCC,Changchun Longjia International Airport,,2025
+兰州/中川,LHW,ZLLL,兰州,甘肃省,620100,1773.49,86144.3,126112.0,29.0,103.620003,36.515202,False,ZLLL,Lanzhou Zhongchuan International Airport,,2025
+宁波/栎社,NGB,ZSNB,宁波,浙江省,330200,1612.55,160124.2,113483.0,30.0,121.46199798583984,29.82670021057129,False,ZSNB,Ningbo Lishe International Airport,,2025
+福州/长乐,FOC,ZSFZ,福州,福建省,350100,1611.72,122474.8,112326.0,31.0,119.672524,25.929254,False,ZSFZ,Fuzhou Changle International Airport,,2025
+太原/武宿,TYN,ZBYN,太原,山西省,140100,1457.35,76464.4,107127.0,32.0,112.627998,37.746899,False,ZBYN,Taiyuan Wusu International Airport,,2025
+南宁/吴圩,NNG,ZGNN,南宁,广西壮族自治区,450100,1350.23,186616.7,97966.0,33.0,108.181922,22.598071,False,ZGNN,Nanning Wuxu International Airport,,2025
+珠海/金湾,ZUH,ZGSD,珠海,广东省,440400,1325.26,39553.8,92419.0,34.0,113.375999,22.006399,False,ZGSD,Zhuhai Jinwan Airport,,2025
+温州/龙湾,WNZ,ZSWZ,温州,浙江省,330300,1305.85,128653.5,93735.0,35.0,120.853465,27.910572,False,ZSWZ,Wenzhou Longwan International Airport,,2025
+呼和浩特/白塔,HET,,呼和浩特,内蒙古自治区,150100,1272.27,60227.8,111576.0,36.0,111.824598,40.849658,False,ZBHH,Hohhot Baita International Airport,OurAirports 已把 HET 代码给盛乐新机场、白塔标记关闭；2025 年吞吐量属白塔，坐标取白塔,2025
+合肥/新桥,HFE,ZSOF,合肥,安徽省,340100,1264.5,136493.3,97281.0,37.0,116.9769,31.98779,False,ZSOF,Hefei Xinqiao International Airport,,2025
+石家庄/正定,SJW,ZBSJ,石家庄,河北省,130100,1201.43,66422.0,85717.0,38.0,114.696999,38.280701,False,ZBSJ,Shijiazhuang Zhengding International Airport,,2025
+南昌/昌北,KHN,ZSCN,南昌,江西省,360100,1193.6,42413.6,92149.0,39.0,115.90271,28.864815,False,ZSCN,Nanchang Changbei International Airport,,2025
+无锡/硕放,WUX,ZSWX,无锡,江苏省,320200,1096.78,196706.1,82730.0,40.0,120.43038,31.496952,False,ZSWX,Sunan Shuofang International Airport,,2025
+揭阳/潮汕,SWA,ZGOW,揭阳,广东省,445200,1022.86,38678.7,81390.0,41.0,116.5033,23.552,False,ZGOW,Jieyang Chaoshan International Airport,,2025
+银川/河东,INC,ZLIC,银川,宁夏回族自治区,640100,986.05,49713.7,75327.0,42.0,106.393214,38.322758,False,ZLIC,Yinchuan Hedong International Airport,,2025
+泉州/晋江,JJN,ZSQZ,泉州,福建省,350500,885.24,74115.7,62771.0,43.0,118.588599,24.795855,False,ZSQZ,Quanzhou Jinjiang International Airport,,2025
+丽江/三义,LJG,ZPLJ,丽江,云南省,530700,863.12,16744.9,62484.0,44.0,100.244944,26.677483,False,ZPLJ,Lijiang Sanyi International Airport,,2025
+烟台/蓬莱,YNT,ZSYT,烟台,山东省,370600,803.66,72622.4,68553.0,45.0,120.978124,37.659724,False,ZSYT,Yantai Penglai International Airport,,2025
+西宁/曹家堡,XNN,ZLXN,西宁,青海省,630100,787.79,40127.8,63344.0,46.0,102.040215,36.52775,False,ZLXN,Xining Caojiabao International Airport,,2025
+西双版纳/嘎洒,JHG,ZPJH,西双版纳,云南省,532800,771.18,26019.4,54864.0,47.0,100.762224,21.974648,False,ZPJH,Xishuangbanna Gasa International Airport,,2025
+桂林/两江,KWL,ZGKL,桂林,广西壮族自治区,450300,650.44,14376.9,47573.0,48.0,110.039553,25.219828,False,ZGKL,Guilin Liangjiang International Airport,,2025
+拉萨/贡嘎,LXA,ZULS,拉萨,西藏自治区,540100,628.48,49562.9,52073.0,49.0,90.911951,29.298001,False,ZULS,Lhasa Gonggar International Airport,,2025
+喀什/徕宁,KHG,ZWSH,喀什,新疆维吾尔自治区,653100,523.35,25121.6,41956.0,50.0,76.02023,39.542273,False,ZWSH,Kashgar Laining International Airport,,2025
+常州/奔牛,CZX,ZSCG,常州,江苏省,320400,513.92,23208.1,49410.0,51.0,119.77546,31.920485,False,ZSCG,Changzhou Benniu International Airport,,2025
+扬州/泰州,YTY,ZSYA,扬州,江苏省,321000,416.36,14994.1,47471.0,52.0,119.7198,32.5634,False,ZSYA,Yangzhou Taizhou Airport,,2025
+南通/兴东,NTG,ZSNT,南通,江苏省,320600,416.19,70629.9,38305.0,53.0,120.980076,32.073566,False,ZSNT,Nantong Xingdong International Airport,,2025
+徐州/观音,XUZ,ZSXZ,徐州,江苏省,320300,408.27,18313.2,34830.0,54.0,117.555278,34.059056,False,ZSXZ,Xuzhou Guanyin International Airport,,2025
+大理/凤仪,DLU,ZPDL,大理,云南省,532900,375.05,11798.0,32227.0,55.0,100.319,25.649401,False,ZPDL,Dali Fengyi Airport,,2025
+义乌,YIW,ZSYW,义乌,浙江省,330700,368.45,24386.9,28234.0,56.0,120.03116,29.342095,False,ZSYW,Yiwu Airport,,2025
+伊犁/伊宁,YIN,ZWYN,伊犁,新疆维吾尔自治区,654000,345.5,9604.8,33129.0,57.0,81.330299,43.955799,False,ZWYN,Ili Yining International Airport,,2025
+宜昌/三峡,YIH,ZHYC,宜昌,湖北省,420500,340.61,13324.6,76344.0,58.0,111.482563,30.554132,False,ZHYC,Yichang Sanxia Airport,,2025
+惠州/平潭,HUZ,ZGHZ,惠州,广东省,441300,336.52,11661.4,25638.0,59.0,114.599998,23.049999,False,ZGHZ,Huizhou Pingtan Airport,,2025
+绵阳/南郊,MIG,ZUMY,绵阳,四川省,510700,328.64,7492.8,191020.0,60.0,104.740997,31.428101,False,ZUMY,Mianyang Nanjiao Airport,,2025
+呼伦贝尔/海拉尔,HLD,ZBLA,呼伦贝尔,内蒙古自治区,150700,323.91,6233.3,26552.0,61.0,119.822301,49.208616,False,ZBLA,Hulunbuir Hailar Airport,,2025
+鄂尔多斯/伊金霍洛,DSN,ZBDS,鄂尔多斯,内蒙古自治区,150600,320.14,13367.8,38370.0,62.0,109.8599,39.493514,False,ZBDS,Ordos Ejin Horo International Airport,,2025
+湛江/吴川,ZHA,ZGZJ,湛江,广东省,440800,312.23,11617.5,29068.0,63.0,110.590278,21.481667,False,ZGZJ,Zhanjiang Wuchuan International Airport,,2025
+榆林/榆阳,UYN,ZLYL,榆林,陕西省,610800,310.65,16786.2,29836.0,64.0,109.590927,38.35971,False,ZLYL,Yulin Yuyang Airport,,2025
+德宏/芒市,LUM,ZPMS,德宏,云南省,533100,307.5,16281.4,24432.0,65.0,98.5317,24.4011,False,ZPMS,Dehong Mangshi International Airport,,2025
+库尔勒/梨城,KRL,ZWKL,库尔勒,新疆维吾尔自治区,652800,295.92,9275.7,27439.0,66.0,86.140817,41.614979,False,ZWKL,Korla Licheng Airport,,2025
+北海/福成,BHY,ZGBH,北海,广西壮族自治区,450500,295.59,5038.3,20536.0,67.0,109.293683,21.538659,False,ZGBH,Beihai Fucheng Airport,,2025
+威海/大水泊,WEH,ZSWH,威海,山东省,371000,290.81,28772.5,23705.0,68.0,122.228996,37.187099,False,ZSWH,Weihai Dashuibo Airport,,2025
+舟山/普陀山,HSN,ZSZS,舟山,浙江省,330900,288.85,4908.2,30468.0,69.0,122.362307,29.933874,False,ZSZS,Zhoushan Putuoshan International Airport,,2025
+运城/盐湖,YCU,ZBYC,运城,山西省,140800,287.35,8558.9,25867.0,70.0,111.034023,35.117823,False,ZBYC,Yuncheng Yanhu International Airport,,2025
+阿克苏/红旗坡,AKU,ZWAK,阿克苏,新疆维吾尔自治区,652900,277.89,11306.3,25462.0,71.0,80.291702,41.262501,False,ZWAK,Aksu Hongqipo Airport,,2025
+临沂/启阳,LYI,ZSLY,临沂,山东省,371300,246.73,8144.7,27178.0,72.0,118.411828,35.052918,False,ZSLY,Linyi Qiyang Airport,,2025
+台州/路桥,HYN,ZSLQ,台州,浙江省,331000,244.74,13211.7,19433.0,73.0,121.429001,28.562201,False,ZSLQ,Taizhou Luqiao Airport,,2025
+泸州/云龙,LZO,ZULZ,泸州,四川省,510500,238.2,7007.4,21379.0,74.0,105.468407,29.030357,False,ZULZ,Luzhou Yunlong Airport,,2025
+赣州/黄金,KOW,ZSGZ,赣州,江西省,360700,223.56,7527.1,18676.0,75.0,114.778889,25.853333,False,ZSGZ,Ganzhou Huangjin Airport,,2025
+宜宾/五粮液,YBP,ZUYB,宜宾,四川省,511500,209.17,7611.3,18184.0,76.0,104.526157,28.858431,False,ZUYB,Yibin Wuliangye Airport,,2025
+张家界/荷花,DYG,ZGDY,张家界,湖南省,430800,206.27,176.5,15578.0,77.0,110.442786,29.104749,False,ZGDY,Zhangjiajie Hehua International Airport,,2025
+盐城/南洋,YNZ,ZSYN,盐城,江苏省,320900,203.49,7731.5,17711.0,78.0,120.20545,33.428317,False,ZSYN,Yancheng Nanyang International Airport,,2025
+淮安/涟水,HIA,ZSSH,淮安,江苏省,320800,200.76,9628.1,41056.0,79.0,119.126657,33.792712,False,ZSSH,Huai'an Lianshui Airport,,2025
+包头/东河,BAV,ZBOW,包头,内蒙古自治区,150200,196.53,3624.0,17521.0,80.0,109.997002,40.560001,False,ZBOW,Baotou Donghe International Airport,,2025
+恩施/许家坪,ENH,ZHES,恩施,湖北省,422800,194.76,2492.0,16650.0,81.0,109.485001,30.320299,False,ZHES,Enshi Xujiaping Airport,,2025
+和田/昆冈,HTN,ZWTN,和田,新疆维吾尔自治区,653200,193.91,9732.2,16897.0,82.0,79.86489868164062,37.03850173950195,False,ZWTN,Hotan Airport,,2025
+赤峰/玉龙,CIF,ZBCF,赤峰,内蒙古自治区,150400,190.05,2029.9,20369.0,83.0,118.840971,42.159723,False,ZBCF,Chifeng Yulong Airport,,2025
+襄阳/刘集,XFN,ZHXF,襄阳,湖北省,420600,189.98,3405.0,67795.0,84.0,112.291666,32.152222,False,ZHXF,Xiangyang Liuji Airport,,2025
+连云港/花果山,LYG,ZSLG,连云港,江苏省,320700,174.68,3086.4,16764.0,85.0,119.17899,34.41406,False,ZSLG,Lianyungang Huaguoshan International Airport,,2025
+十堰/武当山,WDS,ZHSY,十堰,湖北省,420300,153.38,3158.6,15704.0,86.0,110.906296,32.592889,False,ZHSY,Shiyan Wudangshan Airport,,2025
+济宁/大安,JNG,ZSJG,济宁,山东省,370800,150.36,2602.0,12738.0,87.0,116.743269,35.647358,False,ZSJG,Jining Da'an Airport,,2025
+兴义/万峰林,ACX,ZUYI,兴义,贵州省,522300,146.64,2501.7,17598.0,88.0,104.960804,25.083423,False,ZUYI,Xingyi Wanfenglin Airport,,2025
+佛山/沙堤,FUO,ZGFS,佛山,广东省,440600,146.04,,9554.0,89.0,113.070833,23.0825,False,ZGFS,Foshan Shadi Airport,,2025
+遵义/新舟,ZYI,ZUZY,遵义,贵州省,520300,138.85,1118.0,11840.0,90.0,107.247189,27.810723,False,ZUZY,Zunyi Xinzhou Airport,,2025
+延吉/朝阳川,YNJ,ZYYJ,延吉,吉林省,222400,138.36,2783.5,10369.0,91.0,129.451004028,42.8828010559,False,ZYYJ,Yanji Chaoyangchuan Airport,,2025
+通辽,TGO,ZBTL,通辽,内蒙古自治区,150500,135.65,1940.5,16641.0,92.0,122.199997,43.556702,False,ZBTL,Tongliao Airport,,2025
+东营/胜利,DOY,ZSDY,东营,山东省,370500,130.08,1315.8,41675.0,93.0,118.789863,37.50137,False,ZSDY,Dongying Shengli Airport,,2025
+敦煌/莫高,DNH,ZLDH,敦煌,甘肃省,620900,128.53,1861.1,12536.0,94.0,94.812827,40.161953,False,ZLDH,Dunhuang Mogao International Airport,,2025
+嘉峪关/酒泉,JGN,ZLJQ,嘉峪关,甘肃省,620200,128.08,3085.6,11638.0,95.0,98.339344,39.859052,False,ZLJQ,Jiayuguan International Airport,,2025
+荆州/沙市,SHS,ZHJZ,荆州,湖北省,421000,125.09,961.4,12866.0,96.0,112.44854,30.29281,False,ZHJZ,Jingzhou Shashi Airport,,2025
+遵义/茅台,WMT,ZUMT,遵义,贵州省,520300,122.19,2354.0,13030.0,97.0,106.435416,27.961837,False,ZUMT,Zunyi Maotai Airport,,2025
+柳州/白莲,LZH,ZGZH,柳州,广西壮族自治区,450200,121.04,4762.2,9420.0,98.0,109.390999,24.2075,False,ZGZH,Liuzhou Bailian Airport / Bailian Air Base,,2025
+锡林浩特,XIL,ZBXH,锡林浩特,内蒙古自治区,152500,118.59,884.0,17601.0,99.0,115.96399688720703,43.91559982299805,False,ZBXH,Xilinhot Airport,,2025
+阿勒泰/雪都,AAT,ZWAT,阿勒泰,新疆维吾尔自治区,654300,117.49,440.5,13239.0,100.0,88.085808,47.749886,False,ZWAT,Altay Xuedu Airport,,2025
+衡阳/南岳,HNY,ZGHY,衡阳,湖南省,430400,114.53,260.7,10902.0,101.0,112.617958,26.72208,False,ZGHY,Hengyang Nanyue Airport,,2025
+达州/金垭,DZH,ZUDA,达州,四川省,511700,114.34,927.2,15433.0,102.0,107.435646,31.048815,False,ZUDA,Dazhou Jinya Airport,,2025
+衢州,JUZ,ZSJU,衢州,浙江省,330800,111.11,725.3,10859.0,103.0,118.898793,28.96613,False,ZSJU,Quzhou Airport,,2025
+乌兰浩特/义勒力特,HLH,ZBUL,乌兰浩特,内蒙古自治区,152200,110.74,845.8,41691.0,104.0,122.008333,46.195333,False,ZBUL,Ulanhot Yilelite Airport,,2025
+哈密/伊州,HMI,ZWHM,哈密,新疆维吾尔自治区,650500,108.57,946.7,12168.0,105.0,93.669197,42.8414,False,ZWHM,Hami Airport,,2025
+南充/高坪,NAO,ZUNC,南充,四川省,511300,107.3,2480.3,16002.0,106.0,106.16415,30.798104,False,ZUNC,Nanchong Gaoping Airport,,2025
+南阳/姜营,NNY,ZHNY,南阳,河南省,411300,103.68,758.6,60924.0,107.0,112.617467,32.982696,False,ZHNY,Nanyang Jiangying Airport,,2025
+阜阳,FUG,ZSFY,阜阳,安徽省,341200,102.19,1213.5,16473.0,108.0,115.734364,32.882157,False,ZSFY,Fuyang Xiguan Airport,,2025
+芜湖/宣州,WHA,ZSWA,芜湖,安徽省,340200,100.76,70878.1,16467.0,109.0,118.66687,31.1045,False,ZSWA,Wuhu Xuanzhou Airport,,2025
+林芝/米林,LZY,ZUNZ,林芝,西藏自治区,540400,96.78,4454.8,9968.0,110.0,94.335297,29.303301,False,ZUNZ,Nyingchi Mainling Airport,,2025
+西昌/青山,XIC,ZUXC,西昌,四川省,513400,95.5,1022.1,8747.0,111.0,102.183998,27.9891,False,ZUXC,Xichang Qingshan Airport,,2025
+洛阳/北郊,LYA,ZHLY,洛阳,河南省,410300,95.49,617.4,186600.0,112.0,112.388,34.7411,False,ZHLY,Luoyang Beijiao Airport,,2025
+邯郸,HDG,ZBHD,邯郸,河北省,130400,95.23,1191.1,10516.0,113.0,114.424126,36.524824,False,ZBHD,Handan Airport,,2025
+大同/云冈,DAT,ZBDT,大同,山西省,140200,95.06,1900.4,20556.0,114.0,113.480509,40.06139,False,ZBDT,Datong Yungang International Airport,,2025
+库车/龟兹,KCA,ZWKC,库车,新疆维吾尔自治区,652900,91.29,625.1,12544.0,115.0,82.872917,41.677856,False,ZWKC,Kuqa Qiuci Airport,,2025
+大庆/萨尔图,DQA,ZYDQ,大庆,黑龙江省,230600,90.04,1903.2,7157.0,116.0,125.138642,46.750883,False,ZYDQ,Daqing Sartu Airport,,2025
+万州/五桥,WXN,ZUWX,万州,重庆市,500000,89.19,732.1,12789.0,117.0,108.433,30.8017,False,ZUWX,Wanzhou Wuqiao Airport,,2025
+临汾/尧都,LFQ,ZBLF,临汾,山西省,141000,89.03,1626.0,13619.0,118.0,111.641236,36.132629,False,ZBLF,Linfen Yaodu Airport,,2025
+吐鲁番/交河,TLQ,ZWTL,吐鲁番,新疆维吾尔自治区,650400,88.69,144.1,12666.0,119.0,89.0987,43.0308,False,ZWTL,Turpan Jiaohe Airport,,2025
+佳木斯/松江,JMU,ZYJM,佳木斯,黑龙江省,230800,87.58,1464.8,6560.0,120.0,130.46426,46.842793,False,ZYJM,Jiamusi Songjiang International Airport,,2025
+长治/王村,CIH,ZBCZ,长治,山西省,140400,85.1,2003.9,9722.0,121.0,113.125999,36.247501,False,ZBCZ,Changzhi Wangcun Airport,,2025
+琼海/博鳌,BAR,ZJQH,琼海,海南省,469002,84.88,2882.4,13281.0,122.0,110.452766,19.140951,False,ZJQH,Qionghai Bo'ao Airport,,2025
+腾冲/驼峰,TCZ,ZPTC,腾冲,云南省,530500,84.23,2407.6,7890.0,123.0,98.485833,24.938056,False,ZUTC,Tengchong Tuofeng Airport,,2025
+菏泽/牡丹,HZA,ZSHZ,菏泽,山东省,371700,83.78,1514.0,11183.0,124.0,115.736748,35.212972,False,ZSHZ,Heze Mudan Airport,,2025
+上饶/三清山,SQD,ZSSR,上饶,江西省,361100,83.41,146.8,6704.0,125.0,117.9643,28.3797,False,ZSSR,Shangrao Sanqingshan Airport,,2025
+日照/山字河,RIZ,ZSRZ,日照,山东省,371100,78.43,2151.8,67218.0,126.0,119.324403,35.405033,False,ZSRZ,Rizhao Shanzihe Airport,,2025
+常德/桃花源,CGD,ZGCD,常德,湖南省,430700,78.28,,32862.0,127.0,111.639999,28.9189,False,ZGCD,Changde Taohuayuan Airport,,2025
+乌海,WUA,ZBUH,乌海,内蒙古自治区,150300,77.09,647.2,7556.0,128.0,106.7993,39.7934,False,ZBUH,Wuhai Airport,,2025
+吉安/井冈山,JGS,ZSGS,吉安,江西省,360800,72.28,507.6,7998.0,129.0,114.737,26.856899,False,CN-0081,Jinggangshan Airport,,2025
+克拉玛依/古海,KRY,ZWKM,克拉玛依,新疆维吾尔自治区,650200,72.22,1156.3,19132.0,130.0,84.9527,45.46655,False,ZWKM,Karamay Airport,,2025
+唐山/三女河,TVS,ZBSN,唐山,河北省,130200,65.3,564.9,5450.0,131.0,118.002625,39.7178,False,ZBSN,Tangshan Sannühe Airport,,2025
+延安/南泥湾,ENY,ZLYA,延安,陕西省,610600,64.46,489.2,11274.0,132.0,109.464083,36.479413,False,ZLYA,Yan'an Nanniwan Airport,,2025
+白山/长白山,NBS,ZYBS,白山,吉林省,220600,63.37,6.2,4668.0,133.0,127.602222,42.066944,False,ZYBS,Changbaishan Airport,,2025
+石河子/花园,SHF,ZWHZ,石河子,新疆维吾尔自治区,659001,62.79,970.6,27308.0,134.0,85.8905,44.2421,False,ZWHZ,Shihezi Huayuan Airport,,2025
+塔城/千泉,TCG,ZWTC,塔城,新疆维吾尔自治区,654200,61.19,339.6,50834.0,135.0,83.340797,46.672501,False,ZWTC,Tacheng Qianquan Airport,,2025
+庆阳,IQN,ZLQY,庆阳,甘肃省,621000,60.74,159.4,30154.0,136.0,107.598896,35.802638,False,ZLQY,Qingyang Xifeng Airport,,2025
+铜仁/凤凰,TEN,ZUTR,铜仁,贵州省,520600,60.49,338.9,5734.0,137.0,109.308889,27.883333,False,ZUTR,Tongren Fenghuang Airport,,2025
+广元/盘龙,GYS,ZUGU,广元,四川省,510800,59.55,195.4,105500.0,138.0,105.694571,32.390254,False,ZUGU,Guangyuan Panlong Airport,,2025
+齐齐哈尔/三家子,NDG,ZYQQ,齐齐哈尔,黑龙江省,230200,59.12,722.7,4294.0,139.0,123.914179,47.229969,False,ZYQQ,Qiqihar Sanjiazi Airport,,2025
+吕梁/大武,LLV,ZBLL,吕梁,山西省,141100,57.47,1090.4,7081.0,140.0,111.142778,37.683333,False,ZBLL,Lüliang Dawu Airport,,2025
+博乐/阿拉山口,BPL,ZWBL,博乐,新疆维吾尔自治区,652700,56.89,428.1,55114.0,141.0,82.30007,44.895461,False,ZWBL,Bole Alashankou Airport,,2025
+巴中/恩阳,BZX,ZUBZ,巴中,四川省,511900,56.38,54.1,55306.0,142.0,106.644872,31.73842,False,CN-0062,Bazhong Enyang Airport,,2025
+汉中/城固,HZG,ZLHZ,汉中,陕西省,610700,54.59,769.4,5500.0,143.0,107.203817,33.133527,False,ZLHZ,Hanzhong Chenggu Airport,,2025
+莎车/叶尔羌,QSZ,ZWSC,莎车,新疆维吾尔自治区,653100,52.17,1023.6,7790.0,144.0,77.056149,38.24542,False,ZWSC,Shache Airport,,2025
+忻州/五台山,WUT,ZBXZ,忻州,山西省,140900,51.87,129.4,4714.0,145.0,112.969173,38.597456,False,ZBXZ,Xinzhou Wutaishan Airport,,2025
+阿拉尔/塔里木,ACF,ZWAL,阿拉尔,新疆维吾尔自治区,659002,51.12,545.6,8205.0,146.0,81.26206,40.434748,False,ZWAL,Aral Tarim Airport,,2025
+安康/富强,AKA,ZLAK,安康,陕西省,610900,47.94,1082.1,7284.0,147.0,108.87338,32.75696,False,ZLAK,Ankang Fuqiang Airport,,2025
+宜春/明月山,YIC,ZSYC,宜春,江西省,360900,47.83,50.3,5325.0,148.0,114.3062,27.8025,False,ZSYC,Yichun Mingyueshan Airport,,2025
+保山/云瑞,BSD,ZPBS,保山,云南省,530500,47.43,1559.9,4056.0,149.0,99.168297,25.053301,False,ZPBS,Baoshan Yunrui Airport,,2025
+潍坊,WEF,ZSWF,潍坊,山东省,370700,46.93,17350.1,5676.0,150.0,119.119003,36.646702,False,ZSWF,Weifang Nanyuan Airport,,2025
+昌都/邦达,BPX,ZUBD,昌都,西藏自治区,540300,46.89,1294.6,5152.0,151.0,97.1082992553711,30.553600311279297,False,ZUBD,Qamdo Bangda Airport,,2025
+郴州/北湖,HCZ,ZGCZ,郴州,湖南省,431000,45.56,0.8,3865.0,152.0,112.845404,25.753419,False,ZGCZ,Chenzhou Beihu Airport,,2025
+昭通,ZAT,ZPZT,昭通,云南省,530600,45.47,2031.4,5396.0,153.0,103.691511,27.205843,False,CN-0421,Zhaotong Zhaoyang Airport,,2025
+图木舒克/唐王城,TWC,ZWTS,图木舒克,新疆维吾尔自治区,659003,45.19,402.5,7044.0,154.0,79.233408,39.886663,False,TWC,Tumxuk Tangwangcheng Airport,,2025
+鸡西/兴凯湖,JXA,ZYJX,鸡西,黑龙江省,230300,43.77,525.8,3278.0,155.0,131.193,45.293,False,ZYJX,Jixi Xingkaihu Airport,,2025
+迪庆/香格里拉,DIG,ZPDQ,迪庆,云南省,533400,42.83,1608.6,4836.0,156.0,99.6772,27.7936,False,ZPDQ,Diqing Shangri-La Airport,,2025
+怀化/芷江,HJJ,ZGCJ,怀化,湖南省,431200,41.75,17.8,10531.0,157.0,109.704666,27.443087,False,ZGCJ,Huaihua Zhijiang Airport,,2025
+玉树/巴塘,YUS,ZLYS,玉树,青海省,632700,40.55,1095.3,4100.0,158.0,97.036389,32.836389,False,ZLYS,Yushu Batang Airport,,2025
+三明/沙县,SQJ,ZSSM,三明,福建省,350400,39.05,651.9,7267.0,159.0,117.8336,26.4263,False,ZSSM,Sanming Shaxian Airport,,2025
+陇南/成县,LNL,ZLLN,陇南,甘肃省,621200,38.88,47.6,4502.0,160.0,105.790014,33.789918,False,ZLLN,Longnan Chengzhou Airport,,2025
+九江/庐山,JIU,ZSJJ,九江,江西省,360400,38.25,,3642.0,161.0,115.801111,29.476944,False,ZSJJ,Jiujiang Lushan Airport,,2025
+巴彦淖尔/天吉泰,RLK,ZBYZ,巴彦淖尔,内蒙古自治区,150800,36.72,634.9,4645.0,162.0,107.74093,40.926358,False,ZBYZ,Bayannur Tianjitai Airport,,2025
+格尔木,GOQ,ZLGM,格尔木,青海省,632800,36.23,1335.7,3946.0,163.0,94.786102,36.4006,False,ZLGM,Golmud Airport,,2025
+湘西/边城,DXJ,ZGXX,湘西,湖南省,433100,36.1,0.9,3664.0,164.0,109.5218,28.4972,False,ZGXX,Xiangxi Biancheng Airport,,2025
+满洲里/西郊,NZH,ZBMZ,满洲里,内蒙古自治区,150700,34.68,227.9,3789.0,165.0,117.33,49.566667,False,ZBMZ,Manzhouli Xijiao Airport,,2025
+黑河/瑷珲,HEK,ZYHE,黑河,黑龙江省,231100,34.51,140.5,5154.0,166.0,127.308884,50.171621,False,ZYHE,Heihe Aihui Airport,,2025
+景德镇/罗家,JDZ,ZSJD,景德镇,江西省,360200,33.14,174.7,3290.0,167.0,117.176003,29.3386,False,ZSJD,Jingdezhen Luojia Airport,,2025
+安庆/天柱山,AQG,ZSAQ,安庆,安徽省,340800,33.06,435.3,3248.0,168.0,117.050003,30.582199,False,ZSAQ,Anqing Tianzhushan Airport / Anqing North Air Base,,2025
+中卫/沙坡头,ZHY,ZLZW,中卫,宁夏回族自治区,640500,32.96,1591.4,13952.0,169.0,105.154454,37.573125,False,ZLZW,Zhongwei Shapotou Airport,,2025
+二连浩特/赛乌素,ERL,ZBER,二连浩特,内蒙古自治区,152500,32.78,91.7,5006.0,170.0,112.091081,43.424079,False,ZBER,Erenhot Saiwusu International Airport,,2025
+池州/九华山,JUH,ZSJH,池州,安徽省,341700,32.41,632.1,8855.0,171.0,117.6856,30.7403,False,JUH,Chizhou Jiuhuashan Airport,,2025
+武夷山,WUS,ZSWY,武夷山,福建省,350700,31.94,36.3,3178.0,172.0,118.000999,27.7019,False,ZSWY,Nanping Wuyishan Airport,,2025
+黄山/屯溪,TXN,ZSTX,黄山,安徽省,341000,31.8,711.8,9403.0,173.0,118.255997,29.733299,False,ZSTX,Huangshan Tunxi International Airport,,2025
+岳阳/三荷,YYA,ZGYY,岳阳,湖南省,430600,31.66,6.0,2978.0,174.0,113.281574,29.311699,False,ZGYY,Yueyang Sanhe Airport,,2025
+信阳/明港,XAI,ZHXY,信阳,河南省,411500,30.39,,2862.0,175.0,114.079141,32.540819,False,ZHXY,Xinyang Minggang Airport,,2025
+张掖/甘州,YZY,ZLZY,张掖,甘肃省,620700,29.79,190.3,3026.0,176.0,100.675003,38.801899,False,ZLZY,Zhangye Ganzhou Airport,,2025
+秦皇岛/北戴河,BPE,ZBDH,秦皇岛,河北省,130300,29.27,239.8,11365.0,177.0,119.061384,39.666384,False,ZBDH,Qinhuangdao Beidaihe Airport,,2025
+锦州/锦州湾,JNZ,ZYJZ,锦州,辽宁省,210700,28.52,608.9,2112.0,178.0,121.277114,40.936032,False,ZYJZ,Jinzhou Bay Airport,,2025
+奇台/江布拉克,JBK,ZWQT,奇台,新疆维吾尔自治区,652300,28.22,36.2,4299.0,179.0,89.55014,44.166086,False,CN-0417,Qitai Jiangbulake Airport,,2025
+漠河/古莲,OHE,ZYMH,漠河,黑龙江省,232700,27.14,61.7,3706.0,180.0,122.422759,52.916871,False,ZYMH,Mohe Gulian Airport,,2025
+伊春/林都,LDS,ZYLD,伊春,黑龙江省,230700,26.87,161.4,3132.0,181.0,129.019125,47.752056,False,ZYLD,Yichun Lindu Airport,,2025
+鄂州/花湖,EHU,ZHEC,鄂州,湖北省,420700,26.24,1145751.3,43990.0,182.0,115.03926,30.341178,False,ZHEC,Ezhou Huahu International Airport,,2025
+玉林/福绵,YLX,ZGYL,玉林,广西壮族自治区,450900,24.16,34.0,3464.0,183.0,110.119996,22.433042,False,ZGYL,Yulin Fumian Airport,,2025
+大兴安岭/鄂伦春,JGD,ZYJD,大兴安岭,黑龙江省,232700,23.57,257.9,3641.0,184.0,124.1175,50.371389,False,ZYJD,Daxing'anling Elunchun Airport,,2025
+金昌/金川,JIC,ZLJC,金昌,甘肃省,620300,23.17,89.4,3247.0,185.0,102.348333,38.542222,False,ZLJC,Jinchang Jinchuan Airport,,2025
+牡丹江/海浪,MDG,ZYMD,牡丹江,黑龙江省,231000,22.1,215.9,1731.0,186.0,129.568634,44.525172,False,ZYMD,Mudanjiang Hailang International Airport,,2025
+韶关/丹霞,HSC,ZGSG,韶关,广东省,440200,21.99,7.4,3670.0,187.0,113.420998,24.9786,False,CN-0079,Shaoguan Danxia Airport,,2025
+阆中/古城,LZG,ZULA,阆中,四川省,511300,21.3,,5209.0,188.0,106.034417,31.50191,False,LZG,Langzhong Gucheng Airport,,2025
+白城/长安,DBC,ZYBA,白城,吉林省,220800,20.49,,1726.0,189.0,123.019722,45.505278,False,ZYBA,Baicheng Chang'an Airport,,2025
+通化/三源浦,TNH,ZYTN,通化,吉林省,220500,19.84,10.9,1838.0,190.0,125.733963,42.048435,False,ZYTN,Tonghua Sanyuanpu Airport,,2025
+临沧/博尚,LNJ,ZPLC,临沧,云南省,530900,19.73,1053.7,2074.0,191.0,100.025002,23.7381,False,ZPLC,Lincang Boshang Airport,,2025
+朔州/滋润,SZH,ZBSG,朔州,山西省,140600,19.6,27.0,2000.0,192.0,112.691552,39.273241,False,ZBSG,Shuozhou Zirun Airport,,2025
+邵阳/武冈,WGN,ZGSY,邵阳,湖南省,430500,19.52,,2396.0,193.0,110.641042,26.806123,False,ZGSY,Shaoyang Wugang Airport,,2025
+张家口/宁远,ZQZ,ZBZJ,张家口,河北省,130700,19.51,47.2,1621.0,194.0,114.933395,40.738664,False,ZBZJ,Zhangjiakou Ningyuan Airport,,2025
+于田/万方,YTW,ZWYT,于田,新疆维吾尔自治区,653200,19.47,56.7,2580.0,195.0,81.7827,36.8085,False,ZWYT,Yutian Wanfang Airport,,2025
+文山/砚山,WNH,ZPWS,文山,云南省,532600,19.39,174.0,9546.0,196.0,104.3255,23.5583,False,ZPWS,Wenshan Puzhehei Airport,,2025
+安阳/红旗渠,HQQ,ZHQQ,安阳,河南省,410500,19.34,0.1,1916.0,197.0,114.461944,35.870833,False,ZHQQ,Anyang Hongqiqu Airport,,2025
+阿里/昆莎,NGQ,ZUAL,阿里,西藏自治区,542500,19.17,25.2,2330.0,198.0,80.053971,32.09794,False,ZUAL,Ngari Gunsa Airport,,2025
+永州/零陵,LLF,ZGLG,永州,湖南省,431100,18.74,0.4,1559.0,199.0,111.610043,26.338661,False,ZGLG,Yongzhou Lingling Airport,,2025
+普洱/思茅,SYM,ZPSM,普洱,云南省,530800,18.57,826.0,2135.0,200.0,100.959,22.793301,False,ZPSM,Pu'er Simao Airport,,2025
+扎兰屯/成吉思汗,NZL,ZBZL,扎兰屯,内蒙古自治区,150700,18.53,217.8,69347.0,201.0,122.768662,47.865942,False,ZBZL,Zhalantun Genghis Khan Airport,,2025
+霍林郭勒/霍林河,HUO,ZBHZ,霍林郭勒,内蒙古自治区,150500,16.96,44.7,1912.0,202.0,119.407222,45.487222,False,ZBHZ,Holingol Huolinhe Airport,,2025
+攀枝花/保安营,PZI,ZUZH,攀枝花,四川省,510400,16.75,167.8,1912.0,203.0,101.79852,26.54,False,ZUZH,Panzhihua Bao'anying Airport,,2025
+松原/查干湖,YSQ,ZYSQ,松原,吉林省,220700,15.85,211.3,33354.0,204.0,124.552121,44.931143,False,ZYSQ,Songyuan Chaganhu Airport,,2025
+营口/兰旗,YKH,ZYYK,营口,辽宁省,210800,15.75,705.6,1734.0,205.0,122.3586,40.542524,False,ZYYK,Yingkou Lanqi Airport,,2025
+邢台/褡裢,XNT,ZBXT,邢台,河北省,130500,15.44,1.7,1392.0,206.0,114.4293,36.8831,False,ZBXT,Xingtai Dalian Airport,,2025
+丽水,LIJ,ZSLI,丽水,浙江省,331100,14.63,25.4,1543.0,207.0,119.839,28.3727,False,CN-0422,Lishui Airport,,2025
+鞍山/腾鳌,AOG,ZYAS,鞍山,辽宁省,210300,12.99,,1068.0,208.0,122.853996,41.105301,False,ZYAS,Anshan Teng'ao Airport / Anshan Air Base,,2025
+固原/六盘山,GYU,ZLGY,固原,宁夏回族自治区,640400,12.75,187.8,4543.0,209.0,106.216944,36.078889,False,ZLGY,Guyuan Liupanshan Airport,,2025
+沧源/佤山,CWJ,ZPCW,沧源,云南省,530900,12.64,527.6,1324.0,210.0,99.373169,23.276331,False,ZPCW,Cangyuan Washan Airport,,2025
+梅州/梅县,MXZ,ZGMX,梅州,广东省,441400,12.61,0.9,1955.0,211.0,116.097857,24.263425,False,ZGMX,Meizhou Meixian Changgangji International Airport,,2025
+日喀则/和平,RKZ,ZURK,日喀则,西藏自治区,540200,12.59,364.6,1524.0,212.0,89.299157,29.350876,False,ZURK,Xigaze Peace Airport / Shigatse Air Base,,2025
+梧州/西江,WUZ,ZGWZ,梧州,广西壮族自治区,450400,12.34,20.1,88583.0,213.0,111.09331,23.40316,False,ZGWZ,Wuzhou Xijiang Airport,,2025
+昭苏/天马,ZFL,ZWZS,昭苏,新疆维吾尔自治区,654000,11.73,47.1,2612.0,214.0,81.223013,43.088477,False,CN-0359,Zhaosu Tianma Airport,,2025
+若羌/楼兰,RQA,ZWRQ,若羌,新疆维吾尔自治区,652800,11.67,28.4,2531.0,215.0,88.008333,38.974722,False,ZWRQ,Ruoqiang Loulan Airport,,2025
+承德/普宁,CDE,ZBCD,承德,河北省,130800,11.51,37.1,1230.0,216.0,118.073889,41.1225,False,ZBCD,Chengde Puning Airport,,2025
+澜沧/景迈,JMJ,ZPJM,澜沧,云南省,530800,11.36,531.4,1562.0,217.0,99.784012,22.417733,False,ZPJM,Lancang Jingmai Airport,,2025
+甘南/夏河,GXH,ZLXH,甘南,甘肃省,623000,11.23,81.4,1324.0,218.0,102.622261,34.819014,False,ZLXH,Gannan Xiahe Airport,,2025
+阿拉善左旗/巴彦浩特,AXF,ZBAL,阿拉善左旗,内蒙古自治区,152900,10.86,56.3,3219.0,219.0,105.58416,38.748317,False,AXF,Alxa Left Banner Bayanhot Airport,,2025
+乌兰察布/集宁,UCB,ZBUC,乌兰察布,内蒙古自治区,150900,10.66,55.3,5050.0,220.0,113.107274,41.130266,False,ZBUC,Ulanqab Jining Airport,,2025
+果洛/玛沁,GMQ,ZLGL,果洛,青海省,632600,10.62,432.2,1136.0,221.0,100.301144,34.418066,False,ZLGL,Golog Maqên Airport,,2025
+且末/玉都,IQM,ZWCM,且末,新疆维吾尔自治区,652800,10.14,10.2,2586.0,222.0,85.465462,38.234516,False,ZWCM,Qiemo Yudu Airport,,2025
+黔江/武陵山,JIQ,ZUQJ,黔江,重庆市,500000,9.83,5.6,1369.0,223.0,108.831111111,29.5133333333,False,ZUQJ,Qianjiang Wulingshan Airport,,2025
+丹东/浪头,DDG,ZYDD,丹东,辽宁省,210600,9.53,219.6,750.0,224.0,124.28669,40.025453,False,ZYDD,Dandong Langtou International Airport,,2025
+富蕴/可可托海,FYN,ZWFY,富蕴,新疆维吾尔自治区,654300,9.4,22.1,36512.0,225.0,89.512006,46.804169,False,ZWFY,Fuyun Koktokay Airport,,2025
+毕节/飞雄,BFJ,ZUBJ,毕节,贵州省,520500,9.31,5.0,870.0,226.0,105.472097,27.267066,False,ZUBJ,Bijie Feixiong Airport,,2025
+稻城/亚丁,DCY,ZUDC,稻城,四川省,513300,8.96,131.6,1064.0,227.0,100.060317,29.31632,False,ZUDC,Daocheng Yading Airport,,2025
+抚远/东极,FYJ,ZYFY,抚远,黑龙江省,230800,8.64,1.2,1624.0,228.0,134.36298,48.197219,False,ZYFY,Fuyuan Dongji Airport,,2025
+建三江/湿地,JSJ,ZYJS,建三江,黑龙江省,230800,8.64,,4683.0,229.0,132.65792,47.108248,False,ZYJS,Jiansanjiang Shidi Airport,,2025
+海西/茫崖,HTT,ZLHX,海西,青海省,632800,7.63,506.7,1122.0,230.0,90.837843,38.201645,False,ZLHX,Huatugou Airport,,2025
+阿尔山/伊尔施,YIE,ZBES,阿尔山,内蒙古自治区,152200,6.73,23.2,1496.0,231.0,119.9117,47.3106,False,ZBES,Arxan Yi'ershi Airport,,2025
+安顺/黄果树,AVA,ZUAS,安顺,贵州省,520400,6.63,0.1,1799.0,232.0,105.873333,26.260556,False,ZUAS,Anshun Huangguoshu Airport,,2025
+黔南/荔波,LLB,ZULB,黔南,贵州省,522700,6.62,80.8,1616.0,233.0,107.961667,25.4525,False,ZULB,Libo Airport,,2025
+巴里坤/大河,DHH,ZWLK,巴里坤,新疆维吾尔自治区,650500,6.21,0.6,712.0,234.0,93.137164,43.756544,False,ZWLK,Barkol Dahe Airport,,2025
+六盘水/月照,LPF,ZUPS,六盘水,贵州省,520200,6.14,0.0,589.0,235.0,104.979,26.609417,False,ZUPS,Liupanshui Yuezhao Airport,,2025
+三沙/永兴,,,三沙,海南省,460300,5.76,255.7,722.0,236.0,112.338695,16.831839,True,,,OurAirports 无此机场，坐标用所在市县政府驻地,2025
+甘孜/格萨尔,GZG,ZUGZ,甘孜,四川省,513300,5.39,7.5,684.0,237.0,99.554167,31.7575,False,ZUGZ,Garze Gesar Airport,,2025
+朝阳,CHG,ZYCY,朝阳,辽宁省,211300,5.11,33.2,106484.0,238.0,120.434998,41.538101,False,ZYCY,Chaoyang Airport,,2025
+绥芬河/东宁,HSF,ZYSD,绥芬河,黑龙江省,231000,4.96,0.4,442.0,239.0,130.843889,44.453889,False,ZYSD,Suifenhe Dongning Airport,,2025
+新源/那拉提,NLT,ZWNL,新源,新疆维吾尔自治区,654000,4.89,44.9,1522.0,240.0,83.3786,43.4318,False,ZWNL,Xinyuan Nalati Airport,,2025
+海西/德令哈,HXD,ZLDL,海西,青海省,632800,4.71,279.0,866.0,241.0,97.268658,37.125286,False,ZLDL,Haixi Delingha Airport,,2025
+五大连池/德都,DTU,ZYDU,五大连池,黑龙江省,231100,4.44,,1302.0,242.0,126.128374,48.441037,False,ZYDU,Wudalianchi Dedu Airport,,2025
+赣州/瑞金,JRJ,ZSRJ,赣州,江西省,360700,4.32,,438.0,243.0,116.077016,25.960236,False,CN-0347,Ganzhou Ruijin Airport,,2025
+布尔津/喀纳斯,KJI,ZWKN,布尔津,新疆维吾尔自治区,654300,4.27,12.4,1067.0,244.0,86.9959,48.2223,False,ZWKN,Burqin Kanas Airport,,2025
+亳州,BZJ,ZSBO,亳州,安徽省,341600,3.74,8.2,325.0,245.0,115.911859,33.560777,False,CN-0413,Bozhou Airport (under construction),,2025
+九寨/黄龙,JZH,ZUJZ,九寨,四川省,513200,3.2,0.3,594.0,246.0,103.682222,32.853333,False,ZUJZ,Jiuzhai Huanglong Airport,,2025
+重庆/巫山,WSK,ZUWS,重庆,重庆市,500000,3.15,214.5,1321.0,247.0,109.708958,31.06896,False,ZUWS,Chongqing Wushan Airport,,2025
+阿坝/红原,AHJ,ZUHY,阿坝,四川省,513200,2.81,,1583.0,248.0,102.35224,32.53154,False,ZUHY,Hongyuan Airport,,2025
+百色/巴马,AEB,ZGBS,百色,广西壮族自治区,451000,2.32,1.1,252.0,249.0,106.959999,23.7206,False,ZGBS,Baise (Bose) Bama Airport,,2025
+天水/麦积山,THQ,ZLTS,天水,甘肃省,620500,2.06,,284.0,250.0,105.860343,34.5601,False,ZLTS,Tianshui Maijishan Airport,,2025
+塔什库尔干/红其拉甫,HQL,ZWTK,塔什库尔干,新疆维吾尔自治区,653100,1.62,13.7,386.0,251.0,75.288877,37.661333,False,CN-0237,Tashikuergan Hongqilafu Airport,,2025
+凯里/黄平,KJH,ZUKJ,凯里,贵州省,522600,1.44,,4777.0,252.0,107.988,26.972,False,ZUKJ,Kaili Huangping Airport,,2025
+阿里/普兰,APJ,ZUPL,阿里,西藏自治区,542500,1.29,,246.0,253.0,81.13317,30.397898,False,CN-0354,Ali Pulan Airport,,2025
+重庆/仙女山,CQW,ZUWL,重庆,重庆市,500000,1.05,11.5,208.0,254.0,107.693664,29.465658,False,ZUWL,Chongqing Xiannüshan Airport,,2025
+海北/祁连,HBQ,ZLHB,海北,青海省,632200,1.04,75.1,232.0,255.0,100.645065,38.008068,False,ZLHB,Haibei Qilian Airport,,2025
+宁蒗/泸沽湖,NLH,ZPNL,宁蒗,云南省,530700,0.79,7.5,96.0,256.0,100.7593,27.5403,False,NLH,Ninglang Luguhu Airport,,2025
+嘉兴/南湖,JNH,ZSJX,嘉兴,浙江省,330400,0.74,70.5,59.0,257.0,120.663056,30.698056,False,CN-0154,Jiaxing Nanhu Airport,,2025
+神农架/红坪,HPG,ZHSN,神农架,湖北省,429021,0.67,,112.0,258.0,110.34,31.626,False,ZHSN,Shennongjia Hongping Airport,,2025
+甘孜/康定,KGT,ZUKD,甘孜,四川省,513300,0.64,,176.0,259.0,101.73872,30.142464,False,ZUKD,Kangding Airport,,2025
+日喀则/定日,DDR,ZUDR,日喀则,西藏自治区,540200,0.5,4.0,110.0,260.0,86.798,28.604567,False,CN-0236,Shigatse Tingri Airport,,2025
+山南/隆子,LGZ,ZUSH,山南,西藏自治区,540500,0.48,0.0,106.0,261.0,92.348082,28.422422,False,ZUSH,Shannan Longzi Airport,,2025
+额济纳旗/桃来,EJN,ZBEN,额济纳旗,内蒙古自治区,152900,0.44,,715.0,262.0,101.0005,42.0155,False,EJN,Ejin Banner Taolai Airport,,2025
+阿拉善右旗/巴丹吉林,RHT,ZBAR,阿拉善右旗,内蒙古自治区,152900,0.39,,650.0,263.0,101.546,39.225,False,RHT,Alxa Right Banner Badanjilin Airport,,2025
+长海/大长山岛,CNI,ZYCH,长海,辽宁省,210200,0.22,,408.0,264.0,122.66696,39.266441,False,ZYCH,Changhai Dachangshandao Airport,,2025
+河池/金城江,HCJ,ZGHC,河池,广西壮族自治区,451200,0.2,,48.0,265.0,107.710819,24.804344,False,ZGHC,Hechi Jinchengjiang Airport,,2025
+和静/巴音布鲁克,HJB,ZWHJ,和静,新疆维吾尔自治区,652800,0.02,,40.0,266.0,83.995543,42.976395,False,CN-0415,Hejing Bayinbuluke Airport,,2025
+连城/冠豸山,LCX,ZSLO,连城,福建省,350800,,,,267.0,116.745907,25.67592,False,ZSLO,Liancheng Guanzhishan Airport,,2025
+黔东南/黎平,HZH,ZUNP,黔东南,贵州省,522600,,,29051.0,268.0,109.1499,26.32217,False,ZUNP,Liping Airport,,2025
+铜仁/德江,DEJ,ZUDJ,铜仁,贵州省,520600,,,,,108.1631,28.121,False,ZUDJ,Tongren Dejiang Airport (Under Construction),已颁证尚未正式通航（排名表注）,2025
+蚌埠/滕湖,BFY,ZSBA,蚌埠,安徽省,340300,,,,,117.058344,33.166292,False,CN-0476,Bengbu Tenghu Airport,已颁证尚未正式通航（排名表注）,2025

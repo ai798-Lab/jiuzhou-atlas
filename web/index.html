@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>九州图鉴</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="app-title">九州图鉴</h1>
+        <p id="app-subtitle"></p>
+      </div>
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="搜城市、省份或奇观" autocomplete="off" aria-label="搜索城市、省份或奇观"
+               role="combobox" aria-expanded="false" aria-controls="search-list">
+        <ul id="search-list" class="search-list" role="listbox" hidden></ul>
+      </div>
+      <nav class="tools" aria-label="功能">
+        <button type="button" class="btn" data-panel="wonders">奇观</button>
+        <button type="button" class="btn" data-panel="advisors">顾问</button>
+        <button type="button" class="btn" data-panel="explorer">探索器</button>
+      </nav>
+    </header>
+
+    <div class="resbar" id="resbar" role="toolbar" aria-label="国情资源栏：点一项切到对应视角"></div>
+
+    <main class="main" id="main">
+      <aside class="lens-bar" aria-label="视角">
+        <div class="lens-title">视角</div>
+        <div class="lens-list" id="lens-list" role="radiogroup" aria-label="选择视角"></div>
+      </aside>
+
+      <section class="map-wrap" id="map-wrap" aria-label="地图">
+        <canvas id="map" tabindex="0" aria-label="六边形数据地图：拖动平移，滚轮或双指缩放，方向键平移，加减号缩放"></canvas>
+        <div class="zoom-ctl">
+          <button type="button" class="btn icon" id="zoom-in" aria-label="放大">＋</button>
+          <button type="button" class="btn icon" id="zoom-out" aria-label="缩小">－</button>
+          <button type="button" class="btn icon" id="zoom-fit" aria-label="复位全图">⤢</button>
+        </div>
+        <div class="legend" id="legend" aria-live="polite"></div>
+        <div class="inset" id="inset" role="img" aria-label="南海诸岛小图">
+          <canvas></canvas>
+        </div>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <div class="loading" id="loading">正在载入数据…</div>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="详情面板" hidden>
+        <div class="panel-head">
+          <div class="grab" aria-hidden="true"></div>
+          <h2 id="panel-title">详情</h2>
+          <button type="button" class="btn icon" id="panel-close" aria-label="关闭面板">✕</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <button type="button" class="link" id="open-sources">数据来源说明</button>
+      <span class="muted foot-note" id="foot-note">数据口径与年份见来源</span>
+    </footer>
+  </div>
+
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dlg-head">
+      <h2 id="sources-title">数据来源</h2>
+      <button type="button" class="btn icon" id="sources-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="dlg-body" id="sources-body"></div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

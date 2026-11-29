@@ -1,0 +1,371 @@
+adcode,name,province_adcode,unit_type,year,population_wan,gdp_yi,gdp_per_capita_yuan,tertiary_share,estimated,estimated_fields,source_url,source_type,data_status,note
+130100,石家庄市,130000,prefecture,2025,1124.69,8651.7,76926,65.56,False,,https://www.sjz.gov.cn/columns/3b027198-9da1-4d9f-90e5-278a79356d57/202605/26/ef0e7319-722e-4588-ad83-82a69809b9b7.html,official,ok,
+130200,唐山市,130000,prefecture,2025,771.25,10450.2,135406,44.54,False,,https://www.tjnj.net/tjgbimg/2026/031608298osb.pdf,mirror+search_snippet,ok,常住人口取自 https://www.tjnjdata.com/tjgbimg/2026/031608298osb.pdf（唐山市 2025 年国民经济和社会发展统计公报）
+130300,秦皇岛市,130000,prefecture,2025,310.07,2200.4,70965,58.02,False,,https://m.thepaper.cn/newsDetail_forward_32511107,mirror,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.qinhuangdao.gov.cn/index/news/details.html?id=46（行政区划-市情概况-秦皇岛市人民政府）
+130400,邯郸市,130000,prefecture,2025,916.68,4920.1,53628,53.84,False,,https://www.hd.gov.cn/hdzfxxgk/gszbm/auto23694/202606/t20260612_2205418.html,official,ok,
+130500,邢台市,130000,prefecture,2025,,,,,False,,,none,missing,检索只命中下辖区县公报，市级数据未取得
+130600,保定市,130000,prefecture,2025,1008.61,5002.5,49482,55.41,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/73717.html,mirror,ok,
+130700,张家口市,130000,prefecture,2025,401.12,1970.7,49000,56.92,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/76993.html,mirror,ok,
+130800,承德市,130000,prefecture,2025,326.01,2001.7,61400,45.58,False,,https://tjj.chengde.gov.cn/art/2026/6/22/art_1415_1119143.html,official,ok,人均GDP=GDP/年末常住人口
+130900,沧州市,130000,prefecture,2025,717.96,4930.9,68679,56.45,False,,https://tj.cangzhou.gov.cn/tj/c101217/202602/7dc8e082563d4a16b4e30a87b6445eaf.shtml,official,ok,人均GDP=GDP/年末常住人口；三产=GDP-一产-二产；常住人口取自 https://www.cangzhou.gov.cn/cangzhou/c100058/202309/051c9db2f2c243918b98d67b567752d3.shtml（人口民族_沧州市人民政府）
+131000,廊坊市,130000,prefecture,2025,544.66,4040.5,74030,,False,,https://www.lf.gov.cn/UploadFiles/jrlf/2026/6/202606041647452973.pdf,official,ok,
+131100,衡水市,130000,prefecture,2025,,2011.8,,54.51,False,,http://www.hengshui.gov.cn/art/2026/4/21/art_53_623377.html,official,partial,
+140100,太原市,140000,prefecture,2025,552.606,5382.45,97401,71.11,False,,https://stats.taiyuan.gov.cn/sjjd/20260202/30281546.html,official,ok,人均GDP=GDP/年末常住人口；三产=GDP-一产-二产；常住人口取自 http://m.toutiao.com/group/7645258660679811603/（2025年末，太原市常住人口为552.606万人_太原日报）
+140200,大同市,140000,prefecture,2025,304.4,1815.0,59554,62.01,False,,https://www.dt.gov.cn/dtszf/tjgb/202604/400d1c17bc124ef4869c12052aa924c3.shtml,official,ok,
+140300,阳泉市,140000,prefecture,2025,128.02,870.6,68005,56.8,False,,http://tjj.yq.gov.cn/tjfx/202602/t20260203_2167958.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://app.yq.gov.cn/scfq/（阳泉市人民政府门户网站-山城风情）；GDP 取阳泉市统计局《2025年全市经济稳中有进、质效提升》
+140400,长治市,140000,prefecture,2025,307.5,2558.3,82892,41.5,False,,https://tjj.changzhi.gov.cn/tjsj/tjgb/202606/t20260615_3176372.html,official,ok,
+140500,晋城市,140000,prefecture,2025,215.0,2429.9,112821,41.4,False,,https://www.jcgov.gov.cn/zfsj/tjsj/202606/t20260610_2359187.shtml,official,ok,
+140600,朔州市,140000,prefecture,2025,156.1,1303.7,83337,54.11,False,,http://sztj.shuozhou.gov.cn/tjsj/tjgb/202606/t20260601_774486.html,official,ok,
+140700,晋中市,140000,prefecture,2025,329.45,2462.6,74252,54.15,False,,https://tjj.sxjz.gov.cn/tjgb12/tjgb/content_568471,official,ok,常住人口取自 https://tjj.sxjz.gov.cn/tjxx/content_571201（2025年全市各县(区、市)常住人口情况_统计信息(月度公开)_晋中市统计局）
+140800,运城市,140000,prefecture,2025,,2248.0,,51.31,False,,https://www.yuncheng.gov.cn/doc/2026/05/28/610280.shtml,official,partial,
+140900,忻州市,140000,prefecture,2025,256.5,1330.4,51474,53.89,False,,https://tjj.sxxz.gov.cn/tjsj/tjgb1/202605/t20260509_4181054.html,official,ok,
+141000,临汾市,140000,prefecture,2025,383.14,2513.8,65406,51.23,False,,http://www.linfen.gov.cn/contents/154/9952.html,official,ok,
+141100,吕梁市,140000,prefecture,2025,328.08,2575.02,78070,41.24,False,,http://app.lvliang.gov.cn/sjll/tjgb/202604/P020260507580372457315.pdf,official,ok,
+150100,呼和浩特市,150000,prefecture,2025,366.1,4278.3,117213,65.65,False,,http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html,official,ok,
+150200,包头市,150000,prefecture,2025,277.4,4711.9,170105,50.84,False,,http://tjj.baotou.gov.cn/tjyw/tjgb/202604/t20260424_896820.html,official,ok,
+150300,乌海市,150000,prefecture,2025,54.9,540.75,98497,,False,,http://tjj.wuhai.gov.cn/tjj/zfxxgk9/fdzdgknr55/tjxx39/843340/2396787/index.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.wuhai.gov.cn/wuhai/xxgk4/zfxxgkzl/805465/805469/2228201/2426547/index.html（2025年乌海市常住人口主要数据公报）
+150400,赤峰市,150000,prefecture,2025,388.7,2407.1,61562,53.45,False,,https://www.chifeng.gov.cn/zwgk/xxgkzl/fdzdgknr/tjsj_103/tjgb/202604/t20260427_2759185.html,official,ok,
+150500,通辽市,150000,prefecture,2025,275.2,1737.7,62847,44.94,False,,https://tjj.tongliao.gov.cn/xwzx/sjfbyjd/tjbg/202604/t20260421_1044488.html,official,ok,
+150600,鄂尔多斯市,150000,prefecture,2025,224.5,6122.2,272704,28.16,False,,https://tjj.ordos.gov.cn/zwgk/zfxxgk/fdzdgknr/czyjs/202608/t20260819_1911720.html,official,ok,
+150700,呼伦贝尔市,150000,prefecture,2025,211.9,1749.74,82147,46.49,False,,https://tjj.hlbe.gov.cn/upload_hlbe/download?id=798484&siteId=27,official,ok,
+150800,巴彦淖尔市,150000,prefecture,2025,147.0,1277.6,86322,45.14,False,,https://tjj.bynr.gov.cn/tjjztzl/tjgb/202604/t20260428_93320.html,official,ok,
+150900,乌兰察布市,150000,prefecture,2025,155.7,1260.3,80272,51.15,False,,https://www.wulanchabu.gov.cn/tjgb1/1955125.html,official,ok,
+152200,兴安盟,150000,prefecture,2025,135.5,850.09,62278,41.87,False,,http://tjj.xam.gov.cn/xamtj/2026-04/14/article_2026041410043838558.html,official,ok,
+152500,锡林郭勒盟,150000,prefecture,2025,110.3,1289.84,116728,37.4,False,,https://tjj.xlgl.gov.cn/tjj/tjyw/tjgb/2026041609172882865/index.html,official,ok,
+152900,阿拉善盟,150000,prefecture,2025,26.8,418.8,155111,44.75,False,,http://www.crei.com.cn/file/br.aspx?id=20260521111832&op=sczz,mirror+search_snippet,ok,
+210100,沈阳市,210000,prefecture,2025,927.6,9100.3,98281,63.11,False,,https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf,official,ok,
+210200,大连市,210000,prefecture,2025,754.4,9516.9,126185,58.66,False,,https://stats.dl.gov.cn/attach/0/2604220940529347.pdf,official,ok,
+210300,鞍山市,210000,prefecture,2025,,2180.4,,63.04,False,,http://tjj.anshan.gov.cn/html/TJJ/202602/0177009952200863.html,official,partial,
+210400,抚顺市,210000,prefecture,2025,,1003.8,,,False,,https://www.fushun.gov.cn/zwgk/002009/002009003/20260303/0a7f9dd6-7725-42be-9365-5469233e43f3.html,official,partial,
+210500,本溪市,210000,prefecture,2025,121.85,1006.0,82562,56.94,True,population_wan,https://www.benxi.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2026/05/25/%E4%BA%8C%E3%80%87%E4%BA%8C%E4%BA%94%E5%B9%B4%E6%9C%AC%E6%BA%AA%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）；取《二〇二五年本溪市国民经济和社会发展统计公报》PDF：地区生产总值1006.0亿元，第三产业增加值572.8亿元，“全年人均地区生产总值82562元”；公报未发布常住人口
+210600,丹东市,210000,prefecture,2025,,1019.2,,54.98,False,,https://maptable.com/tjgb/2025/%E8%BE%BD%E5%AE%81%E7%9C%81/%E4%B8%B9%E4%B8%9C%E5%B8%82/report/liao-ning-sheng-2025-nian-dan-dong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2,mirror+search_snippet,partial,
+210700,锦州市,210000,prefecture,2025,257.5,1365.3,53021,56.93,False,,https://www.jz.gov.cn/info/1069/126762.htm,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.jz.gov.cn/info/1097/5029.htm（2025年锦州市各县区常住人口情况-锦州市统计局）
+210800,营口市,210000,prefecture,2025,,1570.2,,60.44,False,,http://www.yingkou.gov.cn/006/006006/20260427/f718aa8e-8cf7-46bc-b881-1691d6cd7c24.html,official,partial,
+210900,阜新市,210000,prefecture,2025,151.8,651.8,42938,54.48,False,,https://www.fuxin.gov.cn/content/2026/1039727.html,official,ok,人均GDP=GDP/年末常住人口
+211000,辽阳市,210000,prefecture,2025,149.0,1001.2,67195,48.92,False,,http://tjj.liaoyang.gov.cn/tjgz/002003/20260130/66a20e0e-79cd-4ca5-ac55-bde1c84b631e.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.liaoyang.gov.cn/zjly/001001/001001004/20260603/65506815-07a5-4c09-a4f8-c439b3f23279.html（辽阳人口-辽阳网站欢迎您!）
+211100,盘锦市,210000,prefecture,2025,,1417.6,,45.27,False,,https://tjj.panjin.gov.cn/2026_02/05_09/content-551637.html,official,partial,
+211200,铁岭市,210000,prefecture,2025,,788.9,,55.57,False,,http://www.tieling.gov.cn/tieling/zwgk/zfxxgk/fdzdgknr/tjxx/sjsj/2026012309172727775/index.html,official,partial,
+211300,朝阳市,210000,prefecture,2025,,1156.7,,51.02,False,,https://www.chaoyang.gov.cn/html/CYSZF/202607/0178487541498375.html,official,partial,
+211400,葫芦岛市,210000,prefecture,2025,230.58,1013.7,43963,52.01,True,population_wan,https://hld.gov.cn/zwgk/fdzdgknr/tjxx/gongbao/202605/t20260526_1237937.html,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+220100,长春市,220000,prefecture,2025,910.5,8005.59,87925,58.84,False,,http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html,official,ok,人均GDP=GDP/年末常住人口
+220200,吉林市,220000,prefecture,2025,347.54,1702.3,48982,50.19,True,population_wan,https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202608/t20260825_3665455.html,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）；首轮误抓省公报，已改用吉林省统计局发布的吉林市公报
+220300,四平市,220000,prefecture,2025,160.98,601.6,37371,49.34,False,,https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202609/t20260908_3668990.html,official,ok,人均GDP=GDP/年末常住人口
+220400,辽源市,220000,prefecture,2025,88.85,547.09,60619,65.62,False,,http://www.crei.com.cn/file/br.aspx?id=20260804172320&op=bz,mirror+search_snippet,ok,
+220500,通化市,220000,prefecture,2025,114.7,592.14,51625,60.54,False,,http://www.tonghua.gov.cn/zwgk/tjgb/202610/t20261009_784664.html,official,ok,人均GDP=GDP/年末常住人口
+220600,白山市,220000,prefecture,2025,87.53,590.17,67425,62.49,False,,https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202609/t20260907_3668512.html,official,ok,人均GDP=GDP/年末常住人口
+220700,松原市,220000,prefecture,2025,205.5,1030.6,49727,51.64,False,,http://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202609/t20260907_3668534.html,official,ok,
+220800,白城市,220000,prefecture,2025,141.86,626.52,43672,51.87,False,,http://www.jlbc.gov.cn/sjfx_3333/tjgb_218/202608/t20260804_1040227.html,official,ok,
+222400,延边朝鲜族自治州,220000,prefecture,2025,187.33,1064.08,56606,59.22,False,,https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202609/t20260908_3668981.html,official,ok,
+230100,哈尔滨市,230000,prefecture,2025,988.7,6188.5,62592,67.89,False,,https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf,official,ok,人均GDP=GDP/年末常住人口
+230200,齐齐哈尔市,230000,prefecture,2025,369.5,1402.1,37946,53.43,True,population_wan,http://www.qqhr.gov.cn/qqhe/c100657/202605/c02_624785.shtml,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+230300,鸡西市,230000,prefecture,2025,137.7,648.5,46655,48.56,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/80295.html,mirror,ok,常住人口取自 http://www.jixi.gov.cn/jixi/c100050/zjjx.shtml（走进鸡西_ 鸡西市人民政府）
+230400,鹤岗市,230000,prefecture,2025,,392.2,,51.86,False,,https://www.hegang.gov.cn/hegang/tjgb/202608/92535.shtml,official,partial,
+230500,双鸭山市,230000,prefecture,2025,111.5,571.1,51221,44.2,True,population_wan,http://www.shuangyashan.gov.cn/sys/be55d427b1a74f13ac39877f3814751f/202607/c07_251231.shtml,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+230600,大庆市,230000,prefecture,2025,263.7,2693.2,101631,43.04,False,,https://www.daqing.gov.cn/daqing/tongjigongbao/202605/412489/files/2025%E5%B9%B4%E5%A4%A7%E5%BA%86%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official,ok,
+230700,伊春市,230000,prefecture,2025,80.2,380.9,47316,48.12,False,,http://epaper.ycsrm.cn/ycrb/pc/att/202604/28/6b9679b3-2fb2-41cc-8fb0-8f32c905037c.pdf,mirror,ok,
+230800,佳木斯市,230000,prefecture,2025,,1052.3,,50.58,False,,https://www.jms.gov.cn/jms/c100020/202604/c04_299391.shtml,official,partial,
+230900,七台河市,230000,prefecture,2025,,249.4,,55.5,False,,https://www.qth.gov.cn/qth/c100285/202610/46b39f54420c4ede9b9217036e5bdb34.shtml,official,partial,三产占比取公报三次产业结构比
+231000,牡丹江市,230000,prefecture,2025,216.5,1094.8,50567,63.07,True,population_wan,https://www.mdj.gov.cn/mdjsrmzf/c100093/202604/c03_1045548.shtml,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）；原 250 万为《国土空间总体规划》2025 年规划目标，已删除；牡丹江 2025 年统计公报（市统计局，2026-04-29，附件 PDF）只发布户籍人口 230.0 万人，未发布年末常住人口；原文“人均地区生产总值50567元”
+231100,黑河市,230000,prefecture,2025,119.0,742.3,62378,54.6,False,,https://www.heihe.gov.cn/hhs/c103137/202604/c11_352062.shtml,official,ok,人均GDP=GDP/年末常住人口
+231200,绥化市,230000,prefecture,2025,339.4,1285.1,37522,44.59,False,,https://www.suihua.gov.cn/sh/tjxx/202605/c12_234334.shtml,official,ok,
+232700,大兴安岭地区,230000,prefecture,2025,,177.5,,64.0,False,,https://dxal.gov.cn/dxal/c100066/202606/c13_339001.shtml,official,partial,
+320100,南京市,320000,prefecture,2025,963.85,19428.78,201575,68.03,False,,https://tjj.nanjing.gov.cn/tjxx/202602/t20260204_5786807.html,official,ok,人均GDP=GDP/年末常住人口；常住人口 963.85 万人取南京市卫健委《2024—2025年全市人口与卫生有关统计指标(一)》“年末常住人口数 963.85” https://wjw.nanjing.gov.cn/njswshjhsywyh/202607/t20260727_5883557.html ，与公报转载“年末全市常住人口963.85万人”一致（抽取日志中的 983.3 万是宁波的数，未采用）
+320200,无锡市,320000,prefecture,2025,753.74,16773.94,223000,52.23,False,,http://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml,official,ok,
+320300,徐州市,320000,prefecture,2025,896.71,9957.22,111042,55.32,False,,http://news.qq.com/rain/a/20260202A02ZVU00,mirror,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjgb.hongheiku.com/xjtjgb/xj2020/74173.html（(江苏省)2025年徐州市国民经济和社会发展统计公报-红黑统计公报库）
+320400,常州市,320000,prefecture,2025,541.54,11158.7,207000,52.16,False,,https://tjj.changzhou.gov.cn/html/tjj/2026/OEJQMFCO_0506/29035.html,official,ok,
+320500,苏州市,320000,prefecture,2025,1304.77,27695.1,213000,52.87,False,,https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml,official,ok,
+320600,南通市,320000,prefecture,2025,771.17,12801.5,166000,49.67,True,population_wan,https://tjj.nantong.gov.cn/ntstj/tjgb/content/1ec09dea-c5e4-47ef-b20f-666dd2883307.html,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+320700,连云港市,320000,prefecture,2025,456.2,4830.94,105667,47.47,False,,http://tjj.lyg.gov.cn/tjxxw/upload/4fcfb3b2-ba61-411a-9de2-59b7746d88e7.pdf,official,ok,
+320800,淮安市,320000,prefecture,2025,449.34,5630.11,124879,53.56,False,,https://tjj.huaian.gov.cn/tjgb/content/17775648/1778659427789n1us7Pf5.html,official,ok,
+320900,盐城市,320000,prefecture,2025,661.1,8045.3,121000,51.58,False,,https://www.yancheng.gov.cn/art/2026/6/24/art_128_4433718.html,official,ok,
+321000,扬州市,320000,prefecture,2025,456.49,8056.75,176493,50.23,False,,https://tjj.yangzhou.gov.cn/tjgb/art/2026/art_5277f078f6ba4d9e834309d68721e41c.html,official,ok,人均GDP=GDP/年末常住人口
+321100,镇江市,320000,prefecture,2025,322.33,5736.78,177849,51.96,False,,https://www.zhenjiang.gov.cn/tjj/tjgb/202605/08c976733fe441c2b622a0ba227fa2bc.shtml,official,ok,
+321200,泰州市,320000,prefecture,2025,445.1,7255.27,162583,49.12,False,,https://tjj.taizhou.gov.cn/xxgk/fdzdgknr/tjxx/tjgb/art/2026/art_2be9ac8eac814cd784c0ece81a1ee73b.html,official+search_snippet,ok,常住人口取自 https://www.lhratings.com/uploads/file/20261117/g52038a0414.pdf（地方政府与城投企业债务风险研究报告—泰州市）
+321300,宿迁市,320000,prefecture,2025,495.73,5026.6,101398,50.78,False,,http://www.suqian.gov.cn/cnsq/sjdt/202605/b4c6e068f19b45c9b3b70bcb047335d2.shtml,official,ok,人均GDP=GDP/年末常住人口
+330100,杭州市,330000,prefecture,2025,1270.0,23011.0,181732,73.86,False,,https://tjj.hangzhou.gov.cn/col/col1229279682/art/2026/art_99cf56b3747b44b492375d4b4d4943d3.html,official,ok,
+330200,宁波市,330000,prefecture,2025,983.3,18716.0,190879,55.45,False,,https://tjj.ningbo.gov.cn/col/col1229042825/art/2026/art_b2b660dd55464802bf39f27f4b070f2a.html,official,ok,
+330300,温州市,330000,prefecture,2025,990.2,10213.9,103411,61.7,False,,https://wztjj.wenzhou.gov.cn/col/col1243860/art/2026/art_6a0ac3c3dd574721bca674e0b747484c.html,official,ok,三产占比取公报三次产业结构比
+330400,嘉兴市,330000,prefecture,2025,561.3,7851.06,139935,49.61,False,,https://tjj.jiaxing.gov.cn/col/col1512321/art/2026/art_38e28ce32b7c4e6bba2b1888752f97cc.html,official,ok,
+330500,湖州市,330000,prefecture,2025,347.2,4452.8,128249,49.78,False,,https://www.huzhou.gov.cn/col/col1229213530/art/2026/art_945b52b8d3ef40ecbed464a16572c8b0.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.huzhou.gov.cn/col/col1229213500/（2025年湖州市人口主要数据公报）
+330600,绍兴市,330000,prefecture,2025,544.3,8932.0,164314,50.0,False,,https://tjj.sx.gov.cn/col/col1229362069/art/2026/art_34727e7cbaa64db69cace9d0d9daf64a.html,official,ok,三产占比取公报三次产业结构比
+330700,金华市,330000,prefecture,2025,726.9,7313.47,101029,60.3,False,,http://tjj.jinhua.gov.cn/col/col1229317895/art/2026/art_7bf4836ea4b5443f806fb6046a1cb616.html,official,ok,三产占比取公报三次产业结构比
+330800,衢州市,330000,prefecture,2025,229.7,2401.63,104510,55.4,False,,http://tjj.qz.gov.cn/col/col1512010/art/2026/art_78a8059f27f64655a18c5a21ca098fad.html,official,ok,三产占比取公报三次产业结构比
+330900,舟山市,330000,prefecture,2025,118.1,2346.1,199000,48.37,False,,https://zstj.zhoushan.gov.cn/col/col1229339440/art/2026/art_13c3d4da635a4da7b861de509b95b6b0.html,official,ok,
+331000,台州市,330000,prefecture,2025,676.0,7005.87,103637,52.99,False,,https://www.zjtz.gov.cn/col/col1229697771/art/2026/art_883523022a6843d68df265dec5a0a2f7.html,official,ok,人均GDP=GDP/年末常住人口
+331100,丽水市,330000,prefecture,2025,253.9,2301.4,90769,59.0,False,,https://tjj.lishui.gov.cn/col/col1229892127/art/2026/art_5e69a4a7abeb492e94ef56c7cc838050.html,official,ok,三产占比取公报三次产业结构比
+340100,合肥市,340000,prefecture,2025,1000.5,14210.0,142029,60.87,False,,https://www.tjnjdata.com/tjgbimg/2026/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf,mirror+search_snippet,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.hefei.gov.cn/public/14891/112441085.html（合肥市2025年末分县(市)区常住人口情况_合肥市统计局）
+340200,芜湖市,340000,prefecture,2025,,5402.69,,51.79,False,,https://tjj.wuhu.gov.cn/tjxx/tjgb/8939438.html,official,partial,
+340300,蚌埠市,340000,prefecture,2025,,2421.1,,58.0,False,,https://tjj.bengbu.gov.cn/zfxxgk/public/22261/52769515.html,official,partial,
+340400,淮南市,340000,prefecture,2025,300.0,1750.1,58154,54.64,False,,https://tjj.huainan.gov.cn/zxfbyjd/551865247.html,official,ok,
+340500,马鞍山市,340000,prefecture,2025,218.3,2920.9,133251,54.81,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/76325.html,mirror,ok,
+340600,淮北市,340000,prefecture,2025,190.8,1419.15,74379,55.58,False,,https://tj.huaibei.gov.cn/group3/M00/07/1C/CqETMmqovAWAL0KiAAnZ0G61zac858.pdf,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://mzj.huaibei.gov.cn/zwgk/public/39/65188635.html（关于对淮北市第十七届人民代表大会第七次会议第JY008号建议的答复）
+340700,铜陵市,340000,prefecture,2025,129.0,1415.4,109215,48.34,False,,http://www.crei.com.cn/file/br.aspx?id=20260728154340&op=sczu,mirror+search_snippet,ok,
+340800,安庆市,340000,prefecture,2025,405.3,3306.1,81121,53.73,False,,https://www.anqing.gov.cn/tjsj/tjgb/2007357161.html,official,ok,
+341000,黄山市,340000,prefecture,2025,,1204.9,,61.9,False,,https://www.huangshan.gov.cn/group1/M00/1C/28/wKiM92nyza2APO9XAAopjvU8d3Q769.pdf,official,partial,
+341100,滁州市,340000,prefecture,2025,403.2,4221.11,104690,46.01,False,,https://tjj.chuzhou.gov.cn/qwfb/1104459705.html,official,ok,人均GDP=GDP/年末常住人口；原 398.7 万为 2020 年末数（十四五人口规划），已替换；2025 年末常住人口 403.2 万人取《滁州市2025年国民经济和社会发展统计公报》原文“年末常住人口403.2万人，常住人口城镇化率65.87%”，官方站点检索未命中全文，取红黑统计公报库转载 https://tjgb.hongheiku.com/xjtjgb/xj2020/75890.html（mirror）；GDP 4221.11 亿元取滁州市统计局《2025年全市经济运行情况》
+341200,阜阳市,340000,prefecture,2025,800.1,3777.6,47096,58.99,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/74384.html,mirror,ok,
+341300,宿州市,340000,prefecture,2025,517.4,2538.4,48820,56.99,False,,https://tjj.ahsz.gov.cn/group1/M00/09/AC/Cp8OO2pEtxOASuGoAAvPDzDMChc431.pdf,official,ok,
+341500,六安市,340000,prefecture,2025,425.7,2407.3,56549,53.04,False,,https://tjj.luan.gov.cn/public/6608391/10762405.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.luan.gov.cn/public/content/10778618（2025年六安市常住人口425.7万人_六安市统计局）
+341600,亳州市,340000,prefecture,2025,481.4,2621.1,54182,54.67,False,,https://tj.bozhou.gov.cn/upload_bz/download?id=1038459&siteId=27,official,ok,三产=GDP-一产-二产
+341700,池州市,340000,prefecture,2025,130.9,1225.0,93000,50.4,False,,https://www.chizhou.gov.cn/Content/show/782457.html,official,ok,
+341800,宣城市,340000,prefecture,2025,246.3,2148.6,86761,48.15,False,,http://tjj.xuancheng.gov.cn/News/show/1706688.html,official,ok,
+350100,福州市,350000,prefecture,2025,852.1,15112.32,177354,58.96,False,,https://www.fuzhou.gov.cn/zwgk/tjxx/ndbg/202604/t20260414_5308173.htm,official,ok,人均GDP=GDP/年末常住人口
+350200,厦门市,350000,prefecture,2025,536.5,8980.37,167388,61.93,False,,https://tjj.xm.gov.cn/tjzl/ndgb/202603/t20260325_2991064.htm,official,ok,人均GDP=GDP/年末常住人口
+350300,莆田市,350000,prefecture,2025,318.4,3579.52,112281,50.56,False,,https://www.putian.gov.cn/zfxxgk/bmzfxxgk/ptstjj/zfxxgk/fdzdgknr/tjx/tjgb_20383/202605/P020260509320981033335.pdf,official,ok,
+350400,三明市,350000,prefecture,2025,240.1,2511.98,104232,51.9,False,,https://www.sm.gov.cn/zw/tjxx/tjgb/202606/t20260615_2215907.htm,official,ok,
+350500,泉州市,350000,prefecture,2025,890.0,13778.34,154813,47.53,False,,https://tjj.quanzhou.gov.cn/zwgk/zfxxgk/fdzdgknr/tjxx/tjgb/202603/t20260331_3279583.htm,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://mzj.quanzhou.gov.cn/mzyw/tzgg/202608/P020260825358400323690.pdf（2025 年度泉州市老龄事业发展公报）
+350600,漳州市,350000,prefecture,2025,508.4,6154.12,121144,46.29,False,,http://tjj.zhangzhou.gov.cn/cms/html/zzstjj/2026-04-11/855086469.html,official,ok,
+350700,南平市,350000,prefecture,2025,260.4,2189.73,83785,49.2,False,,https://tjj.np.gov.cn/cms/html/tjxxw/2026-04-21/1799889923.html,official,ok,
+350800,龙岩市,350000,prefecture,2025,266.8,3578.55,133628,49.65,False,,https://www.longyan.gov.cn/sj/tjgb/202604/t20260416_2286634.htm,official,ok,
+350900,宁德市,350000,prefecture,2025,317.3,4251.72,134124,35.25,False,,https://www.ningde.gov.cn/zwgk/tjxx/tjgb/202604/t20260424_2454702.htm,official,ok,
+360100,南昌市,360000,prefecture,2025,,8141.69,,55.26,False,,https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml,official,partial,
+360200,景德镇市,360000,prefecture,2025,161.756,1189.6,73543,,False,,http://tjj.jiangxi.gov.cn/jxstjj/col/col38582/content/content_2016057245191639040.html,official,ok,人均GDP=GDP/年末常住人口；原 1190 为发布会取整表述，已替换：GDP 1189.6 亿元取江西省统计局《2025年1-12月份各设区市主要经济指标》（2026-01-27）；景德镇 2025 年公报（jdz.gov.cn t1089125）正文为图片无法抽取，常住人口 161.7560 万人取区划地名网转载的公报原文“2025年末，全市常住人口161.7560万人…常住人口城镇化率为69.99%” http://www.xzqh.org/show/china/2025/36/360200.html（mirror）
+360300,萍乡市,360000,prefecture,2025,178.63,1276.04,71220,56.02,False,,http://www.jxslx.gov.cn/jxslx/c100127/pc/content/2062787573180911616/content_2062787573180911616.html,official,ok,
+360400,九江市,360000,prefecture,2025,448.42,4246.51,94544,55.01,False,,https://tjj.jiujiang.gov.cn/zwgk/tjxx/tjgb/202605/P020260529360111000821.pdf,official,ok,
+360500,新余市,360000,prefecture,2025,118.96,1215.6,102186,,False,,http://tjj.jiangxi.gov.cn/jxstjj/col/col38582/content/content_2016057245191639040.html,official,ok,人均GDP=GDP/年末常住人口；GDP 1215.6 亿元取江西省统计局《2025年1-12月份各设区市主要经济指标》；常住人口 118.96 万取区划地名网转载“2025年末，全市常住人口118.96万人” https://www.xzqh.org/show/china/2025/36/360500.html（mirror）
+360600,鹰潭市,360000,prefecture,2025,114.5,1459.41,127413,43.52,False,,https://tjgb.hongheiku.com/djs/70467.html,mirror,ok,
+360700,赣州市,360000,prefecture,2025,895.62,5221.29,58284,54.05,False,,https://www.ganzhou.gov.cn/zfxxgk/tjzdtjgb/202604/1b37e470e6bb4595898b58acae70bf33/files/8b192e9d9a8a4e99ae0421dc7e5e2915.pdf,official,ok,
+360800,吉安市,360000,prefecture,2025,427.14,3105.7,72040,49.12,False,,http://tj.jian.gov.cn/uploadfile/55/Attachment/430ea0d9f5.pdf,official,ok,
+360900,宜春市,360000,prefecture,2025,482.1,3930.24,80871,51.19,False,,https://www.yichun.gov.cn/yctjj/tjgb/pc/content/2049683229472845824/content_2049683229472845824.html,official,ok,
+361000,抚州市,360000,prefecture,2025,354.57,2298.11,64914,49.42,False,,http://www.jxfz.gov.cn/art/2026/11/18/art_24615_4492574.html,official,ok,
+361100,上饶市,360000,prefecture,2025,627.1,3935.9,62366,52.3,False,,http://www.zgsr.gov.cn/tjj/ndtjgb/202604/26a427c58672438d83de37556a6a6b42.shtml,official,ok,
+370100,济南市,370000,prefecture,2025,961.6,14210.0,147775,64.48,False,,http://jntj.jinan.gov.cn/col/col57208/art/2026/art_1e497fa4b017a151930551ad36d7b5df.html,official,ok,人均GDP=GDP/年末常住人口
+370200,青岛市,370000,prefecture,2025,1051.55,17560.67,166998,63.61,False,,https://epaper.qingdaonews.com/qdrb/resfile/2026-04-08/07/qdrb2026040807.pdf,mirror,ok,人均GDP=GDP/年末常住人口
+370300,淄博市,370000,prefecture,2025,460.64,5088.89,110474,50.4,False,,https://tj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13077_n_1605682680.3204/doc_69d4a9fb40b23975bdc7abd6_a638ca10b9c6a0ca4e54246140e73599.pdf,official+search_snippet,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13077_n_1605682680.3204/doc_69d4a9fb40b23975bdc7abd6_a638ca10b9c6a0ca4e54246140e73599.pdf（2025年淄博市国民经济和社会发展统计公报）
+370400,枣庄市,370000,prefecture,2025,380.04,2502.52,65849,54.02,False,,http://stjj.zaozhuang.gov.cn/xwzx/tjgb/202604/t20260414_2268853.html,official,ok,人均GDP=GDP/年末常住人口
+370500,东营市,370000,prefecture,2025,221.08,4502.73,203670,36.54,False,,http://dystjj.dongying.gov.cn/module/download/downfile.jsp?classid=0&filename=84f65185e02447f88139418f493fe00d.pdf,official,ok,人均GDP=GDP/年末常住人口
+370600,烟台市,370000,prefecture,2025,700.05,11350.98,162145,51.38,False,,https://www.yantai.gov.cn/col/col43176/art/2026/art_e32aa66a577f49e5a90c3246a32e166f.html,official,ok,人均GDP=GDP/年末常住人口
+370700,潍坊市,370000,prefecture,2025,927.12,8587.36,92624,50.33,False,,http://www.wfsq.gov.cn/91/2038423055801389056.html,official,ok,人均GDP=GDP/年末常住人口
+370800,济宁市,370000,prefecture,2025,812.93,6128.1,75383,53.19,False,,https://tjj.jining.gov.cn/module/download/downfile.jsp?classid=0&filename=ef37863a917c4a58b785993b69ec730c.pdf&showname=2025%E5%B9%B4%E6%B5%8E%E5%AE%81%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official,ok,人均GDP=GDP/年末常住人口
+370900,泰安市,370000,prefecture,2025,523.18,3803.5,72700,49.75,False,,https://tjj.taian.gov.cn/art/2026/4/28/art_167293_10300912.html?xxgkhide=1,official,ok,人均GDP=GDP/年末常住人口
+371000,威海市,370000,prefecture,2025,291.16,3896.09,133813,54.81,False,,https://tjj.weihai.gov.cn/attach/0/5fa352b1c0c64abd8c1e15e87944966b.pdf,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.weihai.gov.cn/attach/0/5fa352b1c0c64abd8c1e15e87944966b.pdf（2025 年威海市国民经济和社会发展统计公报）
+371100,日照市,370000,prefecture,2025,291.05,2689.96,92423,49.72,False,,http://tjj.rizhao.gov.cn/module/download/downfile.jsp?classid=0&filename=bc0d8da55bae421e92c0360e17ce674a.pdf,official,ok,人均GDP=GDP/年末常住人口
+371300,临沂市,370000,prefecture,2025,,6862.2,,52.18,False,,https://tjj.linyi.gov.cn/info/1259/15158.htm,official,partial,
+371400,德州市,370000,prefecture,2025,542.66,4214.61,77666,48.1,False,,http://dztj.dezhou.gov.cn/n54289016/n54289061/n54289115/c99531086/part/99531091.pdf,official,ok,人均GDP=GDP/年末常住人口
+371500,聊城市,370000,prefecture,2025,575.86,3304.15,57378,46.07,False,,http://tjj.liaocheng.gov.cn/resources/public/20260327/69c636ca306812a92d8eb574.pdf,official,ok,人均GDP=GDP/年末常住人口
+371600,滨州市,370000,prefecture,2025,384.77,3558.17,92475,46.04,False,,http://tj1.binzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=d3b894681c2a484fb8d7be6d9b084c64.pdf,official,ok,人均GDP=GDP/年末常住人口
+371700,菏泽市,370000,prefecture,2025,,4920.0,,,False,,http://www.heze.cn/hzrb/pc/att/202601/16/9b842749-06cd-41c6-a076-87364570f540.pdf,mirror,partial,
+410100,郑州市,410000,prefecture,2025,1313.8,15244.6,116264,62.17,False,,http://m.toutiao.com/group/7632324010281288243/,mirror,ok,
+410200,开封市,410000,prefecture,2025,468.7,2860.06,60950,52.76,False,,http://tjj.kaifeng.gov.cn/kfstjjwz/cqsgb/pc/content/content_2054018474073174016.html,official,ok,
+410300,洛阳市,410000,prefecture,2025,708.3,6164.52,87033,56.18,False,,http://www.ly.gov.cn/2026/05-11/1060337.html,official,ok,人均GDP=GDP/年末常住人口
+410400,平顶山市,410000,prefecture,2025,484.4,2929.4,60276,51.97,False,,https://www.pds.gov.cn/contents/22179/468637.html,official,ok,
+410500,安阳市,410000,prefecture,2025,535.0,2765.8,51485,52.99,False,,https://tjj.anyang.gov.cn/2026/05-26/2509724.html,official,ok,
+410600,鹤壁市,410000,prefecture,2025,155.4,1144.12,73506,44.33,False,,https://tjj.hebi.gov.cn/zfxxgk/fdzdgknr/tjxx/tjgb/art/2026/art_4a81e71ec6194081ae314e8331257bc4.html,official,ok,
+410700,新乡市,410000,prefecture,2025,609.1,3687.07,60533,,False,,https://www.xinxiang.gov.cn/zjxx/sjfb/tjfx/10772338.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.xinxiang.gov.cn/zjxx/jjfz/10199170.html（综合实力_新乡市人民政府）
+410800,焦作市,410000,prefecture,2025,346.7,2479.6,71221,52.61,False,,https://oss.jiaozuo.gov.cn/4108000001/upload-file/files/20260617/b10d4ba7a3a746b1bb7df94c4df344a0.pdf,official,ok,
+410900,濮阳市,410000,prefecture,2025,366.1,2106.17,57530,52.13,False,,https://www.puyang.gov.cn/content/2026/mob_938825.html,official,ok,人均GDP=GDP/年末常住人口；常住人口 366.10 万取区划地名网转载“2025年末，全市常住人口366.10万人” http://www.xzqh.org/show/china/41/410900.html（mirror）
+411000,许昌市,410000,prefecture,2025,434.6,3583.4,82348,51.57,False,,https://www.xuchang.gov.cn/xcsrmzfsjfb/037003/20260512/7129ddbc-01f7-4f05-bd11-ebcae800f449.html,official,ok,
+411100,漯河市,410000,prefecture,2025,233.5,1954.0,83538,52.09,False,,http://rb.lhrb.com.cn/html/2026-06/12/content_193443.htm,mirror,ok,
+411200,三门峡市,410000,prefecture,2025,199.5,1702.61,85088,,False,,https://www.smx.gov.cn/10486/2026/6/2269438.html,official,ok,
+411300,南阳市,410000,prefecture,2025,939.5,5167.86,55006,52.8,False,,https://tj.nanyang.gov.cn/2026/04-20/1398809.html,official,ok,人均GDP=GDP/年末常住人口
+411400,商丘市,410000,prefecture,2025,756.4,3475.38,45753,50.46,False,,https://tjj.shangqiu.gov.cn/zwgk/fdzdgknr/zdlygk17sqstjj/tjgb17sqstjj/content_250301,official,ok,
+411500,信阳市,410000,prefecture,2025,595.7,3196.7,53461,52.76,False,,https://oss.xinyang.gov.cn/xytyptfile/20260526/3b2a0260e7534f52a147c754ee56d6c4.pdf,official,ok,
+411600,周口市,410000,prefecture,2025,859.9,3810.83,44235,52.06,False,,https://tjj.zhoukou.gov.cn:443/sitesources/tjj/upload/d3cb4353adbbf59f5835a1c143d20f50/1778665411014.pdf,official,ok,
+411700,驻马店市,410000,prefecture,2025,665.9,3501.64,52585,52.43,False,,https://www.zhumadian.gov.cn/sjfb/tjgb/202606/t20260623_707029.html,official,ok,人均GDP=GDP/年末常住人口
+420100,武汉市,420000,prefecture,2025,1386.19,22147.35,159771,68.07,False,,https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml,official,ok,人均GDP=GDP/年末常住人口
+420200,黄石市,420000,prefecture,2025,242.82,2430.28,100086,47.41,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508378014873011.pdf,official,ok,人均GDP=GDP/年末常住人口
+420300,十堰市,420000,prefecture,2025,312.45,2704.8,86322,54.8,False,,http://www.shiyan.gov.cn/ywdt/syyw/202605/t20260507_4929624.shtml,official,ok,
+420500,宜昌市,420000,prefecture,2025,390.06,6464.42,165180,49.72,False,,https://tjgb.hongheiku.com/djs/68694.html,mirror,ok,
+420600,襄阳市,420000,prefecture,2025,525.12,6113.85,116000,52.42,False,,http://www.xiangyang.gov.cn/szf/zfxxgk/fdzdgknr/tjxx/tjgb/202606/t20260623_4020465.shtml,official,ok,
+420700,鄂州市,420000,prefecture,2025,106.88,1416.02,132487,50.73,False,,https://tjj.ezhou.gov.cn/zwgk/fdzdgknr/tjgb/202608/t20260813_778036.html,official,ok,人均GDP=GDP/年末常住人口
+420800,荆门市,420000,prefecture,2025,253.43,2602.26,102350,46.96,False,,http://tjj.jingmen.gov.cn/art/2026/4/27/art_11495_1216274.html,official,ok,
+420900,孝感市,420000,prefecture,2025,414.61,3398.86,81723,46.52,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260526325960533223.pdf,official,ok,
+421000,荆州市,420000,prefecture,2025,508.29,3712.34,72745,46.94,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508383487119307.pdf,official,ok,
+421100,黄冈市,420000,prefecture,2025,575.0,3303.59,57454,50.15,False,,https://www.hg.gov.cn/zwgk/public/6636765/1716880.html,official,ok,人均GDP=GDP/年末常住人口
+421200,咸宁市,420000,prefecture,2025,258.93,2033.31,78359,53.41,False,,http://www.xianning.gov.cn/xxgk/xxgkml/tjsj/tjgb/202605/t20260507_4579404.shtml,official,ok,
+421300,随州市,420000,prefecture,2025,198.83,1502.81,75287,48.75,False,,http://www.suizhou.gov.cn/gkxx/shjj/202604/t20260421_1420523.shtml,official,ok,
+422800,恩施土家族苗族自治州,420000,prefecture,2025,,1741.97,,59.43,False,,http://tjj.enshi.gov.cn/xxgk/gkml/qtzdgknr/hygq/202602/t20260226_1784491.shtml,official,partial,
+430100,长沙市,430000,prefecture,2025,1072.14,15737.82,146789,61.9,False,,http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html,official,ok,人均GDP=GDP/年末常住人口
+430200,株洲市,430000,prefecture,2025,382.04,4063.5,106120,46.76,False,,https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/zzs_1/202605/t20260512_33975349.html,official,ok,
+430300,湘潭市,430000,prefecture,2025,267.02,3077.23,114779,48.42,False,,http://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/xts_1/202605/33975345/files/f4a40747dddb439698b17b49eaecedba.pdf,official+search_snippet,ok,常住人口取自 http://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/xts_1/202605/33975345/files/f4a40747dddb439698b17b49eaecedba.pdf（湘潭市 2025 年国民经济和社会发展统计公报）
+430400,衡阳市,430000,prefecture,2025,636.36,4689.55,73286,58.4,False,,https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/hys_1/202605/t20260512_33975342.html,official,ok,
+430500,邵阳市,430000,prefecture,2025,621.7,2883.5,46075,51.2,False,,https://tjj.shaoyang.gov.cn/sytjj/tjxx/202605/795212800af446718b0e41321fc927c4.shtml,official,ok,三产占比取公报三次产业结构比
+430600,岳阳市,430000,prefecture,2025,493.27,5386.88,108604,55.42,False,,https://tjj.yueyang.gov.cn/22777/22781/content_2380060.html,official,ok,
+430700,常德市,430000,prefecture,2025,510.7,4770.9,93419,52.57,False,,https://tjj.changde.gov.cn/zwgk/public/6617368/3906652491.html,official,ok,人均GDP=GDP/年末常住人口
+430800,张家界市,430000,prefecture,2025,146.33,667.8,45637,73.96,False,,https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zjj/202603/t20260303_33924812.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.zjj.gov.cn/c10276/20260602/i1160074.html（2025年末张家界市常住人口146.33万人）
+430900,益阳市,430000,prefecture,2025,369.19,2381.46,64128,40.93,False,,http://tjj.yiyang.gov.cn/4918/4919/content_2170160.html,official,ok,
+431000,郴州市,430000,prefecture,2025,455.74,3502.08,76672,51.48,False,,http://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/czs_1/202605/t20260512_33975324.html,official,ok,
+431100,永州市,430000,prefecture,2025,494.86,2829.58,56778,,False,,https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/yzs_1/202605/t20260521_33982654.html,official,ok,
+431200,怀化市,430000,prefecture,2025,438.39,2191.55,49809,54.71,False,,https://www.huaihua.gov.cn/huaihua/c115180/202605/568d032480714e6c8581d6706b39b94b.shtml,official,ok,
+431300,娄底市,430000,prefecture,2025,368.28,2237.3,60381,51.55,False,,https://www.hnloudi.gov.cn/ldtjj/fxbg/tjgb/202604/bc074353a2ce4634a7b60c90a295c46a.shtml,official,ok,
+433100,湘西土家族苗族自治州,430000,prefecture,2025,236.06,889.5,37434,64.7,False,,http://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/xxz_1/202605/33975294/files/602a896243b34c51ad25f22ef2aa7cc2.pdf,official+search_snippet,ok,常住人口取自 http://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/xxz_1/202605/33975294/files/602a896243b34c51ad25f22ef2aa7cc2.pdf（湘西自治州2025年国民经济和社会发展统计公报）
+440100,广州市,440000,prefecture,2025,1910.1,32039.46,168279,74.95,False,,http://tjj.gz.gov.cn/gkmlpt/content/10/10800/post_10800227.html,official,ok,
+440200,韶关市,440000,prefecture,2025,,1705.1,,53.71,False,,http://www.gd.gov.cn/zwgk/sjfb/dssj/content/mpost_4853627.html,official,partial,
+440300,深圳市,440000,prefecture,2025,1824.85,38731.8,213763,62.54,False,,https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/content/post_12803919.html,official,ok,
+440400,珠海市,440000,prefecture,2025,254.31,4573.1,180700,57.78,False,,https://tjj.zhuhai.gov.cn/attachment/0/437/437426/3920263.pdf,official,ok,
+440500,汕头市,440000,prefecture,2025,557.69,3023.83,54227,57.71,False,,https://www.shantou.gov.cn/attachment/0/152/152182/2533330.pdf,official,ok,
+440600,佛山市,440000,prefecture,2025,979.19,13157.35,134370,48.53,False,,https://www.foshan.gov.cn/attachment/0/619/619640/7181526.pdf,official,ok,人均GDP=GDP/年末常住人口
+440700,江门市,440000,prefecture,2025,482.85,4293.91,88983,48.15,False,,https://www.jiangmen.gov.cn/attachment/0/377/377386/3494630.pdf,official,ok,
+440800,湛江市,440000,prefecture,2025,712.29,3952.94,55504,48.84,False,,https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjgb/content/mpost_2172271.html,official,ok,
+440900,茂名市,440000,prefecture,2025,626.46,4106.4,65504,54.54,False,,http://www.maoming.gov.cn/zwgk/sjfb/tjgb/content/mpost_1612930.html,official,ok,
+441200,肇庆市,440000,prefecture,2025,411.74,2974.84,72107,45.34,False,,https://tjgb.hongheiku.com/djs/76602.html,mirror,ok,
+441300,惠州市,440000,prefecture,2025,619.3,6363.66,103392,41.58,False,,https://www.huizhou.gov.cn/attachment/0/345/345988/5767578.pdf,official,ok,
+441400,梅州市,440000,prefecture,2025,381.56,1583.23,41494,52.43,False,,https://www.meizhou.gov.cn/zwgk/sjfb/sjjdfx/content/mpost_2866772.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.meizhou.gov.cn/zjmz/mzgk/rkmz/mindex.html（梅州市人民政府门户网站 人口民族）
+441500,汕尾市,440000,prefecture,2025,272.19,1546.3,57027,59.77,False,,https://www.shanwei.gov.cn/swstjj/gkmlpt/content/1/1252/post_1252322.html,official,ok,
+441600,河源市,440000,prefecture,2025,281.42,1434.57,50770,53.04,False,,http://www.heyuan.gov.cn/zwgk/tjsj/tjnb/content/post_700667.html,official,ok,
+441700,阳江市,440000,prefecture,2025,261.19,1671.22,63800,46.64,False,,http://www.yangjiang.gov.cn/yjtjj/gkmlpt/content/0/950/post_950526.html,official,ok,
+441800,清远市,440000,prefecture,2025,397.64,2317.47,58188,49.9,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/76962.html,mirror,ok,
+441900,东莞市,440000,prefecture,2025,1080.04,12760.2,119415,43.56,False,,http://tjj.dg.gov.cn/gkmlpt/content/4/4537/post_4537415.html,official,ok,
+442000,中山市,440000,prefecture,2025,457.23,4260.56,93980,46.32,False,,https://www.zs.gov.cn/zwgk/sjfb/tjgb/content/mpost_2617216.html,official,ok,
+445100,潮州市,440000,prefecture,2025,257.88,1452.17,56327,45.69,False,,https://www.chaozhou.gov.cn/cztjj/attachment/0/568/568748/3991599.pdf,official+search_snippet,ok,
+445200,揭阳市,440000,prefecture,2025,568.72,2553.75,44924,55.3,False,,http://www.jieyang.gov.cn/jytjj/attachment/0/172/172898/1030785.pdf,official,ok,
+445300,云浮市,440000,prefecture,2025,238.96,1344.87,56190,55.59,False,,https://www.yunfu.gov.cn/attachment/0/130/130084/2010893.pdf,official,ok,
+450100,南宁市,450000,prefecture,2025,901.66,6212.46,69071,70.12,False,,https://www.nanning.gov.cn/sjfw/tjgb/t6627373.html,official,ok,
+450200,柳州市,450000,prefecture,2025,412.58,3096.91,74878,49.66,False,,http://lztj.liuzhou.gov.cn/zwgk/fdzdgknr/sjfb/tjgb/202605/t20260515_3751736.shtml,official,ok,
+450300,桂林市,450000,prefecture,2025,490.86,2579.53,52392,56.32,False,,https://www.guilin.gov.cn/glsj/sjfb_2/tjgb/t27806992.shtml,official,ok,
+450400,梧州市,450000,prefecture,2025,282.27,1719.79,60927,44.97,False,,http://tjj.wuzhou.gov.cn/tjsj/tjfx/t27192908.shtml,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.wuzhou.gov.cn/zjwz/bdxx/rkmz/t23410156.shtml（人口民族 - 人口民族 - 广西梧州市人民政府门户网站 - www.wuzhou）
+450500,北海市,450000,prefecture,2025,190.21,1974.04,103791,43.43,False,,http://www.beihai.gov.cn/xxgkbm/bhstjj/ztzl_22/tjxx/ndtjxx_175460/t27853815.shtml,official,ok,
+450600,防城港市,450000,prefecture,2025,107.89,1201.26,111295,34.38,False,,https://www.fcgs.gov.cn/zfxxgk/jcxxgk/tjxx/ndtjgb/t27747186.shtml,official,ok,
+450700,钦州市,450000,prefecture,2025,330.27,1907.61,57501,46.72,False,,http://www.qinzhou.gov.cn/zfxxgk/fdzdgknr_6/tjxx/tjgb/t27849282.shtml,official,ok,
+450800,贵港市,450000,prefecture,2025,425.27,1628.44,38107,51.55,False,,http://www.gxgg.gov.cn/sjfb/tjgb/t27826144.shtml,official,ok,
+450900,玉林市,450000,prefecture,2025,576.5,2437.44,42137,55.09,False,,http://tj.yulin.gov.cn/xxgk/xxgkml/tjfx/t27803234.shtml,official,ok,
+451000,百色市,450000,prefecture,2025,342.45,2101.34,61004,40.95,False,,http://www.baise.gov.cn/zwgk/fdzdgknr/sjfb/tjgb/t27765246.shtml,official,ok,
+451100,贺州市,450000,prefecture,2025,198.63,1006.74,50647,45.91,False,,http://www.gxhz.gov.cn/sjfw/tjgb/t27798467.shtml,official,ok,
+451200,河池市,450000,prefecture,2025,327.26,1453.62,44142,51.26,False,,http://tjj.hechi.gov.cn/xxgk/fdzdgknr/tjxx/tjgb/t27801830.shtml,official,ok,
+451300,来宾市,450000,prefecture,2025,199.89,1049.66,52232,40.83,False,,http://www.laibin.gov.cn/xxgk/sjfb/tjgb/t27558279.shtml,official,ok,
+451400,崇左市,450000,prefecture,2025,203.24,1358.64,66625,41.09,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/76239.html,mirror,ok,
+460100,海口市,460000,prefecture,2025,305.63,2562.85,83855,79.06,False,,https://szb.hkwb.net/epaper/xml/hkrb/20260409/A05B20260409C.pdf,mirror+search_snippet,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.haikou.gov.cn/sq/hkgk/rkmz/202609/t1547439.shtml（人口_海口市人民政府）
+460200,三亚市,460000,prefecture,2025,113.6,1033.88,91011,75.9,False,,https://www.sanya.gov.cn/sanyasite/tjfx/202601/7dcab9bfaffe48b3acffdaa45c21eb9f.shtml?viewport_type=pc,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.sanya.gov.cn/tjjsite/gzdt/202605/b343ff5194db4cad97e55a11fa617b7f.shtml（2025年三亚市常住人口主要数据_工作动态_ 三亚市统计局）
+460300,三沙市,460000,prefecture,2025,,,,,False,,,none,missing,
+460400,儋州市,460000,prefecture,2025,102.87,1030.34,100664,53.64,False,,https://www.danzhou.gov.cn/danzhou/zfxxgkzl/bm/tjj/gkml/202604/t20260424_4065555.html,official,ok,
+510100,成都市,510000,prefecture,2025,2153.5,24763.6,115155,69.94,False,,https://www.chengdu.gov.cn/gkml/uploadfiles/1607625235320909855/14939263714648391682025%E5%B9%B4%E6%88%90%E9%83%BD%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official+search_snippet,ok,
+510300,自贡市,510000,prefecture,2025,240.5,2003.66,83209,59.94,False,,https://www.zg.gov.cn/zgsrmzf/tjgb/pc/content/content_2053724029808754688.html,official,ok,
+510400,攀枝花市,510000,prefecture,2025,122.2,1409.57,115349,37.87,False,,http://panzhihua.gov.cn/zwgk/tjsj/tjgb/10291289.shtml,official,ok,人均GDP=GDP/年末常住人口
+510500,泸州市,510000,prefecture,2025,421.2,3004.3,70831,44.55,False,,https://www.tjnjdata.com/tjgbimg/2026/202605250937347220.pdf,mirror+search_snippet,ok,常住人口取自 https://tjj.luzhou.gov.cn/tjgz/tjdt/sjdt/content_1149475（泸州2025年人口发展趋势与国省同步城镇化水平稳步提升_市级动态_统计动态_统计）
+510600,德阳市,510000,prefecture,2025,,3387.1,,,False,,https://www.deyang.gov.cn/xwdt/bmdt/1942284.htm,official+search_snippet,partial,
+510700,绵阳市,510000,prefecture,2025,,4600.66,,52.28,False,,https://tjj.my.gov.cn/mystjj/c101711/202601/18e88ade996f4cdeb7b9df1fa6408cf8.shtml,official,partial,
+510800,广元市,510000,prefecture,2025,,1348.78,,51.4,False,,https://stats.cngy.gov.cn/UploadFile/SiteFile/20160720104022041/2026/04/01/2ec24f32d89144ef826bf1d56eeb7850.doc,official,partial,
+510900,遂宁市,510000,prefecture,2025,274.7,2002.14,72871,46.55,False,,https://www.suining.gov.cn/gongkai/show/f7d364af7e12cdbc708eb19594e8d255.html,official,ok,
+511000,内江市,510000,prefecture,2025,303.75,2050.66,67511,52.21,True,population_wan,https://www.neijiang.gov.cn/njs/tjgb/202604/6c0f250e1b3f4a94b8b7aeaf49e505f0/files/内江市2025年国民经济和社会发展统计公报.pdf,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+511100,乐山市,510000,prefecture,2025,315.1,2501.54,79389,50.63,False,,https://www.leshan.gov.cn/lsswszf/tjgb/90053490/790381612027973.html,official,ok,人均GDP=GDP/年末常住人口；原 316.2 万为十四五人口规划 2025 年目标值，已替换；常住人口 315.1 万取乐山市人民政府《人口情况》页（2026-03-20 发布）https://www.leshan.gov.cn/lsswszf/rkqk/785824119189573.html 原文“全市户籍人口341.2万、常住人口315.1万”，其户籍数与 2025 年公报“年末全市户籍人口341.2万人”一致，判定为 2025 年末数（公报本身未写常住人口）
+511300,南充市,510000,prefecture,2025,541.5,2901.8,53224,58.33,False,,https://www.nanchong.gov.cn/zwgk/sjfb/tjgb_3573/202604/t20260430_2330164.html,official,ok,
+511400,眉山市,510000,prefecture,2025,292.2,2008.72,68348,48.61,False,,https://www.ms.gov.cn/info/6606/1199496.htm,official,ok,
+511500,宜宾市,510000,prefecture,2025,,4134.73,,43.12,False,,https://tjj.yibin.gov.cn/sjfb/tjgb/202604/P020260416429904378257.pdf,official,partial,
+511600,广安市,510000,prefecture,2025,,1700.9,,58.06,False,,https://www.guang-an.gov.cn/gasrmzfw/c112755/pc/content/content_2038806433765191680.html,official,partial,
+511700,达州市,510000,prefecture,2025,523.0,2990.9,56807,57.57,False,,https://www.dazhou.gov.cn/uploadfile/43/Attachment/b705a0fba6.pdf,official,ok,
+511800,雅安市,510000,prefecture,2025,,1131.6,,54.74,False,,http://m.toutiao.com/group/7627302109075014187/,mirror,partial,
+511900,巴中市,510000,prefecture,2025,257.8,916.64,35316,59.24,False,,https://tjj.cnbz.gov.cn/group4/M00/0E/A9/rBUtI2np7ReAB6kgABUDKUkx0bk290.pdf,official,ok,
+512000,资阳市,510000,prefecture,2025,,1150.8,,52.84,False,,http://www.ziyang.gov.cn/zysrmzf/bmtjxx/pc/content/content_2015598889248944128.html,official,partial,
+513200,阿坝藏族羌族自治州,510000,prefecture,2025,82.8,601.19,72607,57.08,False,,https://www.abazhou.gov.cn/abazhou/c109400/202604/caf8d24b37674ff1986f161fb4a1fc3c.shtml,official,ok,人均GDP=GDP/年末常住人口；常住人口改取阿坝州人民政府《阿坝概况》页 http://www.abazhou.gov.cn/abazhou/jjfzqk/ypwz.shtml 原文“截至2025年末，全州户籍总人口89.13万人…常住人口82.8万人”（数值与 2024 年末相同，但已确认是 2025 年末口径）；GDP 取 2025 年公报
+513300,甘孜藏族自治州,510000,prefecture,2025,111.9,613.11,54987,54.66,False,,https://www.gzz.gov.cn/tjxxtjgb/article/711326,official,ok,
+513400,凉山彝族自治州,510000,prefecture,2025,492.0,2605.75,52962,47.15,False,,https://www.lsz.gov.cn/xxgk/jbxxgk/tjxx/tjgb/202606/t20260625_2995374.html,official,ok,人均GDP=GDP/年末常住人口
+520100,贵阳市,520000,prefecture,2025,666.89,6038.15,90995,66.84,False,,https://www.guiyang.gov.cn/zwgk/zfxxgks/fdzdgknr/tjxx/tjgb/202605/t20260512_90163109.html,official,ok,
+520200,六盘水市,520000,prefecture,2025,303.47,1777.75,58558,47.9,False,,https://fgw.gzlps.gov.cn/bmxxgk/zfxxgk/fdzdgknr/jjyx_5805145/202605/P020260521372193337959.pdf,official,ok,
+520300,遵义市,520000,prefecture,2025,646.69,5206.12,80504,49.5,False,,https://www.zunyi.gov.cn/zwgk/zfxxgkzl/fdzdgknr/ghjh_5861824/gmjjhshfzgh/202602/t20260213_89513992.html,official,ok,人均GDP=GDP/年末常住人口；三产占比取公报三次产业结构比；常住人口取遵义市人民政府《人文》页“2025年…年末全市常住人口646.69万人，比上年末减少2.76万人” https://www.zunyi.gov.cn/zmzy/yxzy/rw/
+520400,安顺市,520000,prefecture,2025,247.53,1232.35,49885,55.7,False,,https://www.anshun.gov.cn/ksh/tjgb/202605/t20260522_90202311.html,official,ok,
+520500,毕节市,520000,prefecture,2025,660.83,2541.14,38415,51.52,False,,https://www.bijie.gov.cn/zwgk/zfsj/tjxx/tjgb/202604/P020260615603688971924.pdf,official,ok,
+520600,铜仁市,520000,prefecture,2025,313.67,1722.66,54703,56.18,False,,https://www.trs.gov.cn/zfsj/tjgb_5764697/202605/t20260525_90209160.html,official,ok,
+522300,黔西南布依族苗族自治州,520000,prefecture,2025,296.83,1535.28,51657,53.66,False,,https://www.qxn.gov.cn/zwgk/zfjg/ztjj_5135341/bmxxgkml_5135344/tjgb_5135353/202606/t20260616_90528296.html,official,ok,
+522600,黔东南苗族侗族自治州,520000,prefecture,2025,372.12,1500.24,40316,59.13,False,,https://tjj.qdn.gov.cn/tjsj/zxsjfbyjd_57096/202601/t20260130_89360206.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://tjj.qdn.gov.cn/tjsj/zxsjfbyjd_57096/202606/t20260609_90497498.html（2025年全州常住人口情况）；GDP 取黔东南州统计局《2025年全州经济运行情况》
+522700,黔南布依族苗族自治州,520000,prefecture,2025,348.97,2008.49,57460,54.99,False,,https://www.qiannan.gov.cn/zwgk/zfsj/tjxx/tjgb/202611/t20261117_91112641.html,official,ok,
+530100,昆明市,530000,prefecture,2025,874.4,8637.45,98855,67.19,False,,https://tjj.km.gov.cn/upload/resources/file/2026/05/21/4248107.pdf,official,ok,
+530300,曲靖市,530000,prefecture,2025,558.3,3777.6,67355,51.72,False,,https://news.qq.com/rain/a/20260519A07DSZ00,mirror,ok,
+530400,玉溪市,530000,prefecture,2025,225.5,2688.3,118926,48.98,False,,http://www.yuxi.gov.cn/yxszfxxgk/tjgb/20260511/1661897.html,official,ok,
+530500,保山市,530000,prefecture,2025,237.4,1347.01,56443,45.38,False,,https://www.baoshan.gov.cn/info/4213/10373824.htm,official+search_snippet,ok,
+530600,昭通市,530000,prefecture,2025,479.2,2103.4,43839,49.09,False,,https://www.zt.gov.cn/contents/3124/247901.html,official,ok,
+530700,丽江市,530000,prefecture,2025,,744.27,,54.21,False,,https://lijiang.gov.cn/ljsrmzf/c102168/202602/1c3d668336f84078807cc0cdf06ace39/files/8c791d874a154395bd3f081704095e35.pdf,official+search_snippet,partial,
+530800,普洱市,530000,prefecture,2025,230.7,1252.4,53936,53.59,False,,https://www.puershi.gov.cn/info/17351/1998262.htm,official,ok,
+530900,临沧市,530000,prefecture,2025,217.1,1127.75,51660,48.77,False,,https://lincang.gov.cn/artview/9/350012.html,official,ok,
+532300,楚雄彝族自治州,530000,prefecture,2025,232.4,2040.17,87787,43.29,False,,https://www.cxz.gov.cn/info/3544/5217445.htm,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://cxz.cxz.gov.cn/info/1223/5373175.htm（人口民族-楚雄彝族自治州人民政府）
+532500,红河哈尼族彝族自治州,530000,prefecture,2025,432.9,3154.52,72785,52.01,False,,https://www.hh.gov.cn/info/199892/1266292.htm,official,ok,
+532600,文山壮族苗族自治州,530000,prefecture,2025,335.4,1632.64,48547,47.3,False,,https://www.ynws.gov.cn/wszzf/tjsj/pc/content/content_2054049167257722880.html,official,ok,
+532800,西双版纳傣族自治州,530000,prefecture,2025,135.9,940.83,69230,55.94,False,,https://vip.chinabidding.cc/markinfo/rMvvI1XXCNOMUj2S7pQ..A.html,mirror,ok,人均GDP=GDP/年末常住人口；西双版纳州统计局官网未检索到公报全文，GDP/三产取中国采招网转载的公报原文（mirror）；同数 940.83 亿元见腾讯新闻转发的西双版纳州统计局稿件 https://view.inews.qq.com/a/20260122A06U3P00；常住人口 135.90 万取区划地名网转载“2025年末，全州常住人口135.90万人” http://www.xzqh.org/show/china/2026/53/532800.html（mirror）
+532900,大理白族自治州,530000,prefecture,2025,332.1,2087.51,62678,51.83,False,,https://www.dali.gov.cn/dlzrmzf/xxgkml/c105898/pc/content/2053649301945507840/content_2053649301945507840.html,official+search_snippet,ok,
+533100,德宏傣族景颇族自治州,530000,prefecture,2025,135.4,648.07,48165,59.35,False,,http://www.dh.gov.cn/tjj/Web/_F0_0_6MIYJTUTB87C4A7A53EE4AFEA5.htm,official,ok,
+533300,怒江傈僳族自治州,530000,prefecture,2025,52.9,288.98,54472,44.84,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/73865.html,mirror,ok,
+533400,迪庆藏族自治州,530000,prefecture,2025,39.5,316.65,80165,,False,,https://ynswtzb.gov.cn/info/26404,official,ok,人均GDP=GDP/年末常住人口；原 313 亿元为政府工作报告“预计完成”数，已替换为 2025 年实际数 316.65 亿元：中共云南省委统战部网站（ynswtzb.gov.cn）原文“全州地区生产总值突破300亿元，2025年达316.65亿元”，央广网/中国网同口径报道一致；迪庆州统计公报正文未检索到。常住人口 39.5 万取迪庆州政府《人口和民族》页“2025年末，全州常住总人口39.5万人”
+540100,拉萨市,540000,prefecture,2025,88.3,1090.99,124018,53.66,False,,https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml,official,ok,
+540200,日喀则市,540000,prefecture,2025,82.1,509.87,62348,51.71,False,,https://rikaze.xzdw.gov.cn/wdjs_491/202605/t20260507_669208.html,official,ok,
+540300,昌都市,540000,prefecture,2025,77.2,424.86,55034,46.15,False,,https://tjj.changdu.gov.cn/cdstjj/c102498/202605/79d4348b2fec4a1c94c8357510fa06bf/files/5eefb984762b471cbe201a60f13bc9e5.pdf,official,ok,人均GDP=GDP/年末常住人口
+540400,林芝市,540000,prefecture,2025,,292.34,,57.13,False,,http://www.linzhi.gov.cn/zfxxgkpt/c105932/202605/97e18ef19bcf4a5b8c365c96077632dc.shtml,official,partial,
+540500,山南市,540000,prefecture,2025,36.4,331.8,91975,48.82,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/71854.html,mirror,ok,
+540600,那曲市,540000,prefecture,2025,51.71,267.83,51795,,False,,http://www.naqu.gov.cn/nqsrmzf/c100006/202606/7c8c23fa670846928995fc7c1f2031e2.shtml,official,ok,人均GDP=GDP/年末常住人口
+542500,阿里地区,540000,prefecture,2025,,114.21,,59.82,False,,https://www.al.gov.cn/info/1022/1119.htm,official,partial,阿里地区未检索到公报全文，GDP取阿里地区行署网站“2025年，阿里地区实现生产总值（GDP）114.21亿元”
+610100,西安市,610000,prefecture,2025,1323.63,13902.67,105308,69.05,False,,http://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf,official,ok,
+610200,铜川市,610000,prefecture,2025,70.36,607.15,86292,59.7,False,,https://opk83.tongchuan.gov.cn/uploadfile/104/image/2026/05/09/1778313111689.pdf,official,ok,人均GDP=GDP/年末常住人口
+610300,宝鸡市,610000,prefecture,2025,321.56,2648.87,81890,49.5,False,,https://www.baoji.gov.cn/sjgk/tjgb/tjgb/202606/t20260605_1275705.html,official,ok,
+610400,咸阳市,610000,prefecture,2025,403.77,3104.53,76482,49.72,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260609_3645946.html,official,ok,
+610500,渭南市,610000,prefecture,2025,453.38,2231.76,48956,54.12,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260609_3645947.html,official,ok,
+610600,延安市,610000,prefecture,2025,221.82,2372.17,106200,35.69,False,,https://tjj.yanan.gov.cn/tjxx/tjsj/ndtj/2057657478482497537.html,official,ok,
+610700,汉中市,610000,prefecture,2025,,,,,False,,http://www.hanzhong.gov.cn/hzszf/szfwj5qgggnvff/202504/a344dd85a8ae44bc9fa7a9d806f313b7.shtml,official,missing,
+610800,榆林市,610000,prefecture,2025,360.13,7501.06,207849,27.27,False,,https://yl.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202608/t20260804_2119188.html,official,ok,
+610900,安康市,610000,prefecture,2025,242.64,1190.03,48786,60.09,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260608_3645577.html,official,ok,
+611000,商洛市,610000,prefecture,2025,200.51,823.92,41025,,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/P020260608622204239754.pdf,official,ok,
+620100,兰州市,620000,prefecture,2025,445.14,3903.61,87841,65.56,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html,mirror,ok,
+620200,嘉峪关市,620000,prefecture,2025,31.6,391.0,123734,49.08,False,,https://www.jyg.gov.cn/tjj/tjgz/tjfx/art/2026/art_663f24e4e52e4b0183dd4dcd3a556d88.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://www.jyg.gov.cn/tjj/tjsj/tjgb/art/2026/art_a0c25684fc5447cb87766b16817478c7.html（2025年嘉峪关市主要人口数据公报）
+620300,金昌市,620000,prefecture,2025,43.68,670.24,153443,,False,,http://www.jinchangdaily.com/epaper/pc/att/202606/02/eaeb3fa9-6bfd-4c3f-826d-72db5cd419b0.pdf,mirror,ok,人均GDP=GDP/年末常住人口；公报PDF（金昌日报刊发）排版错位，抽取到“地区生产总值670.24亿80.62亿元”，按原文第一个数670.24亿元人工校正
+620400,白银市,620000,prefecture,2025,146.18,789.23,53655,44.88,False,,https://www.baiyin.gov.cn/ywdt/byyw6500/art/2026/art_cd5e77fb046440eebf084bd9691eec59.html,official,ok,
+620500,天水市,620000,prefecture,2025,286.12,980.88,34100,61.0,False,,https://www.tianshui.gov.cn/dsb/info/1783/29592.htm,official,ok,公报原文“年末全市人口286.12万人…其中城镇常住人口…”，按常住口径
+620600,武威市,620000,prefecture,2025,140.45,802.27,56766,47.42,False,,https://tjj.gansu.gov.cn/tjj/c109457/202607/174372742.shtml,official,ok,
+620700,张掖市,620000,prefecture,2025,109.11,734.35,67033,54.63,False,,https://tjj.gansu.gov.cn/tjj/c109457/202606/174342678.shtml,official,ok,
+620800,平凉市,620000,prefecture,2025,175.32,754.88,42820,47.54,False,,https://tjj.pingliang.gov.cn/cms_files/filemanager/804696357/attach/20264/02bbf9cf4a7b40c6ae3e3d2c9904625d.pdf?fileName=2025%E5%B9%B4%E5%B9%B3%E5%87%89%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official+search_snippet,ok,
+620900,酒泉市,620000,prefecture,2025,104.82,1103.6,105652,39.98,False,,https://www.jiuquan.gov.cn/jiuquan/c100068/202605/46f7033abfd44768af37a5240496f9db/files/2025%E5%B9%B4%E9%85%92%E6%B3%89%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20261020163902570.pdf,official,ok,
+621000,庆阳市,620000,prefecture,2025,210.25,1235.32,58436,38.88,False,,https://zgqingyang.gov.cn/Upload/main/pdf/2026/06/01/%E5%BA%86%E9%98%B3%E5%B8%822025%E5%B9%B4%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official,ok,
+621100,定西市,620000,prefecture,2025,245.33,793.9,32360,61.28,False,,https://tjj.gansu.gov.cn/tjj/c119739/202601/174276228.shtml,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.dingxi.gov.cn/art/2026/6/16/art_19960_1899094.html（定西市人民政府 统计公报 关于2025年全市主要人口数据的通报）
+621200,陇南市,620000,prefecture,2025,230.93,716.0,30868,58.74,False,,https://www.longnan.gov.cn/zfxxgk/public/4455625/148165996.html,official,ok,
+622900,临夏回族自治州,620000,prefecture,2025,207.15,546.6,26387,61.89,False,,https://www.linxia.gov.cn/lxz/zwgk/fdzdgknr/tjsj/jjyxfx/art/2026/art_6b899d7bae21489c8ab5bce214af9aa1.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 https://linxia.gov.cn/lxz/zwgk/bmxxgkpt/lxztjj/fdzdgknr/tjsj/jjyxfx/art/2026/art_073486c1eb95458d969299525a89732a.html?xxgkFlg=xxgk（2025年临夏州常住人口207.15万人）
+623000,甘南藏族自治州,620000,prefecture,2025,66.91,275.62,41304,65.5,False,,http://www.gnzrmzf.gov.cn/__local/C/D5/F3/639AE0F46F95742B0620E9E9927_6FBBA887_986D9.pdf,official,ok,
+630100,西宁市,630000,prefecture,2025,247.56,1914.8,77347,58.64,False,,https://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf,official,ok,人均GDP=GDP/年末常住人口
+630200,海东市,630000,prefecture,2025,131.58,615.8,46572,52.22,False,,https://www.huzhu.gov.cn/__local/8/9A/00/E0D6C0B98B4F853727B5C89DAA8_C1E43E09_AF228.pdf?e=.pdf,official,ok,
+632200,海北藏族自治州,630000,prefecture,2025,25.69,122.5,47308,56.75,False,,https://www.haibei.gov.cn/xwzx/bzkx/9444791.html,official,ok,
+632300,黄南藏族自治州,630000,prefecture,2025,28.12,124.17,44078,52.38,False,,http://tjj.qinghai.gov.cn/tjData/cityBulletin/202605/t20260515_405523.html,official,ok,
+632500,海南藏族自治州,630000,prefecture,2025,45.02,246.26,54644,36.06,False,,http://tjj.qinghai.gov.cn/tjData/cityBulletin/202605/P020260528416533525280.pdf,official,ok,
+632600,果洛藏族自治州,630000,prefecture,2025,22.49,73.15,32679,,False,,https://tjgb.hongheiku.com/djs/68868.html,mirror,ok,
+632700,玉树藏族自治州,630000,prefecture,2025,43.82,97.43,22234,36.95,False,,http://tjj.qinghai.gov.cn/tjData/cityBulletin/202605/t20260525_405983.html,official,ok,人均GDP=GDP/年末常住人口
+632800,海西蒙古族藏族自治州,630000,prefecture,2025,47.72,917.29,192223,26.17,False,,http://www.cnr.cn/qhfw/qhgd/20260129/t20260129_527509880.shtml,mirror,ok,人均GDP=GDP/年末常住人口；人口取青海省统计局《2025年末全省分市州、分城乡常住人口》http://tjj.qinghai.gov.cn/tjData/newData/202604/t20260417_404544.html（站点反爬，取搜索引擎收录原文）
+640100,银川市,640000,prefecture,2025,294.26,3033.52,103579,50.94,False,,https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html,official,ok,
+640200,石嘴山市,640000,prefecture,2025,73.58,579.84,78612,45.64,False,,https://www.shizuishan.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/202604/P020260421351993775414.pdf,official,ok,
+640300,吴忠市,640000,prefecture,2025,141.85,961.67,67871,43.91,False,,https://www.wuzhong.gov.cn/tjsj/tjgb_42038/202605/t20260507_5233509.html,official,ok,
+640400,固原市,640000,prefecture,2025,113.38,488.07,43047,59.01,False,,https://nxgy.gov.cn/zwgk/zfxxgkml/tjxx/tjfx_45555/202601/t20260123_5148474.html,official,ok,人均GDP=GDP/年末常住人口；常住人口取自 http://www.nxgy.gov.cn/zjgy/gygk/gyjj/202209/t20220913_3762933.html?theme=dark（固原简介_固原市人民政府）
+640500,中卫市,640000,prefecture,2025,108.93,633.38,58398,54.65,False,,https://www.nxzw.gov.cn/zwgk/bmxxgkml/stjj/fdzdgknr_50012/tjjtjgb/202604/P020260430601291471515.pdf,official,ok,
+650100,乌鲁木齐市,650000,prefecture,2025,415.39,4658.19,112485,71.37,False,,https://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml,official,ok,
+650200,克拉玛依市,650000,prefecture,2025,49.59,1303.96,262948,29.24,False,,https://szb.kelamayi.com.cn/h5/html5/2026-05/19/content_1516_343187.htm,mirror,ok,人均GDP=GDP/年末常住人口
+650400,吐鲁番市,650000,prefecture,2025,70.15,668.1,95463,36.23,False,,https://www.tlf.gov.cn/tlfs/c106274/202604/5dac049b5b88481b8363227e425e73d5.shtml,official,ok,
+650500,哈密市,650000,prefecture,2025,67.55,1162.95,172160,28.26,True,population_wan,https://www.hami.gov.cn/hami/c120173/202605/9bc459f53d3d4abda752ae0e967cf68a.shtml,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+652300,昌吉回族自治州,650000,prefecture,2025,164.12,2637.67,160716,33.08,False,,https://www.cj.gov.cn/p135/tjgb/20260422/403265.html,official,ok,人均GDP=GDP/年末常住人口；原 162.0 万为 2021 年末数，已替换；取昌吉州统计局《昌吉回族自治州2025年国民经济和社会发展统计公报》附件 doc 原文“年末全州常住人口164.12万人”；公报注：GDP 及各产业增加值包括昌吉州行政辖区内的兵团（含五家渠市），人口等其他指标不含兵团，故人均 GDP 偏高
+652700,博尔塔拉蒙古自治州,650000,prefecture,2025,,575.15,,54.03,False,,https://www.xjboz.gov.cn/xjboz/c125800/202604/119d224f1920458fb81d8de4ae48fb54.shtml,official,partial,
+652800,巴音郭楞蒙古自治州,650000,prefecture,2025,146.68,1723.53,117503,36.57,False,,http://www.xjbz.gov.cn/xjbz/c101602/202604/c6a6a4e406f34565a90fdfc4486bb8b7/files/巴音郭楞蒙古自治州2025年国民经济和社会发展统计公报.pdf,official,ok,人均GDP=GDP/年末常住人口；公报原文“年末全州常住人口（不含铁门关市）146.68万人”
+652900,阿克苏地区,650000,prefecture,2025,,2042.98,,44.91,False,,http://www.crei.com.cn/file/br.aspx?id=20260528085809&op=jrzc,mirror+search_snippet,partial,阿克苏公报官方页未检索到全文，GDP 取联合资信转载的公报原文（mirror）；交叉验证：南疆五地州 GDP 之和与自治区公报南疆生产总值 6438.98 亿元严格相等
+653000,克孜勒苏柯尔克孜自治州,650000,prefecture,2025,64.07,272.24,42491,58.74,False,,https://www.xjkz.gov.cn/xjkz/c101981/202602/f84517a0e8dd492da90deef35018337f.shtml,official,ok,人均GDP=GDP/年末常住人口；三产=GDP-一产-二产；GDP/一产/二产取克州统计局《克州2025年经济运行情况分析》原文“全州实现地区生产总值272.24亿元…第一产业增加值30.32亿元…第二产业增加值82.01亿元”；克州 2025 年公报页正文为动态加载，常住人口 64.07 万取红黑人口库转引公报 https://www.hongheiku.com/shijirenkou/2525.html（mirror）
+653100,喀什地区,650000,prefecture,2025,,1752.12,,54.25,False,,https://www.kashi.gov.cn/ksdqxzgs/c112198/202604/974090482b114b22bdbbe39160915bcc.shtml,official,partial,
+653200,和田地区,650000,prefecture,2025,,648.11,,,False,,https://xj.chinadaily.com.cn/a/202605/21/WS6a0eccc1a310942cc49ad950.html,media,partial,和田地区 2025 年公报只发布增速不发布总量；GDP 648.11 亿元取中国日报网（2026-05-21）报道；交叉验证：自治区公报南疆地区生产总值 6438.98 亿元 = 阿克苏 2042.98 + 克州 272.24 + 喀什 1752.12 + 和田 648.11 + 巴州 1723.53，严格相等；常住人口未公开（和田行署答复网民称需向统计局咨询），留空
+654000,伊犁哈萨克自治州,650000,prefecture,2025,,1936.27,,50.98,False,,https://www.xjyl.gov.cn/xjylz/c112897/202604/656b1560ae854f9a9f26f50659050e01.shtml,official,partial,改用伊犁州直属县市（州直）口径：公报“伊犁州（全州）数据含伊犁州直、塔城地区、阿勒泰地区”，全州 3470.95 = 州直 1936.27 + 塔城 1050.47 + 阿勒泰 484.21，原表用全州数会与塔城、阿勒泰重复；州直常住人口未检索到，留空
+654200,塔城地区,650000,prefecture,2025,111.67,1050.47,94073,41.14,True,population_wan,https://www.xjtc.gov.cn/zfxxgk/xxgkzl/tcdqhsjg/tcdqhzgszzjg1/tjj/gksx25/tjgb1/content_5955,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）
+654300,阿勒泰地区,650000,prefecture,2025,,484.21,,53.81,False,,https://www.xjalt.gov.cn/sjalt/020005/20260520/692731f7-df05-4060-b819-702c8ffaa3e0.html,official,partial,
+419001,济源市,410000,province_direct_county,2025,71.5,807.81,112351,39.44,False,,https://fgw.jiyuan.gov.cn/14186/17304/20647/P020260605388230295609.pdf,official,ok,
+429004,仙桃市,420000,province_direct_county,2025,107.25,1190.77,110600,47.22,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508387240145521.pdf,official,ok,
+429005,潜江市,420000,province_direct_county,2025,82.44,1014.5,122576,50.43,False,,https://www.hbqj.gov.cn/xxgk/xxgkml/szfxxgkml/sjfb/tjgb/202608/t20260824_5999429.html,official,ok,
+429006,天门市,420000,province_direct_county,2025,107.74,831.53,76944,48.9,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508388535451988.pdf,official,ok,
+429021,神农架林区,420000,province_direct_county,2025,5.74,52.28,91080,56.65,False,,http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260521414422337106.pdf,official,ok,人均GDP=GDP/年末常住人口；公报（湖北省统计局发布 PDF）三次产业以万元计：一产33651万元、二产192924万元、三产296180万元，合计52.28亿元；GDP 52.28 亿元与神农架林区统计局《1-12月神农架经济运行情况综述》一致 http://tjj.snj.gov.cn/fdzdgknr_38996/gysyjs_42895/fp_42898/202602/t20260214_5877745.shtml
+469001,五指山市,460000,province_direct_county,2025,11.48,51.9135,45518,64.59,False,,https://tjgb.hongheiku.com/xjtjgb/xj2020/71482.html,mirror,ok,五指山市官网未检索到公报全文，取红黑统计公报库转载的公报原文（mirror）：“地区生产总值完成519135万元”，三产以万元计
+469002,琼海市,460000,province_direct_county,2025,54.36,387.18,71225,55.54,False,,https://qionghai.hainan.gov.cn/zfxxgkzl/bm/tjj/gkml/202602/t20260212_4028581.html,official,ok,人均GDP=GDP/年末常住人口；GDP 取琼海市统计局《2025年琼海市经济运行分析》；公报/市情市力概览 PDF 官方站点拒绝下载（403），常住人口 54.36 万取区划地名网转载“2025年末，全市常住人口54.36万人” http://www.xzqh.org/show/china/2025/46/469002.html（mirror）
+469005,文昌市,460000,province_direct_county,2025,57.37,375.7,65487,44.26,False,,https://wenchang.hainan.gov.cn/wcstjj/1700/202604/a28ed57434c04f01967efac8fe0e1f69.shtml,official,ok,人均GDP=GDP/年末常住人口；常住人口取文昌市政府《行政区域和人口》页“至2025年末，全市常住人口57.37万人” https://wenchang.hainan.gov.cn/wenchang/xzqy/list_tt.shtml
+469006,万宁市,460000,province_direct_county,2025,55.86,352.6,63122,38.92,False,,https://wanning.hainan.gov.cn/wanning/zfxxgk/sgbmgk/tjj/gkml/202605/P020260511364604910007.pdf,official,ok,人均GDP=GDP/年末常住人口
+469007,东方市,460000,province_direct_county,2025,46.62,285.37,61795,34.61,False,,http://dongfang.hainan.gov.cn/xxgkzl/stjj/xxgkml/202605/t20260529_4083885.html,official,ok,
+469021,定安县,460000,province_direct_county,2025,28.75,140.11,48725,46.2,False,,http://dingan.hainan.gov.cn/zfxxgkzl/bm/tjj/gkml/202605/t20260529_4084042.html,official,ok,
+469022,屯昌县,460000,province_direct_county,2025,,116.45,,53.51,False,,https://tunchang.hainan.gov.cn/xxgkzl/xgbmxxgk/xtjj/zfxxgkml26/202602/t20260205_4024523.html,official,partial,屯昌县公报与统计季报均未发布 2025 年末常住人口，留空；GDP 取《2025年屯昌县经济运行情况》
+469023,澄迈县,460000,province_direct_county,2025,50.87,559.92,110178,61.99,False,,https://chengmai.hainan.gov.cn/chengmai/tjgb/202610/08181ad1825b468c8deb4058ecb6a309.shtml,official,ok,
+469024,临高县,460000,province_direct_county,2025,42.45,267.667,63114,31.01,False,,http://lingao.hainan.gov.cn/xxgkzl/tongjiju/xxgkml/202605/t20260529_4083957.html,official,ok,公报原文以万元计：“地区生产总值2676670万元”
+469025,白沙黎族自治县,460000,province_direct_county,2025,16.36,71.93,43915,50.72,False,,https://baisha.hainan.gov.cn/baisha/zfxxgkzl/xgbmzfxxgk/bsxtjj/gkml/202605/t20260525_4080717.html,official,ok,
+469026,昌江黎族自治县,460000,province_direct_county,2025,23.73,165.9,70119,37.84,False,,https://changjiang.hainan.gov.cn/cjxtjj/1700/202605/e6c8c4d7370f41e8a7c304d1dbb73fe7.shtml?ddtab=true,official,ok,
+469027,乐东黎族自治县,460000,province_direct_county,2025,47.23,233.78,49478,31.29,False,,https://ledong.hainan.gov.cn/ledong/3100/202605/3a37b3bbb2834e2eb953dbfe35b546f7.shtml,official,ok,
+469028,陵水黎族自治县,460000,province_direct_county,2025,38.41,287.75,74934,58.52,False,,http://lingshui.hainan.gov.cn/xxgkzl/tongjiju/xxxgkml/202606/t20260609_4090030_mo.html,official,ok,
+469029,保亭黎族苗族自治县,460000,province_direct_county,2025,15.78,88.52,56096,51.11,False,,https://baoting.hainan.gov.cn/zfxxgk/xgbmgk/tjj/gkml/202606/t20260625_4099234.html,official+search_snippet,ok,人均GDP=GDP/年末常住人口
+469030,琼中黎族苗族自治县,460000,province_direct_county,2025,18.1,89.04,49165,46.08,False,,http://qiongzhong.hainan.gov.cn/qzsj/sjfx/dcxx/202605/t20260527_4082752.html,official,ok,
+659001,石河子市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。
+659002,阿拉尔市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。阿拉尔市：位于阿克苏地区范围，属南疆，南疆分片 GDP 等于五地州之和，未另计。
+659003,图木舒克市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。图木舒克市：属南疆，南疆分片 GDP 等于五地州之和，未另计。
+659004,五家渠市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。五家渠市：昌吉州公报注明其 GDP 已计入昌吉州。
+659005,北屯市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。
+659006,铁门关市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。铁门关市：巴州公报人口注明“不含铁门关市”；南疆分片 GDP 等于五地州之和，铁门关未另计。
+659007,双河市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。
+659008,可克达拉市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。
+659009,昆玉市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。昆玉市：属南疆，南疆分片 GDP 等于五地州之和，未另计。
+659010,胡杨河市,650000,bingtuan_city,2025,,,,,False,,https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml,none,overlap_in_host,新疆生产建设兵团师市，本表不单列 GDP 与人口（标 overlap_in_host，地图应显示“并入地州/未单列”而不是 0）。依据：自治区 2025 年公报南疆、北疆、东疆三片 GDP 之和 = 全疆 21462.14 亿元；南疆五地州之和（6438.98）与东疆两市之和（1831.05）都与分片总量严格相等，说明这两片的兵团经济量已计入所在地州；北疆七个地州市（伊犁取州直口径）之和 12645.92 亿元，比北疆总量 13192.11 少 546.19 亿元，这部分未落在任何地州行里，推测主要是自治区直辖的兵团城市，但公报未拆分，本表不做分摊。
+110000,北京市,110000,municipality_whole,2025,2180.0,52073.4,239000,85.99,False,,见 provinces.csv source_note,official,ok,同省级口径
+120000,天津市,120000,municipality_whole,2025,1363.0,18539.82,135972,65.22,False,,见 provinces.csv source_note,official,ok,同省级口径
+310000,上海市,310000,municipality_whole,2025,2485.41,56708.71,228166,79.28,False,,见 provinces.csv source_note,official,ok,同省级口径
+500000,重庆市,500000,municipality_whole,2025,3187.26,33757.93,105874,58.79,False,,见 provinces.csv source_note,official,ok,同省级口径
+810000,香港特别行政区,810000,sar_whole,2025,750.87,30703.95,409446,93.6,False,,见 provinces.csv source_note,official,ok,同省级口径
+820000,澳门特别行政区,820000,sar_whole,2025,68.89,3742.41,543638,95.1,False,,见 provinces.csv source_note,official,ok,同省级口径
+710000,台湾省,710000,taiwan_whole,2025,2329.91,65760.94,282246,55.1,False,,见 provinces.csv source_note,official,ok,同省级口径；人口为户籍口径（其他单元为常住口径）

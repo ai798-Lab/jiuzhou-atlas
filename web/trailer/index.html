@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>九州图鉴 · 预告片</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color: #e9e2cf; }
+    /* 舞台固定 1920×1080，按容器较小边缩放，绝对定位居中（不放进 Grid 轨道） */
+    #stage-host { position: fixed; inset: 0 0 56px 0; }
+    body.export #stage-host { inset: 0; }
+    #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+             transform-origin: center center; transform: translate(-50%, -50%) scale(1); background: #000; }
+    #stage canvas { display: block; width: 1920px; height: 1080px; }
+    #ctl { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 12px;
+           padding: 0 16px; background: #0d1014; border-top: 1px solid #222831; box-sizing: border-box; font-size: 14px; }
+    #ctl button { background: #1b2028; color: #e9e2cf; border: 1px solid #343b46; border-radius: 6px; padding: 6px 14px; font: inherit; cursor: pointer; }
+    #ctl input[type=range] { flex: 1; }
+    #ctl .t { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+    body.export #ctl { display: none; }
+    #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #8a8f98; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div id="stage-host"><div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="九州图鉴预告片画面"></canvas></div></div>
+  <div id="ctl">
+    <button type="button" id="play">暂停</button>
+    <button type="button" id="restart">从头</button>
+    <input type="range" id="scrub" min="0" max="30" step="0.01" value="0" aria-label="时间轴">
+    <span class="t" id="time">0.00 / 30.00</span>
+  </div>
+  <div id="loading">正在载入数据…</div>
+  <script type="module" src="./trailer.js"></script>
+</body>
+</html>

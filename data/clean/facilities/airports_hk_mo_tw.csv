@@ -1,0 +1,16 @@
+name,name_en,iata,icao,city,province,passengers_wan,cargo_tons,lon,lat,data_year,stat_basis,source,remark
+金门机场,Kinmen Airport,KNH,RCBS,金门县,台湾省,,,118.359001,24.4279,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+马祖南竿机场,Matsu Nangan Airport,LZN,RCFG,连江县,台湾省,,,119.958376,26.159656,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+台东机场,Taitung Airport,TTT,RCFN,台东县,台湾省,,,121.101794,22.754856,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+高雄机场,Kaohsiung International Airport,KHH,RCKH,高雄市,台湾省,,,120.349998,22.577101,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+嘉义机场,Chiayi Airport,CYI,RCKU,嘉义县,台湾省,,,120.390544,23.462577,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+兰屿机场,Lanyu Airport,KYD,RCLY,台东县,台湾省,,,121.53500366210938,22.027000427246094,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+台中机场,Taichung International Airport / Ching Chuang Kang Air Base,RMQ,RCMQ,台中市,台湾省,,,120.621002,24.2647,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+马祖北竿机场,Matsu Beigan Airport,MFK,RCMT,连江县,台湾省,,,120.002679,26.22414,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+台南机场,Tainan International Airport / Tainan Air Base,TNN,RCNN,台南市,台湾省,,,120.206001,22.950399,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+澎湖马公机场,Penghu Magong Airport,MZG,RCQC,澎湖县,台湾省,,,119.627998,23.568701,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+台北松山机场,Taipei Songshan International Airport,TSA,RCSS,台北市,台湾省,,,121.552822,25.067244,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+桃园机场,Taiwan Taoyuan International Airport,TPE,RCTP,桃园市,台湾省,,,121.233002,25.0777,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+花莲机场,Hualien Chiashan Airport,HUN,RCYU,花莲县,台湾省,,,121.617991,24.023163,,,,民航局公报不含港澳台；台湾省机场吞吐量缺，未填
+香港国际机场,Hong Kong International Airport,HKG,VHHH,香港特别行政区,香港特别行政区,4530.0,5034000,113.914862,22.31184,2025,"旅客=航空抵港 22.9 百万人次 + 离港 22.4 百万人次（统计处口径，不含过境/转机旅客，比机场管理局的客运量小，也与民航局“旅客吞吐量”口径不完全一致）；货邮=空运货物吞吐量 5,034 千公吨",香港政府统计处《香港统计年刊2026》(B10100032026AN26) 表11.18、表11.4；存档 data/raw/econ/hk_annual_digest_2026/,民航局公报不含港澳台；数字取特区政府统计处年刊
+澳门国际机场,Macau International Airport,MFM,VMMC,澳门特别行政区,澳门特别行政区,,109292,113.592003,22.149599,2025,"货邮=空运货物毛重 109,292 公吨（2025）；旅客吞吐量该文件未列，留空",澳门统计暨普查局《澳门特区资料2025年主要指标》(C_MN_PUB_2026_Y)；存档 data/raw/econ/mo_dsec_2025/,民航局公报不含港澳台；数字取特区统计暨普查局；旅客缺

@@ -1,0 +1,4 @@
+name,type,provinces,status,lon,lat,crs,estimated,coord_method,source_url,source_url_2,note
+港珠澳大桥,跨海桥隧,广东省;香港特别行政区;澳门特别行政区,2018-10-23 开通,113.78253,22.28322,WGS84,false,Nominatim/OSM：“港珠澳大桥”[highway/motorway],https://www.gov.cn/xinwen/2018-10/23/content_5333803.htm,,中国政府网（新华社）《习近平出席开通仪式并宣布港珠澳大桥正式开通》：总长约55公里
+三峡工程（三峡水利枢纽）,水利枢纽,湖北省,2020-11 完成整体竣工验收全部程序,111.00757,30.82618,WGS84,false,Nominatim/OSM：“三峡大坝”[waterway/dam],https://www.gov.cn/yaowen/liebiao/202410/content_6979484.htm,http://sxs.mwr.gov.cn/sxyw/202209/t20220903_1285698.html,中国政府网（新华社）2024-10：“2020年11月1日，水利部、国家发展改革委公布，三峡工程日前完成整体竣工验收全部程序”，坝址在湖北省宜昌市三斗坪；水利部三峡工程管理司转载同一消息
+南水北调中线一期工程（陶岔渠首）,调水工程,河南省;湖北省;河北省;北京市;天津市,2014-12-12 正式通水,111.71432,32.67239,WGS84,false,Nominatim/OSM：“陶岔村”[place/village]，水利部网站称渠首位于该村；为村点，距渠首闸约数公里内,https://www.gov.cn/xinwen/2014-12/12/content_2790184.htm,http://www.mwr.gov.cn/xw/mtzs/qtmt/202605/t20260519_2111262.html,中国政府网（新华社）2014-12-12：中线一期工程正式通水，干线全长1432公里；水利部网站转载（北京日报 2026-05）：渠首位于河南省淅川县陶岔村
