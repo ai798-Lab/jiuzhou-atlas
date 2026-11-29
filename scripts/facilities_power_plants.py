@@ -205,6 +205,13 @@ def main(src, lookup, pref, provj, nuc, out):
     o["count_in_totals"] = ~(o.dup_group.notna() & o.duplicated("dup_group"))
     o.loc[~o.count_in_totals, "note"] = (o.loc[~o.count_in_totals, "note"].fillna("") +
                                          "；与同组装机最大的记录坐标、燃料完全相同，疑为重复登记（也可能是同址多期），汇总时不计，同址多期时会低估").str.strip("；")
+    # 人工确认的重复登记：坐标略有差异、自动去重抓不到（2026-11-30 核实）
+    # 官地水电站在 GPPD 里有 Guandi（WRI1000470）和 Guadian Dam（WRI1070884）两条，各 2,400MW，实为同一座
+    MANUAL_DUP = {"WRI1070884": "WRI1000470"}
+    for dup_id, keep_id in MANUAL_DUP.items():
+        m = o.gppd_idnr.astype(str) == dup_id
+        o.loc[m, "count_in_totals"] = False
+        o.loc[m, "note"] = (o.loc[m, "note"].fillna("") + f"；与 {keep_id} 为同一座电站的重复登记（官地水电站），汇总时不计").str.strip("；")
 
     o["data_vintage_note"] = np.where(o.capacity_source == "WRI GPPD v1.3",
                                       "WRI GPPD v1.3，最后更新 2021 年；2021 年后投产/扩容（如白鹤滩全部投产）未反映",
