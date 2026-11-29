@@ -1,4 +1,5 @@
-"""高校清洗：教育部《全国普通高等学校名单》（截至2026年6月17日）全部本科 + 港澳名单 + 985/211/双一流标记。
+"""高校清洗：教育部《全国普通高等学校名单》（截至2026年6月17日）全部普通高校（本科 1412 + 高职专科 1540 = 2952）+ 港澳名单 + 985/211/双一流标记。
+不含附件 2 成人高等学校（244 所）。2026-11-29 起收录专科，之前只收本科，网页“高校”数因此偏少。
 
 用法：
 python -I facilities_universities.py <raw_facilities_dir> <clean_facilities_dir>
@@ -42,7 +43,24 @@ def load_lookup(path):
     return lk
 
 
+# 名单“所在地”写法和查表名对不上的（2026-11-29 补，收录专科后出现）
+# 新星市（兵团十三师，2021 年设）DataV 边界里没有，归所在的哈密市
+PLACE_FIX = {"临夏州": "622900", "可克达拉市": "659008", "昆玉市": "659009", "双河市": "659007",
+             "胡杨河市": "659010", "新星市": "650500"}
+BINGTUAN_SEAT = {"659007": ("双河市", 82.3537, 44.8405), "659008": ("可克达拉市", 80.6358, 43.6832),
+                 "659009": ("昆玉市", 79.2874, 37.208), "659010": ("胡杨河市", 84.8276, 44.6929)}
+
+
 def locate(lk, prov, place):
+    if place in PLACE_FIX:
+        m = lk[lk.adcode6 == PLACE_FIX[place]]
+        if len(m):
+            r = m.iloc[0]
+            how = "city_seat_host_unit" if place == "新星市" else "city_seat"
+            return r.city_adcode, r.city_name, float(r.lon), float(r.lat), how, r.province
+        if PLACE_FIX[place] in BINGTUAN_SEAT:  # 查表里没有的兵团师市，用 DataV 中心点
+            nm, lon, lat = BINGTUAN_SEAT[PLACE_FIX[place]]
+            return PLACE_FIX[place], nm, lon, lat, "city_seat", "新疆维吾尔自治区"
     sub = lk[lk.province == prov]
     for cand in (place, place + "市"):
         m = sub[sub.name == cand]
@@ -76,12 +94,12 @@ def main(raw, clean):
         if m:
             prov = m.group(1)
             continue
-        if str(r[5]) != "本科":
+        if str(r[5]) not in ("本科", "专科"):
             continue
-        recs.append(dict(code=str(r[2]).strip(), name=str(r[1]).strip(), province=prov,
+        recs.append(dict(code=str(r[2]).strip(), name=str(r[1]).strip(), province=prov, level=str(r[5]),
                          place=str(r[4]).strip(), authority=str(r[3]).strip(),
                          remark="" if pd.isna(r[6]) else str(r[6]).strip()))
-    print("title:", title, "本科行数:", len(recs))
+    print("title:", title, "普通高校行数:", len(recs), "本科:", sum(r["level"] == "本科" for r in recs))
 
     # --- 985 / 211 ---
     l211 = names_from_list_page(raw / "moe_211_985/t20051223_82762_211.html", "“211工程”学校名单", "点击右上角")
@@ -136,7 +154,7 @@ def main(raw, clean):
         n = r["name"]
         out.append(dict(
             code=r["code"], name=n, province=r["province"], seat_province=seat_prov, city=r["place"], city_adcode=acode,
-            level="本科", is_985=n in s985, is_211=n in s211, is_double_first_class=n in dfc,
+            level=r["level"], is_985=n in s985, is_211=n in s211, is_double_first_class=n in dfc,
             dfc_discipline_count=(None if (n not in dfc or dfc[n] is None) else dfc[n]),
             dfc_self_determined=(n in dfc and dfc[n] is None),
             authority=r["authority"], remark=r["remark"],
@@ -181,7 +199,7 @@ def main(raw, clean):
     rows = []
     for p in provs:
         s = o[o.province == p]
-        rows.append(dict(province=p, n_rows=len(s), n_benke=int((s.level == "本科").sum()),
+        rows.append(dict(province=p, n_rows=len(s), n_benke=int((s.level == "本科").sum()), n_zhuanke=int((s.level == "专科").sum()),
                          n_985=int(s.is_985.sum()), n_211=int(s.is_211.sum()), n_dfc=int(s.is_double_first_class.sum()),
                          status=("缺：教育部名单不含台湾地区高校，未收录" if p == "台湾省" else "ok")))
     pd.DataFrame(rows).assign(data_year=2026).to_csv(clean / "universities_province_summary.csv", index=False, encoding="utf-8")

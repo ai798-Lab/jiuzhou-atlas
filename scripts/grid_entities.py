@@ -136,7 +136,8 @@ def build_facilities(cells, lut, units, unit_idx):
     n = cells["n"]
     fbits = np.zeros(n, dtype=np.int64)
     uni, air, air2, ports, power, rail = facility_tables(unit_idx)
-    city = {u["adcode"]: {"universities": 0, "double_first_class": 0, "airports": [], "ports": [],
+    city = {u["adcode"]: {"universities": 0, "universities_undergrad": 0, "universities_vocational": 0,
+                          "double_first_class": 0, "airports": [], "ports": [],
                           "power_plants": 0, "power_capacity_mw": 0.0, "nuclear": [], "mega_hydro": [],
                           "rail_hub": False} for u in units}
     plog = {"unplaced": [], "not_drawn": []}
@@ -148,11 +149,15 @@ def build_facilities(cells, lut, units, unit_idx):
             return
         fbits[k] |= FEATURE_BITS[feat]
 
-    # 高校（本科 + 港澳高校）：坐标为城市驻地
+    # 高校（教育部普通高校名单全部本科 + 高职专科，另加港澳高校；不含成人高校）：坐标为城市驻地
+    # 港澳高校不分本专科，只计入 universities 总数
+    lvl_key = {"本科": "universities_undergrad", "专科": "universities_vocational"}
     for r in uni.itertuples():
         a = r.city_adcode
         if a in city:
             city[a]["universities"] += 1
+            if r.level in lvl_key:
+                city[a][lvl_key[r.level]] += 1
             if truthy(r.is_double_first_class):
                 city[a]["double_first_class"] += 1
         mark(r.lon, r.lat, "university", r.name)
@@ -162,8 +167,10 @@ def build_facilities(cells, lut, units, unit_idx):
             city[r.city_adcode]["airports"].append(r.name)
         mark(r.lon, r.lat, "airport", r.name)
     for r in air2.itertuples():
-        if r.city_adcode in city:
-            city[r.city_adcode]["airports"].append(r.name)
+        # 港澳台补充表按登记口径归组：金门、马祖南竿、北竿虽然坐标落在福建边界内，统计上归台湾省
+        a = "710000" if r.province == "台湾省" else r.city_adcode
+        if a in city:
+            city[a]["airports"].append(r.name)
         mark(r.lon, r.lat, "airport", r.name)
     # 港口：省级合计/差额/占位坐标不画点，只进城市（或省）汇总
     for r in ports.itertuples():
@@ -174,6 +181,14 @@ def build_facilities(cells, lut, units, unit_idx):
             plog["not_drawn"].append(f"港口：{r.name}")
             continue
         mark(r.lon, r.lat, "port", r.name)
+    # 运行核电单独计数，不受 300MW 门槛限制（石岛湾高温气冷堆示范工程 150MW 也算运行核电）
+    nuc_all = power[power.is_nuclear_operating.map(truthy) & power.count_in_totals.map(truthy)
+                    & (power.capacity_mw < 300)]
+    for r in nuc_all.itertuples():
+        nm = r.name_zh if isinstance(r.name_zh, str) and r.name_zh else r.name
+        if r.city_adcode in city:
+            city[r.city_adcode]["nuclear"].append(nm)
+        mark(r.lon, r.lat, "nuclear", nm)
     # 电站：≥300MW，去重后计入汇总的、未停运的
     pw = power[(power.capacity_mw >= 300) & power.count_in_totals.map(truthy) & (power.status.fillna("") != "已停运")]
     for r in pw.itertuples():
@@ -203,16 +218,30 @@ def build_facilities(cells, lut, units, unit_idx):
     unit_prov = {u["adcode"]: u["prov"] for u in units}
     prov = {}
     for a, v in city.items():
-        p = prov.setdefault(unit_prov[a], {"universities": 0, "double_first_class": 0, "airports": 0,
+        p = prov.setdefault(unit_prov[a], {"universities": 0, "universities_undergrad": 0,
+                                           "universities_vocational": 0,
+                                           "double_first_class": 0, "airports": 0,
                                            "power_plants": 0, "power_capacity_mw": 0.0, "nuclear_plants": 0,
                                            "rail_hubs": 0})
-        p["universities"] += v["universities"]
-        p["double_first_class"] += v["double_first_class"]
         p["airports"] += len(v["airports"])
         p["power_plants"] += v["power_plants"]
         p["power_capacity_mw"] += v["power_capacity_mw"]
         p["nuclear_plants"] += len(v["nuclear"])
         p["rail_hubs"] += int(v["rail_hub"])
+    # 省级高校数按教育部名单的所属省份计（与教育部公布的分省数一致）；河北工业大学（校址天津）计河北、
+    # 西藏民族大学（校址陕西咸阳）计西藏，所以这两省的省级数与下属城市相加差 1 所
+    lk = pd.read_csv(FAC / "_city_lookup.csv", dtype=str)
+    prov_name2code = dict(zip(lk.province, lk.prov_adcode))
+    prov_name2code.update({"香港特别行政区": "810000", "澳门特别行政区": "820000"})
+    for r in uni.itertuples():
+        pa = prov_name2code.get(r.province)
+        if pa is None or pa not in prov:
+            continue
+        prov[pa]["universities"] += 1
+        if r.level in lvl_key:
+            prov[pa][lvl_key[r.level]] += 1
+        if truthy(r.is_double_first_class):
+            prov[pa]["double_first_class"] += 1
     pt = pd.read_csv(FAC / "ports_province_totals.csv")
     port_tot = {}
     for r in pt.itertuples():
@@ -225,15 +254,22 @@ def build_facilities(cells, lut, units, unit_idx):
             port_tot[r.province] = float(r.cargo_wan_tons)
     for p in prov.values():
         p["power_capacity_mw"] = round(p["power_capacity_mw"], 1)
+    # 港澳高校不分本专科：分项记缺，只留总数
+    for a in ("810000", "820000"):
+        for d in (city.get(a), prov.get(a)):
+            if d is not None:
+                d["universities_undergrad"] = None
+                d["universities_vocational"] = None
     # 台湾省：教育部名单不含台湾地区高校，高校数记缺
     for a in ("710000",):
+        uk = ("universities", "universities_undergrad", "universities_vocational", "double_first_class")
         if a in city:
-            city[a]["universities"] = None
-            city[a]["double_first_class"] = None
+            for k in uk:
+                city[a][k] = None
             city[a]["ports"] = None
         if a in prov:
-            prov[a]["universities"] = None
-            prov[a]["double_first_class"] = None
+            for k in uk:
+                prov[a][k] = None
     return fbits, city, prov, port_tot, plog
 
 
@@ -356,6 +392,21 @@ def build_wonders(cells, lut, unit_idx=None):
 
 
 # ------------------------------------------------------------------ 城市与省份
+# 2026-11-29 校对更正的产业补充指标（Codex 复核对照原始公报）：None＝该值年份或范围不对，不发布
+EXTRA_FIX = {
+    "330600": {"rd_intensity_pct": None}, "340600": {"rd_intensity_pct": None},  # 2024 年值
+    "360900": {"rd_intensity_pct": None}, "370100": {"rd_intensity_pct": None},
+    "371500": {"rd_intensity_pct": None}, "445300": {"rd_intensity_pct": None},
+    "510900": {"rd_intensity_pct": None},
+    "360500": {"rd_intensity_pct": 2.01},  # 原取渝水区 2.02%，全市为 2.01%
+    "210200": {"hightech_mfg_share_of_industry_pct": None},  # 原值是年鉴附录里的 2024 年全国公报数
+    "440200": {"industry_share_of_gdp_pct": None}, "621200": {"industry_share_of_gdp_pct": None},
+    "653100": {"industry_share_of_gdp_pct": None},  # 分子是规上工业，不是全部工业
+    "130600": {"industry_share_of_gdp_pct": 26.27, "finance_share_of_gdp_pct": 6.89,
+               "info_software_share_of_gdp_pct": 2.52},  # 分子不含定州，分母改用同范围 4540.3 亿元
+}
+
+
 def tier_of(pop, gdp):
     if gdp is not None:
         if gdp >= 10000:
@@ -365,12 +416,10 @@ def tier_of(pop, gdp):
         if gdp >= 1500:
             return "medium"
         return "small"
-    if pop is not None:
-        if pop >= 800:
-            return "large"
-        if pop >= 300:
-            return "medium"
-    return "small"
+    # 缺 GDP 时只有“常住人口 ≥800 万”这条能分级，其余记未分级（2026-11-29：原来缺数据的单元一律标“小城市”）
+    if pop is not None and pop >= 800:
+        return "large"
+    return None
 
 
 def build_cities(cells, lut, units, pref_df, prov_df, unit_est, fac_city):
@@ -412,9 +461,12 @@ def build_cities(cells, lut, units, pref_df, prov_df, unit_est, fac_city):
                     srcs.append({"name": "补充来源", "url": url})
         w = wf.get(a)
         if w is not None:
-            for key in ("rd_intensity_pct", "hightech_mfg_share_of_industry_pct", "hightech_enterprises",
+            # hightech_enterprises 不发布：85 条里至少 32 条是当年新认定数、规上企业数或“突破X家”，口径混杂不能排名（2026-11-29 校对）
+            for key in ("rd_intensity_pct", "hightech_mfg_share_of_industry_pct",
                         "finance_share_of_gdp_pct", "industry_share_of_gdp_pct", "info_software_share_of_gdp_pct"):
                 v = nnum(getattr(w, key))
+                if a in EXTRA_FIX and key in EXTRA_FIX[a]:
+                    v = EXTRA_FIX[a][key]
                 if v is not None:
                     stats[key] = v
             if isinstance(w.source_url, str) and w.source_url.startswith("http") and w.source_url not in [s["url"] for s in srcs]:
@@ -426,7 +478,8 @@ def build_cities(cells, lut, units, pref_df, prov_df, unit_est, fac_city):
                 est[col] = e
         status_note = None
         if r.data_status == "overlap_in_host":
-            status_note = "新疆生产建设兵团师市：GDP 与人口已并入所在地州或分片总量，统计上未单列"
+            status_note = ("新疆生产建设兵团师市：自治区统计公报把兵团的 GDP 与人口计入所在地州或分片总量，本页按这个口径不单列。"
+                           "师市自己另有发布（多为“师市合一”口径，含所属团场，范围和地图上的城市边界不同），未采用")
         elif r.data_status == "missing":
             status_note = "2025 年 GDP 与常住人口均未取得公开数据"
         elif r.data_status == "partial":
@@ -455,7 +508,7 @@ def build_cities(cells, lut, units, pref_df, prov_df, unit_est, fac_city):
             primary = specialties[0]
         cl = clus[clus.member_adcode == a]
         clusters = list(dict.fromkeys(cl.cluster_name.tolist()))
-        cdet = [{"name": x.cluster_name, "tier": x.tier, "plan_level": x.plan_level, "partial": str(x.partial) == "1",
+        cdet = [{"name": x.cluster_name, "tier": x.tier, "plan_level": x.plan_level, "partial": (not pd.isna(x.partial)) and float(x.partial) == 1,
                  "role": x.role, "source_url": x.source_url} for x in cl.itertuples()]
         fac = fac_city[a]
         tier = tier_of(pop, gdp)
@@ -485,8 +538,8 @@ def build_provinces(units, prov_df, fac_prov, port_tot):
             "urbanization_rate", "disposable_income_per_capita_yuan", "college_per_100k", "area_km2"]
     notes = {
         "710000": "人口为 2025 年底户籍人口（台湾地区内务主管部门），非常住人口口径；GDP 按年均汇率折算人民币",
-        "810000": "人口为特区政府统计处 2025 年底人口估计；GDP 按统计处公布的人民币年均汇率折算",
-        "820000": "人口为统计暨普查局 2025 年终人口；GDP 按 1 港元 = 1.03 澳门元联系汇率再折算人民币",
+        "810000": "人口为特区政府统计处 2025 年底人口估计；GDP 按统计处公布的人民币年均汇率折算；人均 GDP 为统计处按年中人口计算的值；三次产业结构是统计处已发布的最新一年（2024 年，基本价格），不是 2025 年",
+        "820000": "人口为统计暨普查局 2025 年终人口；GDP 按 1 港元 = 1.03 澳门元联系汇率再折算人民币；三次产业结构是统计局已发布的最新一年（2024 年初步数），不是 2025 年；原表只列第二、三产业，第一产业未单列，所以显示“缺”",
     }
     for r in prov_df.itertuples():
         a = r.adcode

@@ -116,9 +116,12 @@ export class Explorer {
     const ok = rows.filter((c) => isNum(met.get(c))).sort((a, b) => met.get(b) - met.get(a));
     const miss = rows.length - ok.length;
     const tbody = el('tbody');
+    let rankNo = 0;
     ok.forEach((c, k) => {
+      // 同值并列同一名次（如 7、7、7 都是第 4），下一名跳号
+      if (k === 0 || met.get(c) !== met.get(ok[k - 1])) rankNo = k + 1;
       const tr = el('tr', { 'data-code': c.adcode, class: c.adcode === s.sel ? 'on' : null, tabindex: 0 }, [
-        el('td', { class: 'num', text: String(k + 1) }),
+        el('td', { class: 'num', text: String(rankNo) }),
         el('td', { text: c.name, title: c.name }),
         el('td', { class: 'muted', text: provCol(this.m, c), title: provCol(this.m, c) }),
         el('td', { class: 'num', text: (met.est(c) ? '≈' : '') + fmtMetric(met, met.get(c)) }),
@@ -158,7 +161,7 @@ export class Explorer {
       .filter((p) => isNum(p.x) && isNum(p.y) && (!s.logX || p.x > 0) && (!s.logY || p.y > 0));
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `${mx.label}与${my.label}散点图` });
     if (!pts.length) {
-      svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'ax-label', text: '没有同时具备两个指标的城市' }));
+      svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'ax-label', text: s.logX || s.logY ? '对数轴只能画大于 0 的值，没有两项都大于 0 的单元；取消“对数”再看' : '没有同时具备两个指标的城市' }));
       host.replaceChildren(svg);
       return;
     }

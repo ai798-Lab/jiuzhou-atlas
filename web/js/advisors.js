@@ -6,10 +6,13 @@ import { isNum, fmtNum, fmtPct, fmtStat } from './util.js';
 // 顾问里的数字统一格式：百分比 1 位小数，其余整数加千分位
 const fmtValue = fmtStat;
 
-const topN = (arr, val, n = 5, asc = false) => arr
-  .filter((x) => isNum(val(x)))
-  .sort((a, b) => (asc ? val(a) - val(b) : val(b) - val(a)))
-  .slice(0, n);
+// 取前 n 名；第 n 名有并列时，并列的全部列出（例如双一流 7 所的武汉、广州、成都都列出）
+const topN = (arr, val, n = 5, asc = false) => {
+  const sorted = arr.filter((x) => isNum(val(x))).sort((a, b) => (asc ? val(a) - val(b) : val(b) - val(a)));
+  if (sorted.length <= n) return sorted;
+  const cut = val(sorted[n - 1]);
+  return sorted.filter((x, i) => i < n || val(x) === cut);
+};
 
 const missingNote = (arr, val, what) => {
   const k = arr.filter((x) => !isNum(val(x))).length;
@@ -70,7 +73,7 @@ export function computeAdvisors(m) {
     const urbLo = topN(P, ps('urbanization_rate'), 3, true);
     advisors.push({ id: 'population', name: '人口顾问', icon: '●', obs: [
       { text: `2025 年末常住人口最多的 5 个城市${missingNote(C, cs('population_wan'), '地级单元')}`, items: popTop.map((c) => cityItem(c, c.stats.population_wan, '万人')) },
-      { text: '人口密度最高的 5 个省级单元（常住人口 ÷ 面积；面积按 DataV 边界测算，非官方面积）', items: densTop.map((x) => provItem(x.p, x.v, '人/平方公里')) },
+      { text: '人口密度最高的 5 个省级单元（常住人口 ÷ 面积；香港、澳门用当地统计部门公布的面积，其余按 DataV 边界测算，非官方面积）', items: densTop.map((x) => provItem(x.p, x.v, '人/平方公里')) },
       { text: '城镇化率最高与最低的各 3 个省级单元', items: [...urbHi, ...urbLo].map((p) => provItem(p, p.stats.urbanization_rate, '%')) },
     ] });
   }
@@ -99,8 +102,8 @@ export function computeAdvisors(m) {
     const tr = topN(provRows, (r) => r.transport || null);
     advisors.push({ id: 'transport', name: '交通顾问', icon: '◇', obs: [
       { text: '机场数量最多的城市', items: air.map((c) => cityItem(c, c.facilities.airports.length, '个')) },
-      { text: `列入交通运输部港口统计的城市共 ${portCities.length} 个，按省级单元计数前 5（台湾省不在该统计内）`, items: pp.map(([code, k]) => ({ label: provName(code), value: fmtStat(k, '个'), prov: m.provByCode.get(code) })) },
-      { text: '交通设施格（机场 / 港口 / 高铁枢纽）最多的 5 个省级单元', items: tr.map((r) => provStatItem(r, r.transport, '格')) },
+      { text: `有港口吞吐量统计记录的城市共 ${portCities.length} 个（交通运输部 2025 年港口统计 + 港澳特区统计，按城市计、不是港口座数），按省级单元计数前 5（台湾省不在统计内）`, items: pp.map(([code, k]) => ({ label: provName(code), value: fmtStat(k, '个'), prov: m.provByCode.get(code) })) },
+      { text: '交通设施格（机场 / 港口 / 八纵八横节点）最多的 5 个省级单元', items: tr.map((r) => provStatItem(r, r.transport, '格')) },
     ] });
   }
 
@@ -115,7 +118,7 @@ export function computeAdvisors(m) {
     const hydro = marks.filter((g) => g.kind === 'hydro_mega').flatMap((g) => g.items).sort((a, b) => (b.capacity_mw || 0) - (a.capacity_mw || 0));
     const cityOfPlant = (name) => C.find((c) => (c.facilities?.mega_hydro || []).some((x) => (m.plantName?.get(x) || x) === name)) || null;
     advisors.push({ id: 'energy', name: '能源顾问', icon: '⚡', obs: [
-      { text: '大型电站（≥300MW）装机合计最多的 5 个省级单元（WRI 数据库，约 2019~2020 年口径，之后投产的未计入）', items: cap.map((p) => provItem(p, p.facilities.power_capacity_mw, 'MW')) },
+      { text: '大型电站（≥300MW）装机合计最多的 5 个省级单元（WRI 数据库约 2019~2020 年口径，另按官方口径更新了 2025 年运行核电和乌东德、白鹤滩等 6 座特大水电；其余 2021 年后新建的电站，以及绝大部分风电、光伏、分布式电源都没计入，所以不是各省发电总装机）', items: cap.map((p) => provItem(p, p.facilities.power_capacity_mw, 'MW')) },
       { text: `2025 年运行核电站 ${nItems} 座，合计约 ${fmtNum(nCap)} MW；按省级单元计数`, items: nukeProv.map((p) => provItem(p, p.facilities.nuclear_plants, '座')) },
       { text: `装机 ≥5GW 的特大水电站 ${hydro.length} 座，按装机排序。口径：已全部投产的现有装机，按运营方官方数字（长江电力、三峡集团、云南省政府）；规划扩建未投产的不算，所以龙滩（现有 4,900 MW，规划 6,300 MW）不在内`, items: hydro.map((e) => { const c = cityOfPlant(e.name); return { label: e.name, value: fmtValue(e.capacity_mw, 'MW'), city: c || undefined }; }) },
     ] });
@@ -124,11 +127,13 @@ export function computeAdvisors(m) {
   // 6 科教
   {
     const uni = topN(C, (c) => c.facilities?.universities);
+    const ug = topN(C, (c) => c.facilities?.universities_undergrad);
     const dfc = topN(C, (c) => c.facilities?.double_first_class || null);
     const col = topN(P, ps('college_per_100k'));
     advisors.push({ id: 'science', name: '科教顾问', icon: '■', obs: [
-      { text: '高校数量最多的 5 个城市（教育部名单，台湾省不在名单内）', items: uni.map((c) => cityItem(c, c.facilities.universities, '所')) },
-      { text: '双一流高校数量最多的 5 个城市', items: dfc.map((c) => cityItem(c, c.facilities.double_first_class, '所')) },
+      { text: '普通高校（本科＋高职专科）最多的 5 个城市（教育部 2026 年名单，按名单“所在地”计，不含成人高校；台湾省不在名单内）', items: uni.map((c) => cityItem(c, c.facilities.universities, '所')) },
+      { text: '本科高校最多的 5 个城市（同一名单）', items: ug.map((c) => cityItem(c, c.facilities.universities_undergrad, '所')) },
+      { text: '第二轮双一流建设高校最多的 5 个城市（2022 年名单 147 所，其中 3 所军队院校不在教育部普通高校名单内，未计入城市）', items: dfc.map((c) => cityItem(c, c.facilities.double_first_class, '所')) },
       { text: `每 10 万人中大学学历人数最高的 5 个省级单元${missingNote(P, ps('college_per_100k'), '省级单元')}`, items: col.map((p) => provItem(p, p.stats.college_per_100k, '人')) },
     ] });
   }

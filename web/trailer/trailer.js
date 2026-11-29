@@ -1,21 +1,28 @@
-// 九州图鉴 · 30 秒预告片 v2
+// 九州图鉴 · 30 秒预告片 v3（游戏 UI 风格：主视觉开场与收尾、金框宋体字幕、上下电影黑边）
 // 时间轴驱动：render(t) 是 t 的纯函数，requestAnimationFrame 只负责推进 t。
 // ?t=秒 跳到任意时刻；?export=1 隐藏控件、不自动播放（录制脚本逐帧调用 window.__trailer.seek）。
 // 只读 ../data/ 与 ../js/ 的模块；徽记、徽章、金币直接复用 ../js/glyphs.js 的画法函数。
+// 开场与结尾用主视觉：kv_plate.jpg（kv_2560.jpg 去掉书法标题后的底图，标题位置用周边天空补齐）＋ ../assets/intro/title.webp 原位叠回。
+// 所有动效（推镜、扫光、微尘、黑边）都由 t 算出，不用实时时钟。
 // 主页面 map.js 里的格子立体描边、地形纹理、水面波纹没有导出，这里照原逻辑复制一份（见 drawCellsDirect 一节），不改 web/js。
 import { loadData } from '../js/data.js';
 import { buildLens } from '../js/lenses.js';
 import { mix, hexToRgb, rgbToHex, isNum } from '../js/util.js';
 import { drawEmblem, drawBadge, drawDistrict, drawCoin } from '../js/glyphs.js';
-import { DISTRICT_META } from '../js/config.js';
 
 const W = 1920, H = 1080, DUR = 30;
-const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif';
+const FONT = '"JZ Trailer Serif", "Source Han Serif SC", "Songti SC", "Noto Serif SC", serif';
 const SAFE = { x0: 96, y0: 54, x1: 1824, y1: 1026 };           // 标题安全区（左右 5%、上下 5%）
 const INSET = { x: 1524, y: 470, w: 300, h: 556, head: 60 };    // 南海诸岛小图（右下角，安全区内）
 const MAP_RECT = { x0: 336, y0: 54, x1: 1500, y1: 1026 };        // 全国视图摆放区（让开小图）
 const BG = '#07090c';
-const INK = '#f2ead8', MUTED = '#b4b0a2', GOLD = '#efcb6a';
+const INK = '#f0e4c8', MUTED = '#b9a680', GOLD = '#f0cc78';
+// 网页游戏主题（web/css/theme-game.css）的鎏金色阶
+const G_HI = '#fff0c2', G_1 = '#f0cc78', G_2 = '#c99a45', G_3 = '#8a6127', G_DK = '#3a2410';
+// 上下电影黑边（地图段）：画面高度 1080 中上下各 BAR 像素；字幕安全区本来就在 54~1026，黑边不压字
+const BAR = 44;
+// 主视觉标题在 2560×1440 底图上的位置（与 kv_2560.jpg 里烧进去的书法字逐像素对齐）
+const KV_TITLE = { x: 540, y: 112, s: 1.06 };
 const MIN_FONT = 36;
 const T_Z = 2.5;              // 地形近景缩放（屏幕像素/公里）：单格约 62 像素，达到主页面高倍纹理档
 const HMT = new Set(['710000', '810000', '820000']);
@@ -44,7 +51,18 @@ let M = null;          // 数据模型
 let S = null;          // 预告片用到的派生数据（全部从数据算）
 let frame = null;      // 当前帧的文字框记录（自检用）
 
+const IMG = {};
+const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(`图片载入失败 ${src}`)); im.src = src; });
+
 async function init() {
+  // 字体先到位再排版（名牌、字幕宽度都按宋体量）；图片 decode 完再开始逐帧
+  await Promise.all([
+    ...[400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px "JZ Trailer Serif"`, '九州图鉴0123')),
+    loadImg('./kv_plate.jpg').then((im) => { IMG.plate = im; }),
+    loadImg('../assets/intro/title.webp').then((im) => { IMG.title = im; }),
+    loadImg('../assets/intro/logo.webp').then((im) => { IMG.logo = im; }),
+  ]);
+  if (!document.fonts.check('600 40px "JZ Trailer Serif"', '九州图鉴')) throw new Error('预告片字体 jz-trailer-serif.woff2 没有载入');
   M = await loadData('../data/');
   const cells = M.cells;
 
@@ -443,6 +461,7 @@ const TL = {
   popCap: [10.95, 12.4], gdpX: 12.2,
   NY: [12.4, 13.2], Y: [13.2, 15.2], YN: [15.2, 15.9], gdpCap: [15.85, 16.95],
   NN: [16.9, 17.3], wStart: 17.35, wStep: 0.75, wEnd: 22.0,
+  end: 28.5,          // 28.5–29.0 地图淡出、主视觉淡入；29.0 起结尾卡（网址、开源共建、品牌）
 };
 
 function cameraAt(t) {
@@ -737,6 +756,13 @@ function buildInsetCache() {
   g.scale(2, 2);
   g.fillStyle = '#131d28';
   g.fillRect(0, 0, INSET.w, INSET.h);
+  // 标题栏：深铜底 + 下沿金线（与网页面板头一致）；地图部分的海色、陆色、线色不动
+  const hg = g.createLinearGradient(0, 0, 0, INSET.head);
+  hg.addColorStop(0, '#3a2814'); hg.addColorStop(1, '#1f150b');
+  g.fillStyle = hg; g.fillRect(0, 0, INSET.w, INSET.head);
+  const hl = g.createLinearGradient(0, 0, INSET.w, 0);
+  hl.addColorStop(0, 'rgba(201,154,69,0)'); hl.addColorStop(0.12, G_2); hl.addColorStop(0.5, G_1); hl.addColorStop(0.88, G_2); hl.addColorStop(1, 'rgba(201,154,69,0)');
+  g.fillStyle = hl; g.fillRect(0, INSET.head - 1.5, INSET.w, 1.5);
   const mapH = INSET.h - INSET.head;
   const s = Math.min((INSET.w - 16) / (b.x1 - b.x0), (mapH - 16) / (b.y1 - b.y0));
   const ox = (INSET.w - (b.x1 - b.x0) * s) / 2, oy = INSET.head + (mapH - (b.y1 - b.y0) * s) / 2;
@@ -760,8 +786,11 @@ function buildInsetCache() {
   }
   g.restore();
   g.setTransform(2, 0, 0, 2, 0, 0);
-  g.strokeStyle = '#4a5260'; g.lineWidth = 1.5;
-  g.strokeRect(0.75, 0.75, INSET.w - 1.5, INSET.h - 1.5);
+  g.strokeStyle = G_3; g.lineWidth = 2;
+  g.strokeRect(1, 1, INSET.w - 2, INSET.h - 2);
+  g.strokeStyle = 'rgba(255,220,150,0.10)'; g.lineWidth = 1;
+  g.strokeRect(3.5, 3.5, INSET.w - 7, INSET.h - 7);
+  goldCorners(g, 0, 0, INSET.w, INSET.h, 16);
   S.inset = off;
   S.insetLabel = nh.label || '南海诸岛';
 }
@@ -773,10 +802,11 @@ function drawInset(alpha) {
   ctx.globalAlpha = alpha;
   ctx.drawImage(S.inset, INSET.x, INSET.y, INSET.w, INSET.h);
   ctx.restore();
-  text(S.insetLabel, INSET.x + INSET.w / 2, INSET.y + INSET.head / 2 + 2, { size: 36, weight: 600, alpha, align: 'center', inset: true, overMap: false });
+  text(S.insetLabel, INSET.x + INSET.w / 2, INSET.y + INSET.head / 2 + 1, { size: 36, weight: 600, alpha, align: 'center', inset: true, overMap: false, gold: true, halo: false, spacing: 4 });
 }
 
 // ---------------------------------------------------------------- 文字（统一入口：记录文字框，供自检）
+// o.gold：鎏金竖向渐变填字（标题、大数字）；o.halo：深色描边（只在没有底板时用）
 function text(str, x, y, o = {}) {
   const size = o.size || 36, weight = o.weight || 500;
   const alpha = o.alpha ?? 1;
@@ -792,11 +822,16 @@ function text(str, x, y, o = {}) {
   ctx.globalAlpha = alpha;
   if (o.halo !== false) {
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(4,6,9,0.85)';
+    ctx.strokeStyle = 'rgba(10,7,4,0.85)';
     ctx.lineWidth = Math.max(4, size * 0.12);
     ctx.strokeText(str, x, y);
   }
-  ctx.fillStyle = o.color || INK;
+  if (o.gold) {
+    const gr = ctx.createLinearGradient(0, y - size * 0.55, 0, y + size * 0.55);
+    gr.addColorStop(0, G_HI); gr.addColorStop(0.45, G_1); gr.addColorStop(0.55, '#e2b75e'); gr.addColorStop(1, G_2);
+    if (size >= 60) { ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowOffsetY = 2; ctx.shadowBlur = 6; }
+    ctx.fillStyle = gr;
+  } else ctx.fillStyle = o.color || INK;
   ctx.fillText(str, x, y);
   ctx.restore();
   const box = { str, size, x0, x1: x0 + w, y0: y - size * 0.62, y1: y + size * 0.62, inset: !!o.inset, overMap: o.overMap !== false };
@@ -804,36 +839,161 @@ function text(str, x, y, o = {}) {
   return box;
 }
 
-// ---------------------------------------------------------------- 各段画面
-function drawTitle(t) {
-  const title = '九州图鉴';
-  const a0 = 1 - seg(t, 3.4, 3.8);
-  const size = 168, gap = 40;
-  ctx.save();
-  ctx.font = `700 ${size}px ${FONT}`;
-  const cw = ctx.measureText('九').width;
-  ctx.restore();
-  const total = cw * 4 + gap * 3;
-  const x0 = W / 2 - total / 2;
-  for (let k = 0; k < 4; k++) {
-    const a = seg(t, 0.1 + k * 0.42, 0.6 + k * 0.42);
-    const dy = (1 - smooth(a)) * 18;
-    text(title[k], x0 + k * (cw + gap) + cw / 2, 470 + dy, { size, weight: 700, align: 'center', alpha: smooth(a) * a0, halo: false, overMap: false });
+// ---------------------------------------------------------------- 鎏金外框（照 web/css/theme-game.css：深铜渐变底、金色细边、四角 L 形角饰、顶边金线、六边形切角）
+function goldCorners(g, x0, y0, x1, y1, n = 14, color = G_1) {
+  g.save();
+  g.fillStyle = color;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    g.fillRect(sx > 0 ? x : x - n, sy > 0 ? y : y - 2, n, 2);
+    g.fillRect(sx > 0 ? x : x - 2, sy > 0 ? y : y - n, 2, n);
   }
-  const sa = seg(t, 2.1, 2.7) * a0;
-  text('把国内公开统计数据铺进一张策略游戏地图', W / 2, 640, { size: 44, weight: 400, align: 'center', color: MUTED, alpha: sa, halo: false, overMap: false, spacing: 4 });
+  g.restore();
 }
-
-// 字幕底板：半透明深色圆角板，保证字幕在任何底图上的对比度；底板本身也记进自检框（不许压国界、不许出安全区）
-function panel(x0, y0, x1, y1, alpha, r = 14) {
+function goldLine(g, x0, x1, y, h = 1.5) {
+  const gr = g.createLinearGradient(x0, 0, x1, 0);
+  gr.addColorStop(0, 'rgba(201,154,69,0)'); gr.addColorStop(0.12, G_2); gr.addColorStop(0.5, G_HI); gr.addColorStop(0.88, G_2); gr.addColorStop(1, 'rgba(201,154,69,0)');
+  g.fillStyle = gr; g.fillRect(x0, y - h / 2, x1 - x0, h);
+}
+// 形状：'cut'＝四角切角矩形（大字幕、城市名牌），'hex'＝左右尖头的六边形切角（小名签、GDP 名牌、网址条）
+function framePath(x0, y0, x1, y1, shape, c) {
+  const p = new Path2D();
+  if (shape === 'hex') {
+    const ym = (y0 + y1) / 2;
+    p.moveTo(x0 + c, y0); p.lineTo(x1 - c, y0); p.lineTo(x1, ym); p.lineTo(x1 - c, y1); p.lineTo(x0 + c, y1); p.lineTo(x0, ym); p.closePath();
+  } else {
+    p.moveTo(x0 + c, y0); p.lineTo(x1 - c, y0); p.lineTo(x1, y0 + c); p.lineTo(x1, y1 - c); p.lineTo(x1 - c, y1);
+    p.lineTo(x0 + c, y1); p.lineTo(x0, y1 - c); p.lineTo(x0, y0 + c); p.closePath();
+  }
+  return p;
+}
+function goldFrame(x0, y0, x1, y1, alpha, { shape = 'cut', c = 8, corners = 14, topLine = true, edge = G_3, glow = 0 } = {}) {
   if (alpha <= 0.001) return;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = alpha;
-  ctx.beginPath(); ctx.roundRect(x0, y0, x1 - x0, y1 - y0, r);
-  ctx.fillStyle = 'rgba(8,11,15,0.72)'; ctx.fill();
-  ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(233,214,166,0.28)'; ctx.stroke();
+  const p = framePath(x0, y0, x1, y1, shape, c);
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+  const bg = ctx.createLinearGradient(0, y0, 0, y1);
+  bg.addColorStop(0, 'rgba(44,32,19,0.95)'); bg.addColorStop(1, 'rgba(20,14,8,0.95)');
+  ctx.fillStyle = bg; ctx.fill(p);
+  ctx.shadowColor = 'transparent';
+  if (glow > 0) { ctx.shadowColor = `rgba(255,214,130,${0.8 * glow})`; ctx.shadowBlur = 18 * glow; }
+  ctx.lineWidth = 2; ctx.strokeStyle = edge; ctx.stroke(p);
+  ctx.shadowColor = 'transparent';
+  // 内侧一圈极淡的金色描边（网页 inset 0 0 0 1px rgba(255,220,150,.06)）
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,220,150,0.10)';
+  ctx.stroke(framePath(x0 + 3.5, y0 + 3.5, x1 - 3.5, y1 - 3.5, shape, Math.max(0, c - 1.5)));
+  if (topLine) goldLine(ctx, x0 + c, x1 - c, y0 + 1, 2);
+  if (corners && shape !== 'hex') goldCorners(ctx, x0 + 4, y0 + 4, x1 - 4, y1 - 4, corners);
   ctx.restore();
+}
+
+// ---------------------------------------------------------------- 主视觉画面（开场、结尾共用）
+// k：相对推近倍数；画面以 (W/2, H*0.4) 为中心推；titleA/titleS：标题透明度与额外缩放；sweep：扫光位置（0~1，null 不扫）
+const KV_C = [W / 2, H * 0.4];
+function kvTransform(k) { const a = (W / 2560) * k; return [a, KV_C[0] * (1 - k), KV_C[1] * (1 - k)]; }
+function drawKV(k, alpha, { titleA = 0, titleS = 1, blur = 0, sweep = null, glow = 0 } = {}) {
+  if (alpha <= 0.001) return;
+  const [a, e, f] = kvTransform(k);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.setTransform(a, 0, 0, a, e, f);
+  ctx.drawImage(IMG.plate, 0, 0, 2560, 1440);
+  const tw = IMG.title.width * KV_TITLE.s, th = IMG.title.height * KV_TITLE.s;
+  const tcx = KV_TITLE.x + tw / 2, tcy = KV_TITLE.y + th / 2;
+  if (glow > 0) {  // 标题背后的一团暖光
+    ctx.globalCompositeOperation = 'lighter';
+    const rg = ctx.createRadialGradient(tcx, tcy, 40, tcx, tcy, tw * 0.62);
+    rg.addColorStop(0, `rgba(255,214,140,${0.42 * glow})`); rg.addColorStop(0.5, `rgba(214,150,60,${0.16 * glow})`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(tcx - tw, tcy - tw, tw * 2, tw * 2);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (titleA > 0.001) {
+    ctx.globalAlpha = alpha * titleA;
+    if (blur > 0.05) ctx.filter = `blur(${(blur * a).toFixed(2)}px)`;
+    ctx.translate(tcx, tcy); ctx.scale(titleS, titleS);
+    ctx.drawImage(IMG.title, -tw / 2, -th / 2, tw, th);
+    ctx.filter = 'none';
+    if (sweep !== null && sweep > 0 && sweep < 1) {
+      // 扫光：一条斜向亮带，只落在字形上（用标题透明通道做遮罩）
+      const off = S.sweepCv || (S.sweepCv = Object.assign(document.createElement('canvas'), { width: IMG.title.width, height: IMG.title.height }));
+      const g = off.getContext('2d');
+      const ow = off.width, oh = off.height;
+      g.globalCompositeOperation = 'source-over';
+      g.clearRect(0, 0, ow, oh);
+      const bx = lerp(-0.35, 1.35, sweep) * ow;
+      const gr = g.createLinearGradient(bx - ow * 0.16, 0, bx + ow * 0.16, oh * 0.25);
+      gr.addColorStop(0, 'rgba(255,250,225,0)'); gr.addColorStop(0.5, 'rgba(255,250,225,0.95)'); gr.addColorStop(1, 'rgba(255,250,225,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, ow, oh);
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(IMG.title, 0, 0);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.drawImage(off, -tw / 2, -th / 2, tw, th);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  ctx.restore();
+}
+// 主视觉四周压暗（暗角），让中下部的字幕框更稳
+function vignette(alpha, bottom = 0.55) {
+  if (alpha <= 0.001) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha;
+  const rg = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.35, W / 2, H * 0.45, W * 0.62);
+  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  const lg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+  lg.addColorStop(0, 'rgba(8,5,2,0)'); lg.addColorStop(1, `rgba(8,5,2,${bottom})`);
+  ctx.fillStyle = lg; ctx.fillRect(0, H * 0.5, W, H * 0.5);
+  ctx.restore();
+}
+// 微尘：固定 110 颗，位置、闪烁全由 t 和序号的散列算出（逐帧导出可复现）
+function dust(t, alpha) {
+  if (alpha <= 0.001) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 110; i++) {
+    const h1 = hash2(i, 3.1), h2 = hash2(i, 7.7), h3 = hash2(i, 12.9), h4 = hash2(i, 19.3);
+    const sp = 18 + h3 * 46;                                   // 像素/秒，缓慢上浮
+    const x = (h1 * (W + 200) - 100 + Math.sin(t * (0.4 + h4) + i) * 26 + t * (6 + h2 * 10)) % (W + 200) - 50;
+    const y = ((h2 * (H + 160) - t * sp) % (H + 160) + H + 160) % (H + 160) - 80;
+    const r = 0.8 + h3 * h3 * 2.8;
+    const tw = 0.45 + 0.55 * Math.sin(t * (1.3 + h1 * 2.4) + h4 * 6.28) ** 2;
+    const a = alpha * tw * (0.35 + 0.65 * h4);
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
+    rg.addColorStop(0, `rgba(255,236,180,${a})`); rg.addColorStop(0.35, `rgba(240,190,100,${a * 0.45})`); rg.addColorStop(1, 'rgba(240,190,100,0)');
+    ctx.fillStyle = rg; ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+  }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- 开场（0–3.8 秒）：主视觉从黑场亮起、缓慢推近，金字标题带光入场，扫一道金光，2 秒后加速推进、压黑转进地图
+function drawOpening(t) {
+  const inA = smooth(seg(t, 0.05, 0.9));
+  const out = 1 - smooth(seg(t, 3.25, 3.75));
+  const k = 1 + 0.045 * smooth(seg(t, 0, 3.2)) + 0.2 * seg(t, 3.0, 3.8) ** 2;
+  const ta = smooth(seg(t, 0.45, 1.35));
+  const sweep = t >= 1.55 && t <= 2.45 ? ease(seg(t, 1.55, 2.45)) : null;
+  drawKV(k, inA * out, {
+    titleA: ta, titleS: 1.1 - 0.1 * ease(seg(t, 0.45, 1.6)), blur: (1 - ta) * 14, sweep,
+    glow: smooth(seg(t, 0.5, 1.3)) * (1 - 0.6 * smooth(seg(t, 1.6, 2.6))),
+  });
+  vignette(inA * out);
+  dust(t, inA * out);
+  // 副标题：鎏金六边形切角条，压在主视觉英文名之下
+  const sa = smooth(seg(t, 2.0, 2.5)) * out;
+  if (sa > 0.001) {
+    const str = '把国内公开统计数据铺进一张策略游戏地图';
+    const fs = 44, sp = 4, w = measure(str, fs, 600, sp), y = 800;
+    const lift = (1 - smooth(seg(t, 2.0, 2.5))) * 12;
+    goldFrame(W / 2 - w / 2 - 56, y - 44 + lift, W / 2 + w / 2 + 56, y + 44 + lift, sa, { shape: 'hex', c: 30, topLine: true });
+    text(str, W / 2, y + lift, { size: fs, weight: 600, align: 'center', color: INK, alpha: sa, halo: false, overMap: false, spacing: sp });
+  }
+}
+
+// 字幕底板：鎏金外框；底板本身也记进自检框（不许压国界、不许出安全区、不许压台湾）
+function panel(x0, y0, x1, y1, alpha, r = 14, opt = {}) {
+  if (alpha <= 0.001) return;
+  goldFrame(x0, y0, x1, y1, alpha, { c: r <= 10 ? 6 : 10, corners: r <= 10 ? 0 : 16, ...opt });
   frame.boxes.push({ str: '[panel]', size: MIN_FONT, x0, x1, y0, y1, overMap: true });
 }
 
@@ -859,7 +1019,7 @@ function caption(lines, alpha, { top = false, extra = 0, minW = 0 } = {}) {
   vis.forEach((L, k) => {
     if (k) y += L.gap ?? 14;
     y += L.size * 0.62;
-    text(L.str, x0 + PADX, y, { size: L.size, weight: L.weight || 500, color: L.color || INK, alpha: alpha * (L.alpha ?? 1), spacing: L.spacing || 0, halo: false });
+    text(L.str, x0 + PADX, y, { size: L.size, weight: L.weight || 500, color: L.color || INK, gold: !!L.gold, alpha: alpha * (L.alpha ?? 1), spacing: L.spacing || 0, halo: false });
     y += L.size * 0.62;
   });
   return { x: x0 + PADX, y: y + 12, x1 };
@@ -885,12 +1045,12 @@ const TEX_NAME = [['peak', '山峰'], ['forest', '树冠'], ['desert', '沙纹']
 
 // 主渲染：t 秒的画面
 function render(t) {
-  frame = { t, boxes: [], insetAlpha: 0, cam: null };
+  frame = { t, boxes: [], ui: [], insetAlpha: 0, cam: null };
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.fillStyle = t < 4 ? '#000' : BG;
   ctx.fillRect(0, 0, W, H);
-  if (t < TL.title) { drawTitle(t); return frame; }
+  if (t < TL.title) { drawOpening(t); return frame; }
 
   const cam = cameraAt(t);
   frame.cam = cam;
@@ -1007,24 +1167,29 @@ function render(t) {
 
   drawBorder(cam, mapA);
 
-  // ---- 文字层（字幕都带半透明底板）
+  // ---- 上下电影黑边：随地图一起滑入，结尾转主视觉时收回
+  const env = smooth(seg(t, 3.8, 4.4)) * (1 - smooth(seg(t, TL.end, TL.end + 0.5)));
+  const bb = barRoom(t);
+  drawBars(BAR * env, Math.min(BAR * env, bb.top), Math.min(BAR * env, bb.bottom), mapA);
+
+  // ---- 文字层（字幕都带鎏金外框底板）
   if (t < 10.0) {
     const a1 = fadeInOut(t, 4.3, 5.2, 0.3);
-    caption([{ str: '地形视角', size: 40, weight: 600 }, { str: `${S.text.cells} 个 25 公里六边形格子`, size: 36, color: MUTED }], a1 * mapA);
+    caption([{ str: '地形视角', size: 40, weight: 700, gold: true, spacing: 2 }, { str: `${S.text.cells} 个 25 公里六边形格子`, size: 36, color: MUTED }], a1 * mapA);
     // 青藏高原
     const a2 = fadeInOut(t, 6.5, 7.8, 0.3);
     if (a2 > 0) {
       const l2 = `西藏、青海 ${S.plateauCells.toLocaleString('en-US')} 格平均海拔 ${Math.round(S.plateauElev).toLocaleString('en-US')} 米`;
       const w = Math.max(measure('青藏高原', 72, 700, 12), measure(l2, 36, 500));
       panel(560 - PADX, 470 - 36 * 1.24 - PADY, 560 + w + PADX, 552 + 36 * 0.62 + PADY, a2);
-      text('青藏高原', 560, 470, { size: 72, weight: 700, alpha: a2, spacing: 12, halo: false });
+      text('青藏高原', 560, 470, { size: 72, weight: 800, alpha: a2, spacing: 12, halo: false, gold: true });
       text(l2, 560, 552, { size: 36, color: INK, alpha: a2, halo: false });
     }
     // 地形近景
     const a3 = fadeInOut(t, 8.75, 10.15, 0.3);
     const tex = TEX_NAME.filter(([k]) => S.spot[k] >= 4).map(([, n]) => n).join('、');
     caption([
-      { str: `放大到单格 · ${S.spot.prov}`, size: 48, weight: 700 },
+      { str: `放大到单格 · ${S.spot.prov}`, size: 48, weight: 700, gold: true },
       { str: `高倍下每格画出地形纹理：${tex}`, size: 36 },
       { str: `全国 山地 ${S.terr.mountains.toLocaleString('en-US')} 格 · 森林 ${S.terr.forest.toLocaleString('en-US')} 格 · 荒漠 ${S.terr.desert.toLocaleString('en-US')} 格`, size: 36, color: MUTED, gap: 8 },
     ], a3);
@@ -1034,7 +1199,7 @@ function render(t) {
     if (al > 0) {
       const L = caption([
         { str: '人口密度视角', size: 40, weight: 600, color: MUTED },
-        { str: S.text.pop, size: 92, weight: 800, gap: 4 },
+        { str: S.text.pop, size: 92, weight: 800, gap: 4, gold: true },
         { str: `${S.dataYear} 年末常住人口`, size: 36 },
         { str: `${S.provCount} 个省级行政区公报合计`, size: 36, color: MUTED, gap: 6 },
       ], al, { extra: 84, minW: 480 });
@@ -1044,7 +1209,7 @@ function render(t) {
     const ya = fadeInOut(t, TL.Y[0] - 0.05, TL.Y[1] + 0.05, 0.25);
     if (ya > 0) {
       caption([
-        { str: 'GDP 视角 · 长三角', size: 56, weight: 700, spacing: 4 },
+        { str: 'GDP 视角 · 长三角', size: 56, weight: 800, spacing: 4, gold: true },
         { str: `城市名牌：${S.gdpPlates[0]?.c.year || S.dataYear} 年地区生产总值`, size: 36, color: MUTED },
       ], ya, { top: true });
     }
@@ -1059,7 +1224,7 @@ function render(t) {
     if (ga > 0) {
       const L = caption([
         { str: 'GDP 密度视角', size: 40, weight: 600, color: MUTED },
-        { str: S.text.gdp, size: 92, weight: 800, gap: 4 },
+        { str: S.text.gdp, size: 92, weight: 800, gap: 4, gold: true },
         { str: `${S.dataYear} 年地区生产总值 · 人均 ${S.text.pc}`, size: 36 },
         { str: `${S.provCount} 个省级行政区公报合计`, size: 36, color: MUTED, gap: 6 },
       ], ga, { extra: 84, minW: 480 });
@@ -1070,9 +1235,9 @@ function render(t) {
     const hdrA = smooth(seg(t, 17.0, 17.4)) * fade;
     const ki = Math.floor((t - TL.wStart) / TL.wStep);
     const cur = ki >= 0 ? S.wonders[clamp(ki, 0, S.wonders.length - 1)].w.type : null;
-    const row = (type, label) => ({ str: `${label} ${S.wonderCount[type]} 处`, size: 36, weight: cur === type ? 700 : 400, alpha: cur === type ? 1 : 0.55, color: cur === type ? '#ffe6a8' : INK, gap: 8 });
+    const row = (type, label) => ({ str: `${label} ${S.wonderCount[type]} 处`, size: 36, weight: cur === type ? 700 : 500, alpha: cur === type ? 1 : 0.55, color: cur === type ? G_HI : INK, gold: cur === type, gap: 8 });
     caption([
-      { str: '奇观', size: 64, weight: 700, spacing: 8 },
+      { str: '奇观', size: 64, weight: 800, spacing: 8, gold: true },
       row('world_heritage', '世界遗产'), row('national_park', '国家公园'), row('mega_project', '超级工程'),
     ], hdrA);
     S.wonders.forEach((o, k) => {
@@ -1082,13 +1247,13 @@ function render(t) {
       const [sx, sy] = toScreen(cam, o.w.xy[0], o.w.xy[1]);
       const x = sx + o.label.dx, y = sy + o.label.y;
       const w = measure(o.short, 40, 700);
-      panel(x - 14, y - 29, x + w + 14, y + 29, a, 10);
-      text(o.short, x, y, { size: 40, weight: 700, alpha: a, color: '#ffe6a8', halo: false });
+      panel(x - 14, y - 29, x + w + 14, y + 29, a, 10, { shape: 'hex', c: 12, topLine: false, edge: G_2 });
+      text(o.short, x, y, { size: 40, weight: 700, alpha: a, gold: true, halo: false });
     });
   } else if (t < 27.0) {
     const hdr = fadeInOut(t, 22.3, 27.0, 0.3);
     caption([
-      { str: '特色城区', size: 56, weight: 700, spacing: 6 },
+      { str: '特色城区', size: 56, weight: 800, spacing: 6, gold: true },
       { str: '依据部委公开名单与统计', size: 36, color: MUTED },
     ], hdr, { top: true });
     if (cp) {
@@ -1097,20 +1262,112 @@ function render(t) {
       plate(o, sx, sy, cp.alpha, cp.u);
     }
   } else {
-    const a1 = smooth(seg(t, 27.4, 27.9));
-    const a2 = smooth(seg(t, 28.5, 29.1));
+    const a1 = smooth(seg(t, 27.4, 27.9)) * (1 - smooth(seg(t, TL.end - 0.2, TL.end + 0.1)));
     caption([
-      { str: '九州图鉴', size: 96, weight: 800, spacing: 14, alpha: a2 / Math.max(a1, 1e-3), gap: 18 },
-      { str: `${S.text.cells} 个格子 · ${S.sources} 条公开来源`, size: 40, weight: 600 },
-      { str: `常住人口 ${S.text.pop} · GDP ${S.text.gdp}`, size: 36 },
+      { str: `${S.text.cells} 个格子 · ${S.sources} 条公开来源`, size: 48, weight: 700, gold: true },
+      { str: `常住人口 ${S.text.pop} · GDP ${S.text.gdp}`, size: 36, gap: 12 },
       { str: `${S.provCount} 个省级行政区公报合计`, size: 36, color: MUTED, gap: 6 },
-      { str: '用 Claude Code 做的', size: 36, weight: 600, color: MUTED },
     ], a1);
   }
 
-  frame.insetAlpha = mapA;
-  drawInset(mapA);
+  // ---- 结尾：主视觉盖上来（地图和小图同步淡出：凡是国界还看得见的帧，小图透明度不低于国界）
+  const endK = smooth(seg(t, TL.end, TL.end + 0.5));
+  if (endK > 0) drawEnd(t, endK);
+  const insetA = mapA * (1 - endK);
+  frame.insetAlpha = insetA;
+  frame.mapAlpha = mapA * (1 - endK);
+  drawInset(insetA);
   return frame;
+}
+
+// 黑边给台湾让位：某时刻台湾在画面内的国界点离上/下边多近，黑边最多只能这么高（留 6 像素）。
+// 为了不闪，用“最小加斜坡”平滑：前后 0.5 秒内任何时刻要让位，黑边都按 BAR/0.5 秒的速度提前收、事后再放出来。全由 t 算出。
+const BAR_RAMP = 0.5;
+function barRoomRaw(t) {
+  if (t < TL.title || t >= TL.end + 0.5) return { top: BAR, bottom: BAR };
+  const c = cameraAt(t);
+  let top = BAR, bottom = BAR;
+  for (const [x, y] of S.twPts) {
+    const [sx, sy] = toScreen(c, x, y);
+    if (sx < 0 || sx > W || sy < 0 || sy > H) continue;
+    top = Math.min(top, Math.max(0, sy - 6)); bottom = Math.min(bottom, Math.max(0, H - sy - 6));
+  }
+  // 整张图都在画面内（全景及刚开始推拉的几帧）：黑边也给全图范围内的国界让位
+  const fb = M.fitBounds, [ax, ay] = toScreen(c, fb.minX, fb.minY), [bx, by] = toScreen(c, fb.maxX, fb.maxY);
+  if (Math.min(ax, bx) >= 0 && Math.max(ax, bx) <= W && Math.min(ay, by) >= 0 && Math.max(ay, by) <= H) {
+    S.fbBorder = S.fbBorder || S.border.polys.flat().filter(([x, y]) => x >= fb.minX && x <= fb.maxX && y >= fb.minY && y <= fb.maxY);
+    for (const [x, y] of S.fbBorder) {
+      const sy = toScreen(c, x, y)[1];
+      top = Math.min(top, Math.max(0, sy - 6)); bottom = Math.min(bottom, Math.max(0, H - sy - 6));
+    }
+  }
+  return { top, bottom };
+}
+function barRoom(t) {
+  let top = BAR, bottom = BAR;
+  for (let k = -10; k <= 10; k++) {
+    const d = (k / 10) * BAR_RAMP, r = barRoomRaw(t + d), add = (BAR * Math.abs(d)) / BAR_RAMP;
+    top = Math.min(top, r.top + add); bottom = Math.min(bottom, r.bottom + add);
+  }
+  return { top, bottom };
+}
+// 上下黑边（带一道暗金细线）；黑边和右上角 logo 都记为界面遮挡区，自检核对台湾不落在里面
+function drawBars(h, ht, hb, alpha) {
+  if (h <= 0.5) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000';
+  if (ht > 0.5) { ctx.fillRect(0, 0, W, ht); ctx.globalAlpha = 0.55 * (ht / BAR); goldLine(ctx, 0, W, ht - 0.5, 1); }
+  ctx.globalAlpha = 1; ctx.fillStyle = '#000';
+  if (hb > 0.5) { ctx.fillRect(0, H - hb, W, hb); ctx.globalAlpha = 0.55 * (hb / BAR); goldLine(ctx, 0, W, H - hb + 0.5, 1); }
+  ctx.restore();
+  frame.ui.push({ str: '[bar-top]', x0: 0, x1: W, y0: 0, y1: ht }, { str: '[bar-bottom]', x0: 0, x1: W, y0: H - hb, y1: H });
+  frame.bars = [ht, hb];
+  h = ht;
+  const lh = 30 * (h / BAR), lw = lh * IMG.logo.width / IMG.logo.height;
+  if (lh > 8 && alpha > 0) {
+    const lx = SAFE.x1 - lw, ly = (h - lh) / 2;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha * 0.9;
+    ctx.drawImage(IMG.logo, lx, ly, lw, lh);
+    ctx.restore();
+    frame.ui.push({ str: '[logo]', x0: lx, x1: lx + lw, y0: ly, y1: ly + lh });
+  }
+}
+
+// 结尾卡：主视觉（标题原位）＋ 网址条 ＋ 开源共建 ＋ 品牌
+const URL_TEXT = 'ai798-lab.github.io/jiuzhou-atlas';
+const GH_TEXT = 'github.com/ai798-Lab/jiuzhou-atlas';
+function drawEnd(t, a) {
+  const ta = smooth(seg(t, 28.75, 29.2));
+  drawKV(1.075 - 0.035 * smooth(seg(t, TL.end, DUR)), a, {
+    titleA: ta, titleS: 1.05 - 0.05 * ease(seg(t, 28.75, 29.4)), blur: (1 - ta) * 10,
+    sweep: t >= 29.15 && t <= 29.95 ? ease(seg(t, 29.15, 29.95)) : null, glow: 0.6 * smooth(seg(t, 28.75, 29.3)),
+  });
+  vignette(a, 0.8);
+  dust(t, a);
+  // 网址条：鎏金六边形切角，网址用金色宋体
+  const ua = smooth(seg(t, 28.95, 29.35)), lift = (1 - ua) * 14;
+  if (ua > 0.001) {
+    const fs = 56, w = measure(URL_TEXT, fs, 700, 1), y = 700 + lift;
+    goldFrame(W / 2 - w / 2 - 70, y - 50, W / 2 + w / 2 + 70, y + 50, ua, { shape: 'hex', c: 34, edge: G_2 });
+    text(URL_TEXT, W / 2, y, { size: fs, weight: 700, align: 'center', gold: true, alpha: ua, halo: false, overMap: false, spacing: 1 });
+  }
+  // 开源共建：标签金色、仓库地址米色，整行居中
+  const ga = smooth(seg(t, 29.15, 29.5));
+  if (ga > 0.001) {
+    const lab = '开源 · 参与共建', fs = 38, gap = 22;
+    const w1 = measure(lab, fs, 700, 2), w2 = measure(GH_TEXT, fs, 600), x0 = W / 2 - (w1 + gap + w2) / 2, y = 830;
+    text(lab, x0, y, { size: fs, weight: 700, gold: true, alpha: ga, halo: true, overMap: false, spacing: 2 });
+    text(GH_TEXT, x0 + w1 + gap, y, { size: fs, weight: 600, color: INK, alpha: ga, halo: true, overMap: false });
+  }
+  // 品牌：两侧短金线
+  const ba = smooth(seg(t, 29.3, 29.65));
+  if (ba > 0.001) {
+    const fs = 40, w = measure('ai798 Lab', fs, 700, 3), y = 948;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = ba;
+    goldLine(ctx, W / 2 - w / 2 - 190, W / 2 - w / 2 - 24, y, 1.5); goldLine(ctx, W / 2 + w / 2 + 24, W / 2 + w / 2 + 190, y, 1.5);
+    ctx.restore();
+    text('ai798 Lab', W / 2, y, { size: fs, weight: 700, align: 'center', gold: true, alpha: ba, halo: true, overMap: false, spacing: 3 });
+  }
 }
 
 // 长三角 GDP 名牌：城市名 + 金币 + GDP（数字从 0 滚到 cities.json 的 gdp_yi）
@@ -1118,10 +1375,9 @@ function gdpPlate(p, sx, sy, ph) {
   const lift = (1 - backOut(ph.u)) * 14;
   const x0 = sx + p.dx, y0 = sy + p.dy + lift, x1 = x0 + p.w, y1 = y0 + p.h;
   const ym = (y0 + y1) / 2;
+  // 深铜底六边形切角名牌，弹出时金边带一圈光
+  goldFrame(x0, y0, x1, y1, ph.a, { shape: 'hex', c: 12, topLine: false, edge: ph.u < 1 ? G_1 : G_2, glow: 1 - ph.u });
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = ph.a;
-  ctx.beginPath(); ctx.roundRect(x0, y0, p.w, p.h, 10);
-  ctx.fillStyle = 'rgba(13,16,21,0.9)'; ctx.fill();
-  ctx.lineWidth = 2; ctx.strokeStyle = ph.u < 1 ? '#ffd88a' : 'rgba(236,226,200,0.55)'; ctx.stroke();
   const gx = x0 + GP.pad + p.nameW + 14 + GP.g;
   drawCoin(ctx, gx, ym, GP.g);
   ctx.restore();
@@ -1129,13 +1385,13 @@ function gdpPlate(p, sx, sy, ph) {
   const v = p.c.stats.gdp_yi * ph.cnt;
   const num = p.c.stats.gdp_yi >= 1e4 ? fmtWanYi(v) : `${Math.round(v).toLocaleString('en-US')}亿`;
   text(p.name, x0 + GP.pad, ym + 1, { size: GP.fs, weight: 700, alpha: ph.a, halo: false });
-  text(num, gx + GP.g + 10, ym + 1, { size: GP.nfs, weight: 700, alpha: ph.a, halo: false, color: GOLD });
+  text(num, gx + GP.g + 10, ym + 1, { size: GP.nfs, weight: 700, alpha: ph.a, halo: false, gold: true });
 }
 
 // 城市名牌：城市名 + 特色城区徽标 + 称号 + 依据（称号与依据都来自 cities.json 的 specialty）
 const BADGE_S = 20;
 function plateSize(o) {
-  const w1 = measure(shortName(o.c.name), 60, 700);
+  const w1 = measure(shortName(o.c.name), 60, 800, 2);
   const w2 = BADGE_S * 2 + 14 + measure(o.title, 40, 600);
   const w3 = measure(o.note, 36, 400);
   return { pw: Math.max(w1, w2, w3) + 56, ph: 210 };
@@ -1180,24 +1436,25 @@ function plate(o, sx, sy, alpha, u) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = alpha;
   // 引线
-  ctx.strokeStyle = 'rgba(244,239,228,0.9)'; ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(sx + Math.sign(P.cx) * 20, sy + Math.sign(P.cy) * 20); ctx.lineTo(ax, ay); ctx.stroke();
-  // 底板（切角矩形）
-  const c = 18;
-  ctx.beginPath();
-  ctx.moveTo(x0 + c, y0); ctx.lineTo(x1 - c, y0); ctx.lineTo(x1, y0 + c); ctx.lineTo(x1, y1 - c); ctx.lineTo(x1 - c, y1);
-  ctx.lineTo(x0 + c, y1); ctx.lineTo(x0, y1 - c); ctx.lineTo(x0, y0 + c); ctx.closePath();
-  ctx.fillStyle = 'rgba(10,13,17,0.92)'; ctx.fill();
-  const meta = DISTRICT_META[o.dtype];
-  ctx.strokeStyle = meta?.color || 'rgba(233,214,166,0.85)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.strokeStyle = G_1; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(sx + Math.sign(P.cx) * 20, sy + Math.sign(P.cy) * 20); ctx.lineTo(ax, ay); ctx.stroke();
+  ctx.restore();
+  // 底板：深铜底切角矩形 + 金边 + 四角角饰；城市名下一道金线分隔
+  goldFrame(x0, y0, x1, y1, alpha, { c: 18, corners: 18, edge: G_2 });
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = alpha;
+  goldLine(ctx, x0 + 20, x1 - 20, y0 + 92, 1.5);
   // 特色城区徽标（与主页面同一套：六边形底色＝类别，几何符号＝行业）
   const bs = BADGE_S * (0.7 + 0.3 * backOut(u));
   drawDistrict(ctx, o.dtype, x0 + 28 + BADGE_S, y0 + 124, bs);
   ctx.restore();
   // 名牌底板也算遮挡区域
   frame.boxes.push({ str: '[plate]', size: 60, x0, x1, y0, y1, overMap: true });
-  text(name, x0 + 28, y0 + 56, { size: 60, weight: 700, alpha, halo: false });
-  text(o.title, x0 + 28 + BADGE_S * 2 + 14, y0 + 124, { size: 40, weight: 600, alpha, halo: false, color: '#ffe6a8' });
+  text(name, x0 + 28, y0 + 52, { size: 60, weight: 800, alpha, halo: false, gold: true, spacing: 2 });
+  text(o.title, x0 + 28 + BADGE_S * 2 + 14, y0 + 124, { size: 40, weight: 600, alpha, halo: false, color: G_HI });
   text(o.note, x0 + 28, y0 + 176, { size: 36, weight: 400, alpha, halo: false, color: MUTED });
 }
 
@@ -1213,13 +1470,35 @@ function segRect(ax, ay, bx, by, r) {
   return true;
 }
 function check() {
-  const f = frame, out = { t: f.t, overlaps: [], outside: [], small: [], insetHit: [], taiwanUnderInset: 0 };
+  const f = frame, out = { t: f.t, overlaps: [], outside: [], small: [], insetHit: [], taiwanUnderInset: 0, taiwanUnderUI: 0 };
   const ir = { x0: INSET.x, y0: INSET.y, x1: INSET.x + INSET.w, y1: INSET.y + INSET.h };
   // 台湾的国界点只要有一个落进南海小图矩形就报错（台湾任何时刻都不能被遮挡）
   if (f.cam && f.insetAlpha > 0) {
     for (const [x, y] of S.twPts) {
       const [sx, sy] = toScreen(f.cam, x, y);
       if (sx > ir.x0 && sx < ir.x1 && sy > ir.y0 && sy < ir.y1) out.taiwanUnderInset++;
+    }
+  }
+  // 台湾也不能被任何界面元素压住：字幕框、底板、名牌、名签、上下黑边、logo（地图可见的帧都查）
+  if (f.cam && (f.mapAlpha ?? f.insetAlpha) > 0) {
+    const ui = [...f.boxes.filter((b) => !b.inset), ...f.ui];
+    for (const [x, y] of S.twPts) {
+      const [sx, sy] = toScreen(f.cam, x, y);
+      if (sx < 0 || sx > W || sy < 0 || sy > H) continue;     // 已经在画外的点不算遮挡
+      const hit = ui.find((b) => sx > b.x0 && sx < b.x1 && sy > b.y0 && sy < b.y1);
+      if (hit) { out.taiwanUnderUI++; out.taiwanUnderUIWhat = hit.str; }
+    }
+  }
+  // 全国全景（整张图都在画面内）时，黑边不许切掉全图范围（M.fitBounds）里的任何一段国界，否则就是一张不完整的全国地图。
+  // fitBounds 以南的南海断续线本来就由右下角小图完整给出（v2 起主图在全景里也只露到画面底边），不在此列。
+  if (f.cam && f.bars && (f.mapAlpha ?? 0) > 0) {
+    const fb = M.fitBounds, [ax, ay] = toScreen(f.cam, fb.minX, fb.minY), [bx, by] = toScreen(f.cam, fb.maxX, fb.maxY);
+    if (Math.min(ax, bx) >= 0 && Math.max(ax, bx) <= W && Math.min(ay, by) >= 0 && Math.max(ay, by) <= H) {
+      for (const poly of S.border.polys) for (const [x, y] of poly) {
+        if (x < fb.minX || x > fb.maxX || y < fb.minY || y > fb.maxY) continue;
+        const sy = toScreen(f.cam, x, y)[1];
+        if (sy < f.bars[0] || sy > H - f.bars[1]) out.borderUnderBar = (out.borderUnderBar || 0) + 1;
+      }
     }
   }
   for (const b of f.boxes) {
@@ -1283,6 +1562,7 @@ init().then(() => {
     // 自检用：某时刻镜头下台湾国界点的屏幕范围
     taiwanAt(t) { const c = cameraAt(t); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of S.twPts) { const [sx, sy] = toScreen(c, x, y); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); } return { cam: c, x0, y0, x1, y1 }; },
     // 自检用：某时刻镜头下全图范围（M.fitBounds）的屏幕矩形，check.py 用它区分“全国全景留白”与“甩镜把地图甩出画面”
+    borderAt(t) { const c = cameraAt(t); let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity; for (const poly of S.border.polys) for (const [x, y] of poly) { const [sx, sy] = toScreen(c, x, y); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); } return { x0, y0, x1, y1 }; },
     mapAt(t) { const c = cameraAt(t), b = M.fitBounds; const [x0, y0] = toScreen(c, b.minX, b.minY), [x1, y1] = toScreen(c, b.maxX, b.maxY); return { x0: Math.min(x0, x1), y0: Math.min(y0, y1), x1: Math.max(x0, x1), y1: Math.max(y0, y1) }; },
     numbers: () => ({ ...S.text, popWan: S.popWan, gdpYi: S.gdpYi, pcYuan: S.pcYuan, sources: S.sources, n: S.n, plateauElev: S.plateauElev, plateauCells: S.plateauCells, wonderCount: S.wonderCount,
       terr: S.terr, spot: S.spot, hexPx: Object.fromEntries(Object.entries(S.cam).filter(([, c]) => c && c.z).map(([k, c]) => [k, +(M.hexKm * c.z).toFixed(1)])),

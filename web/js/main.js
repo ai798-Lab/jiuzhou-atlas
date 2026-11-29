@@ -1,4 +1,5 @@
 // 入口：载入数据，拼装地图、视角、面板与交互。
+import './intro.js';
 import { APP_TITLE, APP_SUBTITLE, DATA_BASE } from './config.js';
 import { loadData } from './data.js';
 import { buildLens } from './lenses.js';
@@ -39,6 +40,8 @@ async function start() {
 
   const wrap = $('map-wrap');
   const map = new MapView(wrap, $('map'), m);
+  // 宋体子集加载完后清掉字宽缓存重画，名牌宽度按真实字体算
+  document.fonts?.load('600 12px "JZ Serif UI"').then(() => { map.textW.clear(); map.request(); }).catch(() => {});
   new NanhaiInset($('inset'), m);
   const lensCache = new Map();
   let current = null;

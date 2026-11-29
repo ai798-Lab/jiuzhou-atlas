@@ -670,7 +670,7 @@ export class MapView {
       for (const L of this.clusterLabels) {
         const [sx, sy] = this.toScreen(L.x, L.y);
         if (!inView(sx, sy)) continue;
-        const font = `700 ${size}px ${FONT}`;
+        const font = `600 ${size}px ${SERIF}`;
         const w = this._tw(font, L.name);
         const box = { x0: sx - w / 2 - 3, x1: sx + w / 2 + 3, y0: sy - size * 0.7, y1: sy + size * 0.7 };
         if (collides(box)) continue;
@@ -772,7 +772,7 @@ export class MapView {
     // 省名（缩小时）：排在城市名牌、奇观名之后，撞了就不写；加深色描边，保证在亮色地形上也读得出
     if (z < 0.42) {
       const size = clamp(z * 62, 12, 16);
-      const font = `600 ${size}px ${FONT}`;
+      const font = `600 ${size}px ${SERIF}`;
       ctx.save();
       ctx.font = font;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -823,9 +823,9 @@ export class MapView {
   _cityLabel(c, plate, metric, hot) {
     const big = c.tier === 'megacity';
     const fs = plate ? ({ megacity: 13, large: 12, medium: 11.5, small: 11 }[c.tier] || 11) : ({ megacity: 12.5, large: 11.5, medium: 11, small: 10.5 }[c.tier] || 10.5);
-    const weight = big || hot ? 600 : 500;
+    const weight = 600;
     const name = mapName(c.name);
-    const font = `${weight} ${fs}px ${FONT}`;
+    const font = `${weight} ${fs}px ${SERIF}`;
     const nameW = this._tw(font, name);
     if (!plate) return { name, font, fs, nameW, w: nameW + 4, h: fs + 4, plate: false, hot, big };
     const v = metric === 'gdp' ? c.stats?.gdp_yi : c.stats?.population_wan;
@@ -884,12 +884,13 @@ export class MapView {
     }
     const d = this.dpr;
     ctx.beginPath();
-    ctx.roundRect(b.x0 + 0.5, b.y0 + 0.5, b.x1 - b.x0 - 1, b.y1 - b.y0 - 1, 4);
-    ctx.fillStyle = 'rgba(13,16,21,0.88)'; ctx.fill();
-    ctx.lineWidth = 1; ctx.strokeStyle = L.hot ? '#ffd88a' : (L.big ? 'rgba(236,226,200,0.5)' : 'rgba(236,226,200,0.24)'); ctx.stroke();
+    ctx.roundRect(b.x0 + 0.5, b.y0 + 0.5, b.x1 - b.x0 - 1, b.y1 - b.y0 - 1, 2);
+    const pg = ctx.createLinearGradient(0, b.y0, 0, b.y1); pg.addColorStop(0, 'rgba(46,32,17,0.94)'); pg.addColorStop(1, 'rgba(18,12,7,0.94)');
+    ctx.fillStyle = pg; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = L.hot ? '#ffe7a6' : (L.big ? 'rgba(232,192,110,0.85)' : 'rgba(201,154,69,0.55)'); ctx.stroke();
     const ym = (b.y0 + b.y1) / 2;
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.font = L.font; ctx.fillStyle = L.hot ? '#ffd88a' : (L.big ? '#ffffff' : '#e7e9ec');
+    ctx.font = L.font; ctx.fillStyle = L.hot ? '#ffe7a6' : (L.big ? '#fff3d4' : '#ecdfc0');
     ctx.fillText(L.name, b.x0 + 7, ym + 0.5);
     if (!L.sub) return;
     const gx = b.x0 + 7 + L.nameW + 6 + L.g;
@@ -1023,6 +1024,7 @@ export class MapView {
 }
 
 // ==================================================================== 绘制小件
+export const SERIF = '"JZ Serif UI", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif';
 export const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif';
 
 const PREF_SHORT = { 博尔塔拉: '博州', 巴音郭楞: '巴州', 克孜勒苏: '克州' };
@@ -1216,7 +1218,7 @@ function hash2(q, r) {
 
 function fmtGdpShort(yi) {
   if (!isNum(yi)) return '缺';
-  if (yi >= 10000) return `${(yi / 10000).toFixed(yi >= 100000 ? 0 : 1)}万亿`;
+  if (yi >= 10000) return `${(yi / 10000).toFixed(1)}万亿`; // 10 万亿以上也保留 1 位，否则广东 14.6 万亿会显示成 15 万亿
   if (yi >= 100) return `${Math.round(yi)}亿`;
   return `${+yi.toPrecision(2)}亿`;
 }

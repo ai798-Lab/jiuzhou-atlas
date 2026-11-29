@@ -130,7 +130,7 @@ export function buildLens(lens, model) {
       if (want.includes('nuclear')) {
         const nk = model.energyMarks.filter((g) => g.kind === 'nuclear').reduce((a, g) => a + g.items.length, 0);
         const hy = model.energyMarks.filter((g) => g.kind === 'hydro_mega').reduce((a, g) => a + g.items.length, 0);
-        out.legend.note = `电站＝装机 ≥300MW（WRI 数据库，约 2019~2020 年口径）。核电 ${nk} 座运行（2025 年）、特大水电 ${hy} 座（现有装机 ≥5GW，按运营方官方数字）单独标出并写名字，三峡加框。同格既有核电又有其他电站时只画核电图标。`;
+        out.legend.note = `电站＝装机 ≥300MW（WRI 数据库，约 2019~2020 年口径；之后新建的和绝大部分风电、光伏未画，不等于全部电站）。核电 ${nk} 座运行（2025 年）、特大水电 ${hy} 座（现有装机 ≥5GW，按运营方官方数字）单独标出并写名字，三峡加框。同格既有核电又有其他电站时只画核电图标。`;
       }
     }
     const wonderAt = new Map();
@@ -192,11 +192,14 @@ export function buildLens(lens, model) {
 
   // ---------------- 数值：分档上色（长尾指标用对数分档），图例逐档标界值
   const get = numericGetter(field, model);
+  const massField = ['pop', 'gdp', 'pop_density', 'gdp_density'].includes(field);
+  const hasMass = (c) => (isNum(c.pop) && c.pop > 0) || (isNum(c.gdp) && c.gdp > 0);
   const vals = new Array(n);
   const sample = [];
   let hasEst = false, hasFallback = false;
   for (let i = 0; i < n; i++) {
-    if (model.isWater(i)) { vals[i] = null; continue; }
+    // 水域格一般不上色；但人口、GDP 类视角里，分到了人口或 GDP 的水域格（约 80 个，含天津、苏州沿岸）照常上色，否则约 349 万人从密度图上消失
+    if (model.isWater(i) && !(massField && hasMass(model.cells[i]))) { vals[i] = null; continue; }
     const r = get(i);
     vals[i] = r;
     if (isNum(r.value)) { sample.push(r.value); if (r.est) hasEst = true; if (r.fallback) hasFallback = true; }

@@ -20,6 +20,7 @@ GDP_W = {"cropland": 1.0, "urban": 60.0, "forest": 0.1, "grassland": 0.05, "shru
 NO_LC_W = 0.05  # 格子没有地表覆盖像元（极小岛礁）时的权重
 WHOLE_PROVS = {"110000", "120000", "310000", "500000", "710000", "810000", "820000"}
 
+PRIOR_YEAR = {("210200", "population_wan"): (754.4, "2025 年末常住人口未取得，用大连市 2024 年统计公报的年末常住人口 754.4 万人代替")}
 FIELDS = {"pop": "population_wan", "gdp": "gdp_yi"}
 
 
@@ -90,6 +91,16 @@ def distribute(cells, pairs, units, agg, prov_df, pref_df, terr):
             resid = float(ptot) - ksum
             est = {}
             method = None
+            # 有上一年官方值的缺数单元，直接用上一年值估算，不参与残差分配（2026-11-29：大连 2025 年人口缺，
+            # 按残差法只分到约 628 万，比 2024 年末 754.4 万少 17%）
+            for k in list(missing):
+                pv = PRIOR_YEAR.get((units[k]["adcode"], col))
+                if pv is not None:
+                    est[k] = pv[0]
+                    resid -= pv[0]
+                    ksum += pv[0]
+                    missing.remove(k)
+                    unit_est[(units[k]["adcode"], col)] = {"value": pv[0], "method": "prior_year", "note": pv[1]}
             if missing:
                 wm = sum(uw[k] for k in missing)
                 if resid > 0 and wm > 0:
@@ -102,9 +113,11 @@ def distribute(cells, pairs, units, agg, prov_df, pref_df, terr):
                     for k in missing:
                         est[k] = float(ptot) * uw[k] / wall
                 for k, v in est.items():
+                    if k not in missing:
+                        continue
                     unit_est[(units[k]["adcode"], col)] = {
                         "value": round(v, 2), "method": method,
-                        "note": (f"省总量 {float(ptot):g} − 已知地级合计 {ksum:.2f} = 残差 {resid:.2f}，"
+                        "note": (f"省总量 {float(ptot):g} − 已知地级合计 {ksum:.2f}{'（含用上一年值代替的单元）' if any((units[j]['adcode'], col) in PRIOR_YEAR for j in idx) else ''} = 残差 {resid:.2f}，"
                                  f"按缺数据单元的面积×土地权重分配" if method == "province_residual" else
                                  f"省内已知地级合计 {ksum:.2f} 已不小于省总量 {float(ptot):g}，残差不可用；"
                                  f"改按省总量×该单元权重占全省权重比例估算"),

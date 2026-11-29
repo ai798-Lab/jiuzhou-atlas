@@ -34,7 +34,7 @@ adcode,name,province_adcode,unit_type,year,population_wan,gdp_yi,gdp_per_capita_
 152500,锡林郭勒盟,150000,prefecture,2025,110.3,1289.84,116728,37.4,False,,https://tjj.xlgl.gov.cn/tjj/tjyw/tjgb/2026041609172882865/index.html,official,ok,
 152900,阿拉善盟,150000,prefecture,2025,26.8,418.8,155111,44.75,False,,http://www.crei.com.cn/file/br.aspx?id=20260521111832&op=sczz,mirror+search_snippet,ok,
 210100,沈阳市,210000,prefecture,2025,927.6,9100.3,98281,63.11,False,,https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf,official,ok,
-210200,大连市,210000,prefecture,2025,754.4,9516.9,126185,58.66,False,,https://stats.dl.gov.cn/attach/0/2604220940529347.pdf,official,ok,
+210200,大连市,210000,prefecture,2025,,10002.1,,58.03,False,,https://www.ln.gov.cn/web/ywdt/jrln/wzxx2018/2026012408025367427/index.shtml,official,partial,2026-11-29 校对更正：原值 9516.9 亿元、754.4 万人、人均 126185 元出自《大连统计年鉴 2025》里的 2024 年公报，年份错。2025 年 GDP 10002.1 亿元、第三产业增加值 5804.2 亿元（占 58.03%），来自辽宁省政府网转载的大连市 2025 年经济运行发布；2025 年末常住人口、人均 GDP 未取得同口径官方数字，留缺
 210300,鞍山市,210000,prefecture,2025,,2180.4,,63.04,False,,http://tjj.anshan.gov.cn/html/TJJ/202602/0177009952200863.html,official,partial,
 210400,抚顺市,210000,prefecture,2025,,1003.8,,,False,,https://www.fushun.gov.cn/zwgk/002009/002009003/20260303/0a7f9dd6-7725-42be-9365-5469233e43f3.html,official,partial,
 210500,本溪市,210000,prefecture,2025,121.85,1006.0,82562,56.94,True,population_wan,https://www.benxi.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2026/05/25/%E4%BA%8C%E3%80%87%E4%BA%8C%E4%BA%94%E5%B9%B4%E6%9C%AC%E6%BA%AA%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf,official,ok,公报未发布年末常住人口，用 GDP÷公报“按常住人口计算的人均GDP”反推（约等于年平均常住人口）；取《二〇二五年本溪市国民经济和社会发展统计公报》PDF：地区生产总值1006.0亿元，第三产业增加值572.8亿元，“全年人均地区生产总值82562元”；公报未发布常住人口
@@ -287,7 +287,7 @@ adcode,name,province_adcode,unit_type,year,population_wan,gdp_yi,gdp_per_capita_
 610400,咸阳市,610000,prefecture,2025,403.77,3104.53,76482,49.72,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260609_3645946.html,official,ok,
 610500,渭南市,610000,prefecture,2025,453.38,2231.76,48956,54.12,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260609_3645947.html,official,ok,
 610600,延安市,610000,prefecture,2025,221.82,2372.17,106200,35.69,False,,https://tjj.yanan.gov.cn/tjxx/tjsj/ndtj/2057657478482497537.html,official,ok,
-610700,汉中市,610000,prefecture,2025,,,,,False,,http://www.hanzhong.gov.cn/hzszf/szfwj5qgggnvff/202504/a344dd85a8ae44bc9fa7a9d806f313b7.shtml,official,missing,
+610700,汉中市,610000,prefecture,2025,312.76,,,,False,,http://tjj.hanzhong.gov.cn/hztjj/tjgb/202606/a327c601520c4b0888cbd094803dd422.shtml,official,partial,2026-11-29 校对补录：汉中市 2025 年统计公报（2026-05-28 发布，正文为长图，OCR 读取）年末常住人口 312.76 万人；公报长图未含 GDP 绝对值，GDP 仍缺。原来源链接是 2025 年计划文件，已更正
 610800,榆林市,610000,prefecture,2025,360.13,7501.06,207849,27.27,False,,https://yl.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202608/t20260804_2119188.html,official,ok,
 610900,安康市,610000,prefecture,2025,242.64,1190.03,48786,60.09,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/t20260608_3645577.html,official,ok,
 611000,商洛市,610000,prefecture,2025,200.51,823.92,41025,,False,,https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/gs/202606/P020260608622204239754.pdf,official,ok,

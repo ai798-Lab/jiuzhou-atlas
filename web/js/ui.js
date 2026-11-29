@@ -69,7 +69,7 @@ export function renderLegend(host, build) {
   host.append(bodyEl);
   if (legend.type === 'classes') {
     const K = legend.classes.length;
-    const u = lens.unit ? ` ${lens.unit}` : '';
+    const u = lens.unit && lens.unit !== '%' ? ` ${lens.unit}` : ''; // 百分比档位文字已带 %，不再重复
     const bar = el('div', { class: 'steps' }, legend.classes.map((c) => el('i', { style: { background: c.color }, title: `${c.label}${u}：${c.count} 格` })));
     const ticks = el('div', { class: 'ticks' }, legend.breaks.map((t, k) => el('span', { style: { left: `${((k + 1) / K) * 100}%` }, text: t })));
     bodyEl.append(bar, ticks);
@@ -103,7 +103,11 @@ export function cellTooltipContent(m, idx, build, hit) {
   const c = m.cells[idx];
   const prov = m.provOf(idx), city = m.prefCity(idx);
   const rows = [];
-  if (hit?.city) rows.push(el('div', { class: 'tt-title' }, [hit.city.name, el('span', { class: 'muted', text: ' · 点击查看详情' })]));
+  if (hit?.city) {
+    rows.push(el('div', { class: 'tt-title' }, [hit.city.name, el('span', { class: 'muted', text: ' · 点击查看详情' })]));
+    // 城市徽记可能盖在邻市或近海的格子上（如澳门徽记压在珠海格）：下面的数字是鼠标下这一格的，要说清
+    if (!city || city.adcode !== hit.city.adcode) rows.push(el('div', { class: 'muted small', text: `徽记下方这一格属于${city ? city.name : '近海水域'}，下面的数字是这一格的，不是${hit.city.name}的；${hit.city.name}的统计数字请点开详情。` }));
+  }
   else if (hit?.wonder) rows.push(el('div', { class: 'tt-title tt-icon' }, [iconCanvas(16, (c, x, y) => drawBadge(c, hit.wonder.type, x, y, 5.6, false, false)), hit.wonder.name, el('span', { class: 'muted', text: ` · ${WONDER_TYPE_LABEL[hit.wonder.type] || hit.wonder.type}` })]));
   else if (hit?.district) {
     const dd = hit.district, sp = dd.sp;
@@ -112,13 +116,18 @@ export function cellTooltipContent(m, idx, build, hit) {
     rows.push(el('div', { class: 'muted small', text: '特色城区画在城市周边的格子上，只表示该市有这项特色，不是具体园区位置。点击看城市详情。' }));
     return rows;
   }
+  if (hit?.wonder) {
+    const wp = String(hit.wonder.extra?.provinces || '').split(/[;；、]/).filter(Boolean);
+    if (wp.length && prov && !wp.includes(prov.name)) rows.push(el('div', { class: 'muted small', text: `图标是近似点位，落在了${prov.name}${city && city.name !== prov.name ? city.name : ''}的格子上；这处奇观在${wp.join('、')}。下面的数字是这一格的。` }));
+  }
   const place = [prov?.name, city && city.name !== prov?.name ? city.name : null].filter(Boolean).join(' · ');
   rows.push(el('div', { class: 'tt-place', text: place || (m.isWater(idx) ? '近海水域' : '未划定') }));
   const lonlat = isNum(c.lon) && isNum(c.lat) ? `${c.lon.toFixed(2)}°E，${c.lat.toFixed(2)}°N` : '';
   rows.push(el('div', { class: 'muted small', text: `${lonlat} · 格 ${c.q},${c.r}` }));
   const ter = [TERRAIN_LABEL[c.terrain] || c.terrain, LAND_LABEL[c.land] || c.land, isNum(c.elev_m) ? `海拔 ${fmtNum(c.elev_m)} 米` : null, c.river ? '有河流' : null].filter(Boolean).join(' · ');
   rows.push(el('div', { text: ter }));
-  if (!m.isWater(idx)) {
+  // 水域格（湖泊、水库、近岸）只要分到了人口或 GDP 也照样显示
+  if (!m.isWater(idx) || (isNum(c.pop) && c.pop > 0) || (isNum(c.gdp) && c.gdp > 0)) {
     const est = [c.est_pop ? '人口' : null, c.est_gdp ? 'GDP' : null].filter(Boolean).join('、');
     rows.push(el('div', {}, [`人口 ${fmtPop(c.pop)} · GDP ${fmtGdp(c.gdp)}`, el('span', { class: 'muted', text: est ? `（该格分摊，可能含相邻城市分摊；${est}含估算）` : '（该格分摊，可能含相邻城市分摊）' })]));
   }
@@ -145,11 +154,11 @@ export function renderCityPanel(body, m, city, { onFlyProvince, openSources }) {
   body.replaceChildren();
   body.append(el('div', { class: 'city-head' }, [
     el('div', { class: 'muted', text: [prov && prov.name !== city.name ? prov.name : null, UNIT_TYPE_LABEL[city.unit_type] || null, city.year ? `${city.year} 年数据` : null].filter(Boolean).join(' · ') }),
-    el('span', { class: 'badge', text: TIER_LABEL[city.tier] || city.tier || '未分级' }),
+    el('span', { class: 'badge', title: '本页按 GDP 自定的分档（≥1 万亿元超大、≥4000 亿元或常住人口 ≥800 万大、≥1500 亿元中等），不是国务院按城区人口划分的城市规模', text: city.unit_type === 'taiwan_whole' ? '省级单元' : TIER_LABEL[city.tier] || city.tier || '未分级' }),
   ]));
   const kpi = (label, value, k) => el('div', { class: 'kpi' }, [el('span', { class: 'muted', text: label + (k ? est(k) : '') }), el('strong', { text: value })]);
   body.append(el('div', { class: 'kpis' }, [
-    kpi('常住人口', fmtPop(s.population_wan), 'population_wan'),
+    kpi(city.unit_type === 'taiwan_whole' ? '年末户籍人口' : '常住人口', fmtPop(s.population_wan), 'population_wan'),
     kpi('GDP', fmtGdp(s.gdp_yi), 'gdp_yi'),
     kpi('人均 GDP', isNum(s.gdp_per_capita_yuan) ? `${fmtNum(s.gdp_per_capita_yuan)} 元` : '缺', 'gdp_per_capita_yuan'),
     kpi('第三产业占比', fmtShare(s.tertiary_share), 'tertiary_share'),
@@ -168,10 +177,11 @@ export function renderCityPanel(body, m, city, { onFlyProvince, openSources }) {
   // 数据说明：缺数据、兵团未单列、估算值（估算值不进 stats，只在这里说明）
   const notes = [];
   if (city.status_note) notes.push(readerNote(city.status_note));
-  for (const [k, e] of Object.entries(city.estimates || {})) {
+  // 兵团师市的估算值只是省残差按面积分到格子，和师市自己发布的数字差得很远（如石河子），不在面板里显示
+  for (const [k, e] of Object.entries(city.data_status === 'overlap_in_host' ? {} : city.estimates || {})) {
     const lab = k === 'population_wan' ? `常住人口约 ${fmtPop(e.value)}` : k === 'gdp_yi' ? `GDP 约 ${fmtGdp(e.value)}` : `${METRIC_LABEL[k]?.label || k} 约 ${e.value}`;
     const en = readerNote(e.note);
-    notes.push(`地图分摊用的估算值：${lab}（${e.method === 'province_residual' ? '省残差法' : '按权重占比估算'}${en ? `：${en}` : ''}）。这是估算，不是统计数字，上面的指标仍显示“缺”。`);
+    notes.push(`地图分摊用的估算值：${lab}（${e.method === 'province_residual' ? '省残差法' : e.method === 'prior_year' ? '上一年官方值' : '按权重占比估算'}${en ? `：${en}` : ''}）。这是估算，不是统计数字，上面的指标仍显示“缺”。`);
   }
   const sn = readerNote(city.stats_note);
   if (derived.size) notes.push(`标“推算”的指标不是公报直接发布的数字：${sn || '由公报其他数字推算'}`);
@@ -222,7 +232,12 @@ export function renderCityPanel(body, m, city, { onFlyProvince, openSources }) {
     el('span', { class: 'muted', text: title }),
     arr === null || arr === undefined ? el('span', { class: 'muted', text: '缺' }) : arr.length ? el('span', { text: arr.map(zh).join('、') }) : el('span', { class: 'muted', text: missing }),
   ]);
-  const uni = isNum(f.universities) ? `${f.universities} 所（其中双一流 ${isNum(f.double_first_class) ? f.double_first_class : '缺'} 所）` : null;
+  const dfcTxt = `双一流 ${isNum(f.double_first_class) ? f.double_first_class : '缺'} 所`;
+  const uni = !isNum(f.universities) ? null
+    : isNum(f.universities_undergrad) && (f.universities_undergrad || f.universities_vocational)
+      ? `${f.universities} 所（本科 ${f.universities_undergrad}、高职专科 ${f.universities_vocational ?? '缺'}；${dfcTxt}）`
+      : ['810000', '820000'].includes(city.adcode) ? `${f.universities} 所（教育部港澳高校名单，不分本专科）`
+        : `${f.universities} 所`;
   body.append(el('section', { class: 'blk' }, [
     el('h3', { text: '设施' }),
     el('div', { class: 'fac' }, [el('span', { class: 'muted', text: '高校' }), uni ? el('span', { text: uni }) : el('span', { class: 'muted', text: '缺（教育部名单不含）' })]),
@@ -230,7 +245,7 @@ export function renderCityPanel(body, m, city, { onFlyProvince, openSources }) {
     isNum(f.power_plants) ? el('div', { class: 'fac' }, [el('span', { class: 'muted', text: '大型电站' }), el('span', { text: f.power_plants ? `${f.power_plants} 座（≥300MW），合计 ${fmtNum(f.power_capacity_mw)} MW` : '无（≥300MW）' })]) : null,
     f.nuclear?.length ? list('运行核电', f.nuclear) : null,
     f.mega_hydro?.length ? list('特大水电', f.mega_hydro) : null,
-    f.rail_hub !== undefined && f.rail_hub !== null ? el('div', { class: 'fac' }, [el('span', { class: 'muted', text: '高铁' }), el('span', { text: f.rail_hub ? '八纵八横节点城市' : '非八纵八横节点' })]) : null,
+    f.rail_hub !== undefined && f.rail_hub !== null ? el('div', { class: 'fac' }, [el('span', { class: 'muted', text: '高铁' }), el('span', { text: f.rail_hub ? '2016 年“八纵八横”主通道点名的节点' : '未列入 2016 年“八纵八横”主通道点名节点（不代表没有高铁经过）' })]) : null,
   ]));
 
   // 来源
@@ -330,7 +345,7 @@ export function renderSources(dialogBody, sources, mock, year, nProv = 34, n31 =
   if (mock) dialogBody.append(el('p', { class: 'warn', text: '当前页面使用演示假数据，数字不代表真实统计。' }));
   dialogBody.append(el('section', { class: 'src-intro' }, [
     el('p', {}, [el('strong', { text: '地图说明：' }), '边界数据来自 DataV.GeoAtlas，仅用于数据可视化示意。国界、省界、南海断续线与南海诸岛均按 DataV 边界绘制，台湾省、香港、澳门作为省级单元；南海诸岛小图常驻右下角。']),
-    el('p', {}, [el('strong', { text: '数据口径：' }), `人口、GDP 等统计数据以 ${year || 2025} 年为准；大学学历人口为 2020 年第七次全国人口普查，大型电站装机约为 2019~2020 年（WRI 数据库），核电为 2025 年运行机组。部分数据为估算或推算，地图浮层标“含估算”“推算”，城市详情写明方法。`]),
+    el('p', {}, [el('strong', { text: '数据口径：' }), `人口、GDP 等统计数据以 ${year || 2025} 年为准；大学学历人口为 2020 年第七次全国人口普查，大型电站装机约为 2019~2020 年（WRI 数据库，只算 ≥300MW，风电光伏基本未计入，约为全国发电装机的三分之一），核电为 2025 年运行机组。部分数据为估算或推算，地图浮层标“含估算”“推算”，城市详情写明方法。`]),
     el('p', {}, [el('strong', { text: '合计口径：' }), `顶部资源栏的人口、GDP 是 ${nProv} 个省级单元合计（含台湾省、香港、澳门）；页面其他处出现的“${n31} 省合计”口径不含台湾省、香港、澳门。`]),
     el('p', {}, [el('strong', { text: '致谢：' }), '海拔与地势起伏：CGIAR-CSI SRTM 90m v4.1，courtesy of CIAT（国际热带农业中心），本页只发布 25km 格子聚合值；行政边界：阿里云 DataV.GeoAtlas（数据来自高德开放平台）；土地覆盖：马里兰大学 GLAD 全球土地覆盖 2020；河流湖泊：Natural Earth；人口与经济：国家统计局、各省（区、市）及地级单元统计公报，港澳特区政府统计机构，台湾地区数据经中华经济研究院转载；设施与奇观：教育部、民航局、交通运输部、WRI、中国核能行业协会、UNESCO、文化和旅游部、国家林草局等，逐条见下表。']),
   ]));

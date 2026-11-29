@@ -1,4 +1,5 @@
 """预告片自检：起服务器（端口 8500，关缓存），逐时刻 seek，收集文字重叠/越界/字号/台湾遮挡/低覆盖率（地图被甩出画面）问题。
+台湾遮挡分两项：taiwanUnderInset（南海诸岛小图）和 taiwanUnderUI（v3 新增：字幕框、名牌、名签、上下黑边、logo），任一非零即记问题。
 用法：python3 -I check.py [输出目录] [时刻,逗号分隔 | all（0.1 秒步长）] [截图前缀]
 all 模式逐 0.1 秒检查、每 0.5 秒存一张截图；指定时刻时每个都截图。
 """
@@ -23,9 +24,9 @@ srv = socketserver.ThreadingTCPServer(('127.0.0.1', 8500), functools.partial(H, 
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 problems = []
 tw_total = 0
-# 片头从黑场淡入（0–0.2 秒）与标题转地图的一帧黑场（3.8 秒）是有意的，不算空白帧问题
-INTENTIONAL_BLACK = lambda t: t <= 0.25 or abs(t - 3.8) < 0.05
-TITLE_END = 3.8      # 片头标题段（黑底大字）不做覆盖率检查
+# 片头主视觉从黑场淡入（0–0.25 秒）与主视觉压黑转进地图（3.65–3.85 秒）是有意的，不算空白帧问题
+INTENTIONAL_BLACK = lambda t: t <= 0.25 or 3.65 <= t <= 3.85
+TITLE_END = 3.8      # 片头主视觉段（没有地图）不做覆盖率检查
 MIN_COVER = 0.35
 MAP_VIS_MIN = 0.9
 try:

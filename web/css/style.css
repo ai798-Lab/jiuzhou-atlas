@@ -297,3 +297,50 @@ dialog[open] { display: flex; flex-direction: column; }
   .ticks span:nth-child(even) { display: none; }
   .exp-ctl select { max-width: 150px; }
 }
+
+/* ---------------- 开场页（主视觉） */
+@font-face { font-family: "JZ Serif"; src: url("../assets/intro/jz-serif.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #120c06; color: #f3e2bd;
+  font-family: "JZ Serif", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif; transition: opacity .6s ease, visibility .6s; }
+.intro.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-bg, .intro-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-bg img { object-fit: cover; object-position: 50% 0; animation: intro-drift 24s ease-out both; }
+@keyframes intro-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+.intro::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,6,2,0) 52%, rgba(10,6,2,.55) 74%, rgba(8,5,2,.9) 100%); }
+.intro-mark { display: none; }
+.intro-panel { position: absolute; z-index: 1; left: 50%; bottom: max(4.5vh, 24px); transform: translateX(-50%);
+  width: min(92vw, 760px); text-align: center; }
+.intro-name { margin: 0; font-size: clamp(16px, 1.7vw, 24px); letter-spacing: .14em; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.intro-stats { margin: 8px 0 0; font-size: clamp(12px, 1.05vw, 15px); letter-spacing: .08em; color: #d8c39a; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+.intro-stats b, .intro-links b { font-weight: 400; margin: 0 .6em; color: #b08a4a; }
+.intro-enter { margin: clamp(14px, 2.2vh, 24px) auto 0; display: block; position: relative; cursor: pointer;
+  min-width: 220px; height: 54px; padding: 0 44px; border: 0; color: #2a1606; font-family: inherit; font-weight: 600;
+  font-size: 19px; letter-spacing: .5em; text-indent: .5em;
+  background: linear-gradient(#fff1c4, #e9bd62 46%, #b9822e 54%, #e6b85a);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); transition: transform .15s ease, filter .15s ease; }
+.intro-enter:hover { transform: translateY(-1px); filter: drop-shadow(0 8px 18px rgba(255,190,90,.45)) brightness(1.06); }
+.intro-enter:active { transform: translateY(1px); }
+.intro-enter:focus-visible { outline: none; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #ffe7a6) drop-shadow(0 0 14px #ffc864); }
+.intro-links { margin: 14px 0 0; font-size: 12px; letter-spacing: .06em; color: #c9b48c; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+.intro-links a { color: #f0d79f; text-decoration: none; border-bottom: 1px solid rgba(240,215,159,.45); }
+.intro-links a:hover { color: #fff1c4; border-color: #fff1c4; }
+
+/* 竖屏：背景换竖版无字图，标题用透明金字图层 */
+@media (max-aspect-ratio: 6/5) {
+  .intro-bg img { object-position: 50% 50%; }
+  .intro-mark { display: block; position: absolute; z-index: 1; left: 50%; top: max(9vh, 48px); transform: translateX(-50%);
+    width: min(88vw, 640px); text-align: center; }
+  .intro-title { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(255,170,70,.25)); }
+  .intro-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 0; width: 78%; }
+  .intro-rule span { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, #e6c070); }
+  .intro-rule span:last-child { background: linear-gradient(90deg, #e6c070, transparent); }
+  .intro-rule i { width: 14px; height: 14px; background: #e6c070; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .intro-en { margin-top: 10px; font-size: clamp(14px, 4vw, 22px); letter-spacing: .42em; text-indent: .42em; color: #ecc97c; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+  .intro-name { letter-spacing: .08em; }
+}
+@media (max-width: 420px) { .intro-enter { min-width: 200px; height: 50px; font-size: 17px; } .intro-links { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .intro-bg img { animation: none; } .intro { transition: none; } }
+@media print { .intro { display: none; } }
