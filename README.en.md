@@ -11,7 +11,7 @@
 
 <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p><a href="https://ai798lab.com/jiuzhou/"><strong>Play online (ai798 Lab site)</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/">Mirror (GitHub Pages)</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">Web trailer</a> · <a href="#gallery">Gallery</a> · <a href="docs/数据校对报告.md">Data review (Chinese)</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">Feedback</a></p>
+<p><a href="https://ai798lab.com/jiuzhou/"><strong>Play online (ai798 Lab site)</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/">Mirror (GitHub Pages)</a> · <a href="https://ai798lab.com/jiuzhou/trailer/">Web trailer</a> · <a href="#gallery">Gallery</a> · <a href="docs/数据校对报告.md">Data review (Chinese)</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">Feedback</a></p>
 
 [![Deploy to GitHub Pages](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml)
 [![Code license MIT](https://img.shields.io/badge/code%20license-MIT-c9a45c)](LICENSE)
