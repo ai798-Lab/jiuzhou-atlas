@@ -253,3 +253,14 @@ dialog[open]::backdrop { animation: fade .22s ease-out; }
 .intro-video.is-ready ~ .intro-panel, .intro-video.is-ready ~ .intro-mark { z-index: 2; }
 .intro-bg img { animation: none; }
 @media (max-aspect-ratio: 6/5) { .intro-video { object-position: 50% 50%; } }
+/* 音乐音效开关 */
+.sound-toggle .mute { display: none; }
+.sound-toggle.is-off .wave { display: none; }
+.sound-toggle.is-off .mute { display: inline; }
+.sound-toggle.is-off { color: #8f7a58; }
+.intro-sound { position: absolute; z-index: 3; top: max(18px, env(safe-area-inset-top)); right: 18px; display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 14px; border: 1px solid rgba(232,192,110,.6); background: rgba(18,12,6,.55); color: #f0d79f;
+  font-family: inherit; font-size: 13px; letter-spacing: .1em; cursor: pointer; backdrop-filter: blur(4px);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); transition: background .2s ease, color .2s ease; }
+.intro-sound:hover { background: rgba(60,40,16,.75); color: #fff1c4; }
+.intro-sound.is-off { color: #a89474; border-color: rgba(168,148,116,.5); }

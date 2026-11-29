@@ -1,3 +1,4 @@
+import { startMusic } from './audio.js';
 // 开场页：主视觉（循环动态）+ “进入地图”。地图数据在后台照常加载；链接带 #map 时直接进地图。
 const intro = document.getElementById('intro');
 const app = document.getElementById('app');
@@ -31,6 +32,7 @@ if (intro) {
     let done = false;
     const enter = () => {
       if (done) return; done = true;
+      startMusic();
       intro.classList.add('is-out');
       app?.removeAttribute('inert');
       document.getElementById('map')?.focus({ preventScroll: true });

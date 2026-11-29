@@ -1536,7 +1536,22 @@ let T = clamp(parseFloat(params.get('t')) || 0, 0, DUR);
 let playing = !EXPORT;
 let last = null;
 const $play = document.getElementById('play'), $scrub = document.getElementById('scrub'), $time = document.getElementById('time');
-function show() { render(T); $scrub.value = T; $time.textContent = `${T.toFixed(2)} / ${DUR.toFixed(2)}`; $play.textContent = playing ? '暂停' : '播放'; }
+// 声音：配乐 + 音效混好的一条音轨，跟着时间轴 T 同步。默认开启；浏览器要求先点一下页面才能出声。
+const $sound = document.getElementById('sound');
+const sndAudio = EXPORT ? null : new Audio('./trailer_audio.mp3');
+let soundOn = localStorage.getItem('jz-sound') !== 'off', soundUnlocked = false;
+if (sndAudio) sndAudio.preload = 'auto';
+function syncAudio() {
+  if (!sndAudio) return;
+  if (!soundOn || !soundUnlocked || !playing) { if (!sndAudio.paused) sndAudio.pause(); return; }
+  if (sndAudio.paused) { sndAudio.currentTime = T; sndAudio.play().catch(() => {}); }
+  else if (Math.abs(sndAudio.currentTime - T) > 0.2) sndAudio.currentTime = T;
+}
+function renderSound() { if ($sound) { $sound.textContent = soundOn ? (soundUnlocked ? '声音：开' : '点击开启声音') : '声音：关'; $sound.setAttribute('aria-pressed', String(soundOn)); } }
+window.addEventListener('pointerdown', (e) => { if (!soundUnlocked) { soundUnlocked = true; if (!e.target.closest?.('#ctl') && T > 0.5 && soundOn) { T = 0; playing = true; last = null; } renderSound(); syncAudio(); } }, true);
+if ($sound) $sound.onclick = () => { if (!soundOn || !soundUnlocked) { soundOn = true; } else soundOn = !soundOn; localStorage.setItem('jz-sound', soundOn ? 'on' : 'off'); renderSound(); syncAudio(); };
+renderSound();
+function show() { render(T); $scrub.value = T; $time.textContent = `${T.toFixed(2)} / ${DUR.toFixed(2)}`; $play.textContent = playing ? '暂停' : '播放'; syncAudio(); }
 function tick(now) {
   if (playing) {
     if (last !== null) T += (now - last) / 1000;
