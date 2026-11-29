@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- README 首图排版源（1600×800）。修改后用 docs/images/src/README.md 里的方法重新导出 hero.jpg -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'JZ Serif UI'; src: url('../../../web/assets/fonts/jz-serif-ui.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; }
+  body { width: 1600px; height: 800px; overflow: hidden; background: #0b0a08; font-family: 'JZ Serif UI', 'Songti SC', serif; color: #f3e6c4; }
+  .bg { position: absolute; inset: 0; background: url('../../../web/assets/intro/kv_2560.jpg') center -40px / 1600px auto no-repeat; }
+  .shade { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(8,7,5,0) 0%, rgba(8,7,5,0) 42%, rgba(8,7,5,.75) 56%, rgba(8,7,5,.96) 72%); }
+  .title { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); width: 640px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+  .tag { position: absolute; left: 0; right: 0; top: 404px; text-align: center; font-size: 32px; letter-spacing: 4px; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .meta { position: absolute; left: 0; right: 0; top: 454px; text-align: center; font-size: 21px; letter-spacing: 2px; color: #d9c08a; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  .shots { position: absolute; left: 70px; right: 70px; top: 506px; display: flex; gap: 26px; }
+  .shot { flex: 1; border: 2px solid #b8924a; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,.6); background: #000; }
+  .shot img { display: block; width: 100%; height: 228px; object-fit: cover; }
+  .shot .cap { padding: 7px 14px; font-size: 18px; letter-spacing: 2px; background: linear-gradient(180deg, #2a2116, #17120c); color: #ecd9a8; }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="shade"></div>
+    <div class="tag">把国内公开统计数据铺进一张策略游戏地图</div>
+  <div class="meta">21 个视角 · 369 个地级统计单元 · 20,997 个六边形格子 · 代码开源</div>
+  <div class="shots">
+    <div class="shot"><img src="../gallery/02-terrain.jpg" style="object-position: 55% 50%"><div class="cap">地形视角 · 全国</div></div>
+    <div class="shot"><img src="../gallery/04-yangtze-delta.jpg" style="object-position: 60% 40%"><div class="cap">GDP 金币 · 长三角</div></div>
+    <div class="shot"><img src="../gallery/05-city-panel.jpg" style="object-position: 40% 50%"><div class="cap">特色城区 · 深圳</div></div>
+  </div>
+</body>
+</html>

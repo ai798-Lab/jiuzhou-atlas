@@ -1,0 +1,44 @@
+name: 网页问题 / Web bug
+description: 网页打不开、显示错位、卡顿、预告片或声音有问题
+title: "[网页] "
+labels: ["网页问题", "待确认"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 哪一步出了问题，预期是什么样
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现 / Steps to reproduce
+      placeholder: |
+        1. 打开在线版
+        2. 点“进入地图”
+        3. 切到“能源”视角
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 设备和浏览器 / Device and browser
+      placeholder: iPhone 15 · Safari / Windows 11 · Chrome 131
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: 在哪个版本 / Where
+      options:
+        - 在线版 ai798-lab.github.io/jiuzhou-atlas
+        - 本地运行 / Local
+        - 我的二创版本 / My fork
+    validations:
+      required: true
+  - type: textarea
+    id: shots
+    attributes:
+      label: 截图或录屏 / Screenshots
+      description: 拖进来即可。请先遮掉个人信息。

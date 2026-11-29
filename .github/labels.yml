@@ -1,0 +1,11 @@
+# 标签清单：和 GitHub 仓库设置里的标签保持一致（颜色按类别统一）
+# 类型 type
+- { name: "数据", color: "c9a45c", description: "数字和官方来源对不上，或口径需要说明" }
+- { name: "网页问题", color: "b0413e", description: "显示、交互、性能、预告片或声音问题" }
+- { name: "想法", color: "4a7c59", description: "新视角、新玩法、新数据" }
+# 社区 community
+- { name: "二创", color: "6b5b95", description: "基于九州图鉴的二创作品或方向" }
+- { name: "欢迎新手", color: "6b5b95", description: "改动范围小，适合第一次参与" }
+# 状态 status
+- { name: "待确认", color: "8a8a8a", description: "还没核实或还没复现" }
+- { name: "已确认", color: "3b3324", description: "核实过，等待修复" }

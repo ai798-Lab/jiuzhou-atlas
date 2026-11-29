@@ -1,0 +1,51 @@
+name: 数据有误 / Data error
+description: 地图、城市面板、顾问或探索器里的数字和官方来源对不上
+title: "[数据] "
+labels: ["数据", "待确认"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢帮忙挑错。请附上官方来源链接（统计局公报、部委名单、企业官网等），我们按来源核对后再改。
+        Thanks for checking. Please include an official source link so we can verify before changing the data.
+  - type: input
+    id: where
+    attributes:
+      label: 在哪里看到的 / Where
+      description: 视角、城市或奇观名称，比如“人均 GDP 视角 · 大连市”
+      placeholder: 人均 GDP 视角 · 大连市
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: 页面显示 / Shown on the page
+      placeholder: GDP 9,517 亿元
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: 正确值 / Correct value
+      placeholder: GDP 10,002.1 亿元（2025 年）
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源链接 / Official source URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明 / Notes
+      description: 口径、年份、统计范围上的差别都可以写在这里
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我看过 docs/数据校对报告.md，这一条还没被记录 / I checked the data review and this isn't listed
+          required: true

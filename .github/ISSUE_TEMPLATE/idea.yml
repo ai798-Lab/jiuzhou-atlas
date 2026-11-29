@@ -1,0 +1,36 @@
+name: 想法与二创 / Idea or remix
+description: 新视角、新玩法、换朝代、做自己的城市，或者分享你的二创
+title: "[想法] "
+labels: ["想法", "二创"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么，或者想做成什么样 / What you want to build
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 方向 / Area
+      options:
+        - 加一个视角 / New lens
+        - 换数据（城市、省份、区县）/ Different data
+        - 换朝代 / Historical period
+        - 游戏玩法 / Gameplay
+        - 奇观美术 / Wonder artwork
+        - 教学用法 / Teaching
+        - 分享我的二创 / Show my remix
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: 需要的数据和出处 / Data and sources
+      description: 加视角需要公开数据，请写清来源和年份
+  - type: input
+    id: link
+    attributes:
+      label: 你的仓库或演示地址 / Your repo or demo
+      placeholder: https://
